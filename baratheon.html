@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>План Дому Баратеонів</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: одна колонка ~ 780px, липка навігація; раунди як таймлайн, сценарії як «якщо → роби». Палітра: чорне й золоте Баратеонів */
+:root{
+  --bg:#EFEEEA; --surface:#F8F7F4; --line:#D2CFC6; --ink:#1D1B16; --muted:#5F5A4E;
+  --primary:#7A5A00; --gold:#A3770A; --rose:#A83F3F; --blue:#3B5F86;
+  --gold-soft:#ECE1BF; --primary-soft:#E7E0CC; --rose-soft:#F1DCDA; --blue-soft:#DCE4EE;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121110; --surface:#1B1A17; --line:#34312A; --ink:#ECE8DD; --muted:#A8A08C;
+  --primary:#E6BE52; --gold:#E2B33C; --rose:#E08484; --blue:#8FB0D6;
+  --gold-soft:#3A3220; --primary-soft:#2E2A1E; --rose-soft:#3A2121; --blue-soft:#1F2C3A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121110; --surface:#1B1A17; --line:#34312A; --ink:#ECE8DD; --muted:#A8A08C;
+  --primary:#E6BE52; --gold:#E2B33C; --rose:#E08484; --blue:#8FB0D6;
+  --gold-soft:#3A3220; --primary-soft:#2E2A1E; --rose-soft:#3A2121; --blue-soft:#1F2C3A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;color:var(--primary)}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--primary)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+header.hero{padding-block:24px 12px}
+.motto{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.75rem;padding:4px 10px;border-radius:99px;background:var(--primary-soft);color:var(--primary)}
+.chip.gold{background:var(--gold-soft);color:var(--gold)}
+
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+nav.toc .row{max-width:780px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;font-size:.9rem;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface);color:var(--ink);outline:none}
+
+section{padding-top:32px;display:grid;gap:14px;scroll-margin-top:56px}
+.lead{font-size:1.08rem}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px;min-width:0}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:var(--muted);font-size:.95rem}
+.src{font-family:var(--mono);font-size:.68rem;color:var(--blue);background:var(--blue-soft);padding:1px 6px;border-radius:4px;text-decoration:none;white-space:nowrap;vertical-align:1px}
+a.src:hover{text-decoration:underline}
+
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.start .panel{gap:4px}
+.start b{font-family:var(--display);font-size:1.2rem}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.trk{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.trk span{font-size:.85rem;color:var(--muted)}
+.trk b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+
+.round{display:grid;grid-template-columns:40px 1fr;gap:16px}
+.round .num{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1;text-align:right;padding-top:2px}
+.round .body{display:grid;gap:12px;min-width:0;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.orders{display:grid;gap:8px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.order .where{font-weight:700}
+.order .tok{font-family:var(--mono);font-size:.74rem;padding:3px 8px;border-radius:5px;background:var(--primary-soft);color:var(--primary);white-space:nowrap}
+.order .tok.cp{background:var(--gold-soft);color:var(--gold)}
+.order .tok.def{background:var(--rose-soft);color:var(--rose)}
+.order .why{grid-column:1/-1;color:var(--muted);font-size:.95rem}
+@media (max-width:480px){.round{grid-template-columns:1fr}.round .num{text-align:left;font-size:2rem}}
+
+.scen{display:grid;gap:12px}
+.if{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.if .cond{font-family:var(--display);font-size:1.05rem;font-weight:700}
+.if .cond span{color:var(--gold)}
+
+.house{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.house:last-child{border-bottom:0}
+.house .hn{font-family:var(--display);font-size:1.3rem;font-weight:700}
+.house .rel{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.rel.ally{color:#3E7A47} .rel.rival{color:var(--rose)} .rel.mixed{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rel.ally{color:#7FC08A}}
+:root[data-theme="dark"] .rel.ally{color:#7FC08A}
+.house .txt{display:grid;gap:6px;min-width:0}
+@media (max-width:520px){.house{grid-template-columns:1fr;gap:6px}}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.tools input:focus-visible,.zbtn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.zbtn{font:inherit;font-size:.85rem;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.zbtn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--bg)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+#names table{min-width:600px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:700;font-size:1rem;color:var(--gold)}
+td.ua{font-weight:700;min-width:180px}
+td.ua [contenteditable]{outline:none;border-radius:4px;padding:1px 3px;margin:-1px -3px;display:inline-block;min-width:60px}
+td.ua [contenteditable]:focus{background:var(--gold-soft)}
+.mark{font-family:var(--mono);font-size:.68rem;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.mark.ok{background:var(--primary-soft);color:var(--primary)}
+.mark.book{background:var(--blue-soft);color:var(--blue)}
+.mark.guess{background:var(--gold-soft);color:var(--gold)}
+.mark.mine{background:var(--rose-soft);color:var(--rose)}
+td.zone{color:var(--muted);white-space:nowrap}
+tr.focus td.en{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.88rem;color:var(--muted)}
+.srclist{display:grid;gap:8px;font-size:.92rem}
+.srclist li{overflow-wrap:anywhere}
+footer{padding-top:40px;color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+
+/* Дипломатія зі спільних даних */
+.dp{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dp:last-of-type{border-bottom:0}
+.dp-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.dp-h a{font-weight:700;font-size:1.08rem}
+.dp-b{font-size:.88rem;color:var(--muted)}
+.dp-s{margin-top:2px}
+.dp p{font-size:.96rem}
+.dp-more{padding-top:10px}
+.pill{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.pill.rival{background:#F3DDE0;color:#B23A4A}.pill.contest{background:#F1E6CC;color:#8A5E07}
+.pill.peace{background:#DCEBDF;color:#2F7A45}.pill.pincer{background:#DCE5EF;color:#3B6390}.pill.far{background:#E4E5E8;color:#5A5F6B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill{filter:invert(.88) hue-rotate(180deg)}}
+:root[data-theme="dark"] .pill{filter:invert(.88) hue-rotate(180deg)}
+.startlist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.startlist .muted{font-size:.92rem}
+</style>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-family:var(--body);font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html" aria-current="page">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<header class="hero"><h1>Дім Баратеонів</h1></header>
+</div>
+
+<nav class="toc" aria-label="Розділи"><div class="row">
+  <a href="#idea">Ідея</a><a href="#opening">Раунди 1–3</a><a href="#fleet">Флот</a><a href="#mid">Мітельшпіль</a><a href="#end">Ендшпіль</a><a href="#diplo">Дипломатія</a><a href="#bids">Ставки</a><a href="#cards">Карти</a><a href="#pro">Для досвідчених</a><a href="names.html#baratheon">Назви ↗</a><a href="#sources">Джерела</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="idea">
+  <h2>Трон, Гавань і флот</h2>
+  <p>Баратеони стартують першими на Залізному троні й за кілька ходів від Королівської Гавані, найбагатшої на владу фортеці мапи. Один із найсильніших Домів у грі вшістьох.</p>
+  <div class="panel">
+    <h3>Три слабкі місця</h3>
+    <ul>
+      <li><b>Мало бочок.</b> На старті лише Драконів Камінь і Королівський ліс. Без Чорноводної (2 бочки) великої армії не зібрати <a class="src" href="https://boardgamegeek.com/thread/1089292/a-strategy-guide-part-1-geography" target="_blank" rel="noopener">BGG</a>.</li>
+      <li><b>Чотири сусіди:</b> Старк, Ланістер, Тайрел, Мартел. Найбільше дипломатії за столом — на вас.</li>
+      <li><b>Нічиї в боях програєте.</b> Нічию вирішує трек вотчин, а ви там 5-ті. При рівній силі вас переможе майже кожен.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Шлях до 7 замків</h3>
+    <p><b>Ядро (3):</b> Драконів Камінь (фортеця), Королівська Гавань (фортеця, 2 корони), Мис Ломиклішня (замок).</p>
+    <p><b>+4 з цих:</b> Штормокрай (замок з портом, спірний з Мартелом), Гаренхол (замок), Розлоги (замок, якщо Тайрел відкриється), Соколине Гніздо (замок, нейтральний лорд 6), Річкорин (фортеця, «сьомий замок» за 103%) <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_29.html" target="_blank" rel="noopener">103%</a>.</p>
+  </div>
+  <div class="panel"><h3>Старт</h3><ul class="startlist"><li><b>Драконів Камінь</b> — лицар + солдат. <span class="muted">острів, фортеця, порт, гарнізон 2; 1 бочка, 1 корона</span></li><li><b>Королівський ліс</b> — солдат. <span class="muted">1 бочка, 1 корона; межує з Гаванню й Розлогами</span></li><li><b>Штормова затока</b> — 2 кораблі. <span class="muted">ваша «пуповина»: без неї Драконів Камінь відрізаний</span></li></ul><p class="muted small">Треки: залізний трон 1-ше · вотчини 5-те · королівський двір 4-те · постачання 2 · влада 5.</p></div>
+  <p class="note">4-те місце при дворі дає 1 зірочку, тобто один особливий наказ на раунд. Перше місце на Залізному троні означає, що ви першими виконуєте набіги й походи.</p>
+</section>
+
+<section id="opening">
+  <h2>Раунди 1–3</h2>
+
+  <div class="panel">
+    <h3>Перед першим раундом: переговори</h3>
+    <ul>
+      <li><b>Тайрел:</b> найчастіший союзник Баратеонів <a class="src" href="http://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">103%</a>. Запропонуйте: Гавань ваша, Розлоги його, Чорноводна поки нічия. Ваша спільна мета — Мартел.</li>
+      <li><b>Мартел:</b> його головний інтерес — Штормокрай, і він часто займає його в першому раунді. Домовтеся, що його кораблі не заходять у Штормову затоку. Поки ви на Залізному троні, Мартел зазвичай не поспішає з агресією <a class="src" href="https://gmdq.substack.com/p/how-to-win-at-the-game-of-thrones-16-09-05" target="_blank" rel="noopener">gmdq</a>.</li>
+      <li><b>Старк:</b> Вузьке море — його, Мис Ломиклішня — ваш. Не обіцяйте нічого про Соколине Гніздо.</li>
+      <li><b>Ланістер:</b> головний конкурент за Чорноводну, але зазвичай зайнятий Грейджоєм. Підтримуйте цю війну.</li>
+    </ul>
+    <p class="note">Найнебезпечніший для вас сценарій — коли Старк і Мартел домовляються затиснути ваш флот із двох морів <a class="src" href="https://gmdq.substack.com/p/how-to-win-at-the-game-of-thrones-16-09-05" target="_blank" rel="noopener">gmdq</a>.</p>
+  </div>
+
+  <div class="round">
+    <div class="num">1</div>
+    <div class="body">
+      <p><b>Фази Вестеросу немає.</b> Класичний дебют — захопити Королівську Гавань (нейтральний лорд 5) уже в першому раунді <a class="src" href="https://boardgamegeek.com/thread/861843/a-collection-of-opening-moves-and-first-round-stra" target="_blank" rel="noopener">BGG</a>. «Класичним він став не випадково»: пізніше збирати владу навколо Гавані стає дуже важко <a class="src" href="https://boardgamegeek.com/thread/1034788/baratheon-opening-why-taking-kings-landing-on-turn" target="_blank" rel="noopener">BGG</a>.</p>
+      <div class="orders">
+        <div class="order"><span class="where">Штормова затока (2 кораблі)</span><span class="tok">Похід 0</span>
+          <span class="why">Виконуйте першим: один корабель іде в Чорноводну затоку, другий лишається. Тепер кораблі з’єднують Драконів Камінь із берегами Гавані й Королівського лісу.</span></div>
+        <div class="order"><span class="where">Драконів Камінь (лицар + солдат)</span><span class="tok">Похід +1 ★</span>
+          <span class="why">Перекиданням морем: лицар у Королівський ліс, солдат атакує Гавань. Сила атаки: солдат 1 + наказ +1 + підтримка з Королівського лісу 3 (солдат і лицар, який щойно туди зайшов) = 5. Цього досить проти лорда з силою 5. Карти Дому не граються.</span></div>
+        <div class="order"><span class="where">Королівський ліс (солдат)</span><span class="tok">Підтримка</span>
+          <span class="why">Підтримує атаку на Гавань. Атакуючому проти нейтрального лорда підтримка дозволена, а сам лорд її не отримує (так у правилах).</span></div>
+      </div>
+      <p class="muted small">Ваша єдина зірочка йде на «Похід +1». Драконів Камінь лишається порожнім, але його захищає гарнізон 2.</p>
+      <div class="panel">
+        <h3>Альтернатива: «економічний» дебют</h3>
+        <p>Автор треду «чому брати Гавань у 1-му раунді може бути поганою ідеєю» пропонує <a class="src" href="https://boardgamegeek.com/thread/1034788/baratheon-opening-why-taking-kings-landing-on-turn" target="_blank" rel="noopener">BGG</a>:</p>
+        <ul>
+          <li>Драконів Камінь: <b>Посилення влади ★</b> — дає право зібрати армію у фортеці: корабель у Штормову затоку й солдата в Драконовому Камені.</li>
+          <li>Королівський ліс: <b>Посилення влади</b> (+2).</li>
+          <li>Штормова затока: <b>Похід 0</b> — обидва кораблі в Чорноводну затоку.</li>
+        </ul>
+        <p>Плюси: більше влади до першої битви королів, Драконів Камінь не порожній, гнучкіший план. Гавань берете в 2-му раунді лицарем із підтримкою кораблів. Мінуси: Гавань пізніше, а Чорноводна ще пізніше. Більшість учасників треду все ж віддає перевагу класичному дебюту.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="round">
+    <div class="num">2</div>
+    <div class="body">
+      <p><b>Спершу фаза Вестеросу.</b> Реагуйте на карти:</p>
+      <ul>
+        <li><b>«Збирання армій»:</b> Драконів Камінь 2 очки, Королівська Гавань 2 (кораблі може ставити в Чорноводну затоку). Пріоритет — флот: ціль 3 кораблі в Чорноводній затоці й 1 у Штормовій <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_29.html" target="_blank" rel="noopener">103%</a>. Солдата в Драконів Камінь, щоб надалі збирати там владу.</li>
+        <li><b>«Битва королів»:</b> див. розділ <a href="#bids">Ставки</a>.</li>
+        <li><b>«Постачання»:</b> у вас лише 2 бочки. Чорноводна (+2) і Місячні гори (+1) — ваші джерела.</li>
+        <li><b>«Гра престолів»:</b> у вас 4 корони (Гавань ×2, Драконів Камінь, Королівський ліс) — найбільше на старті серед усіх.</li>
+      </ul>
+      <div class="orders">
+        <div class="order"><span class="where">Королівська Гавань</span><span class="tok cp">Посилення влади</span>
+          <span class="why">+3 жетони (1 + 2 корони) щораунду. Це головний двигун Баратеонів. Набігом його можуть зняти з Розлог (Тайрел) і Чорноводної (Ланістер).</span></div>
+        <div class="order"><span class="where">Королівський ліс (лицар + солдат)</span><span class="tok def">Набіг</span>
+          <span class="why">Ви ходите першими, тож встигаєте зняти набіг Тайрела в Розлогах раніше, ніж він зніме ваше посилення влади в Гавані. Якщо Тайрел мирний, натомість Посилення влади (+2).</span></div>
+        <div class="order"><span class="where">Чорноводна затока (корабель)</span><span class="tok">Підтримка</span>
+          <span class="why">Підтримку з моря не зняти набігом із суші. Вона прикриває Гавань і Мис Ломиклішня.</span></div>
+        <div class="order"><span class="where">Штормова затока (корабель)</span><span class="tok def">Оборона / Набіг</span>
+          <span class="why">Оборона, якщо поруч кораблі Мартела. Набіг, щоб зняти підтримку Старка у Вузькому морі й не дати йому рано взяти Соколине Гніздо <a class="src" href="https://boardgamegeek.com/thread/1034788/baratheon-opening-why-taking-kings-landing-on-turn" target="_blank" rel="noopener">BGG</a>.</span></div>
+      </div>
+      <p class="note">Не лишайте Штормову затоку порожньою. Тоді Мартел може зайти в неї без бою й відрізати Драконів Камінь, а Старк безкарно підтримуватиме з Вузького моря.</p>
+    </div>
+  </div>
+
+  <div class="round">
+    <div class="num">3</div>
+    <div class="body">
+      <p><b>Розвиток із Гавані.</b> Обирайте за ситуацією:</p>
+      <ul>
+        <li><b>Чорноводна</b> (2 бочки) — найважливіша земля для вас: межує з Гаванню, Мисом Ломиклішня, Гаренхолом, Скелястим Септом, Розлогами й Морським гостинцем. «Баратеон не виживе без Чорноводної» <a class="src" href="https://boardgamegeek.com/thread/1089292/a-strategy-guide-part-1-geography" target="_blank" rel="noopener">BGG</a>. Беріть, якщо Ланістер воює з Грейджоєм.</li>
+        <li><b>Мис Ломиклішня</b> (замок) із Гавані. Дешевий третій замок.</li>
+        <li><b>Місячні гори</b> (1 бочка) — якщо Чорноводну зайняли. Але Старк може сприйняти це як вторгнення на свою територію.</li>
+        <li><b>Штормокрай</b> — лише якщо Мартел його не зайняв: Мартелу легко його підтримувати з Дорнського моря, а вам туди морем не дістати.</li>
+      </ul>
+      <p class="note">До кінця 3-го раунду добре мати 3 замки (Драконів Камінь, Гавань, Мис Ломиклішня), 3–4 бочки й 10+ жетонів влади.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fleet">
+  <h2>Флот Баратеонів</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Чорноводна затока — серце флоту.</b> Ціль: 3 кораблі. Тоді Гавань і Мис Ломиклішня «майже неможливо взяти» <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_29.html" target="_blank" rel="noopener">103%</a>. Ця затока межує лише зі Штормовою, тож поки ви тримаєте Штормову, підтримку з Чорноводної ніхто не зніме.</li>
+      <li><b>Штормова затока</b> — 1–2 кораблі. Через неї проходить усе: Драконів Камінь, Штормокрай, Королівський ліс, Мис Ломиклішня. Межує з Вузьким морем (Старк) і Східним Літнім (Мартел).</li>
+      <li><b>Порт Драконового Каменя.</b> Туди можна збирати кораблі навіть під блокадою. Але порожня Штормова затока небезпечна, тож корабель у порту не замінює корабель у морі <a class="src" href="https://boardgamegeek.com/thread/1034788/baratheon-opening-why-taking-kings-landing-on-turn" target="_blank" rel="noopener">BGG</a>.</li>
+      <li><b>Салладор Саан</b> — головний морський захист: якщо вас підтримують, усі чужі кораблі в бою мають силу 0. Атакувати ваш підтриманий флот стає майже безнадійно.</li>
+      <li><b>Вузьке море не чіпайте рано.</b> Захоплення Вузького моря — «найагресивніший крок у грі»: решта столу автоматично об’єднається проти вас, бо звідти вам відкриваються 8 замків <a class="src" href="https://boardgamegeek.com/thread/1896490/opinions-on-an-aggressive-baratheon-opening" target="_blank" rel="noopener">BGG</a>. Один набіг Мартела на вашу підтримку — і план розвалюється.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mid">
+  <h2>Мітельшпіль: якщо… то…</h2>
+  <div class="scen">
+    <div class="if"><div class="cond"><span>Якщо</span> Ланістер воює з Грейджоєм</div>
+      <ul><li>Беріть Чорноводну і, коли Ланістер зайнятий Річкорином, Гаренхол <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_29.html" target="_blank" rel="noopener">103%</a>.</li>
+      <li>Річкорин — ваш можливий «сьомий замок» наприкінці.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> Тайрел воює з Мартелом</div>
+      <ul><li>Це ваш шанс: Штормокрай важко не взяти, а втримати. Поки Мартел зайнятий Тайрелом, ви підтримуєте Штормокрай зі Штормової затоки самі <a class="src" href="https://boardgamegeek.com/thread/1745386/depth-analysis-tyrells-strategy-and-late-game-obj" target="_blank" rel="noopener">BGG</a>.</li>
+      <li>Розлоги — найвразливіший важливий замок у грі. Якщо Тайрел відправив армію на південь, вони ваші.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> Мартел атакує Штормову затоку</div>
+      <ul><li>Оборона +2 і Салладор Саан з підтримкою з Чорноводної затоки.</li>
+      <li>Попросіть Тайрела вдарити Мартелу в спину через Тривежжя чи Західне Літнє море.</li>
+      <li>Доран Мартел може скинути вас з Залізного трону. Тоді Станіс отримує +1 проти всіх, хто стане вище.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> Старк сильний і йде на Соколине Гніздо</div>
+      <ul><li>Не воюйте за Вузьке море. Тримайте Мис Ломиклішня з підтримкою з Гавані.</li>
+      <li>Набігом зі Штормової затоки знімайте його підтримку у Вузькому морі в ключовий раунд.</li>
+      <li>Підштовхуйте Грейджоя на Старка.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> лідер — ви</div>
+      <ul><li>Баратеон із Гаванню й Троном — природна ціль для всіх. Тримайте близько 5 замків і не показуйте сили.</li>
+      <li>Вірні союзники вам потрібні менше, ніж розсварені сусіди.</li></ul></div>
+  </div>
+</section>
+
+<section id="end">
+  <h2>Ендшпіль</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Тримайтеся біля 5 замків і стрибайте на 2 за раунд у 8–9 раунді</b> <a class="src" href="http://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">103%</a>. Французькі гравці кажуть «бити швидко»: з 3–4 замків до 7 за один раунд.</li>
+      <li><b>Цілі для ривка:</b> Штормокрай, Гаренхол, Розлоги, Соколине Гніздо, Річкорин — залежно від того, хто з сусідів ослаб.</li>
+      <li><b>Пізня гра — слабкість Баратеонів</b> за одним із гравців Thronemaster: сусіди вже знають ваш план. Тримайте в руці Пістрявка й Станіса на вирішальні раунди.</li>
+      <li><b>Залізний трон</b> вирішує нічию за замками, землями й постачанням. Не віддавайте його без потреби в кінці гри.</li>
+      <li><b>Останній раунд:</b> обороняти нічого не треба. Перекидання морем через Штормову й Чорноводну затоки на порожні ворожі замки.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="diplo">
+  <h2>Дипломатія з кожним Домом</h2>
+  <div class="panel"><div id="diplo-list" data-house="baratheon"></div></div>
+</section>
+
+<section id="bids">
+  <h2>Ставки на треках впливу</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Залізний трон — тримайте якомога довше</b> <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_15.html" target="_blank" rel="noopener">103%</a> <a class="src" href="https://gotbg1.blogspot.com/2015/05/round-1-2-opening-moves.html" target="_blank" rel="noopener">gotbg1</a>. Він дає перший хід (набіги й походи першим), вирішує нічиї ставок і нічию в кінці гри. Але Баратеони схильні переплачувати за трон — не віддавайте за нього все.</li>
+      <li><b>Королівський двір:</b> головний пріоритет, коли у всіх багато влади. Зірочки — це «Похід +1», «Посилення влади ★» зі збором армії, «Оборона +2».</li>
+      <li><b>Вотчини:</b> цікаві мало, хіба що заради валірійського меча. Але пам’ятайте: нічиї в боях вирішують саме вотчини.</li>
+      <li><b>Для досвідчених:</b> дехто навмисно віддає трон, щоб Станіс отримував +1 проти вищих суперників. 103% вважає це спокусливим, але не радить.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="cards">
+  <h2>Карти Баратеонів і небезпечні карти сусідів</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Сила</th><th>Карта</th><th>Мечі / вежі</th><th>Ефект і як грати</th></tr></thead>
+      <tbody>
+        <tr><td class="num">4</td><td><b>Станіс Баратеон</b></td><td>—</td><td>+1, якщо суперник вище за вас на Залізному троні. Грайте рано, щоб «увімкнути» Давоса.</td></tr>
+        <tr><td class="num">3</td><td><b>Ренлі Баратеон</b></td><td>—</td><td>Якщо перемогли, можна підвищити свого солдата (учасника бою чи підтримки) до лицаря.</td></tr>
+        <tr><td class="num">2</td><td><b>Сер Давос Сіворт</b></td><td>—</td><td>Якщо Станіс у скиді: +1 сила і 1 меч, тобто фактично 3 з мечем.</td></tr>
+        <tr><td class="num">2</td><td><b>Брієнна Тарт</b></td><td>1 меч, 1 вежа</td><td>Ваша єдина вежа. Бережіть для оборони проти карт з мечами (Червоний Змій, Еддард).</td></tr>
+        <tr><td class="num">1</td><td><b>Мелісандра</b></td><td>1 меч</td><td>Без ефекту.</td></tr>
+        <tr><td class="num">1</td><td><b>Салладор Саан</b></td><td>—</td><td>Якщо вас підтримують, усі не-баратеонські кораблі в бою мають силу 0. Головний морський захист.</td></tr>
+        <tr><td class="num">0</td><td><b>Пістрявко</b></td><td>—</td><td>Після бою дивитеся руку суперника й скидаєте одну карту. Найкращий стримувальний засіб у грі.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Кого скидати Пістрявком</h3>
+    <p>За розбором карт на BGG <a class="src" href="https://boardgamegeek.com/thread/3383336/house-card-descriptions-and-strategy-for-all-8-hou" target="_blank" rel="noopener">BGG</a>:</p>
+    <ul>
+      <li><b>Старк:</b> Русе Болтон (повертає Старку всю руку), або Еддард, якщо Болтон уже скинутий.</li>
+      <li><b>Ланістер:</b> Грегор Клиган (3 мечі).</li>
+      <li><b>Тайрел:</b> Лорас, або Мейс чи Гарлан.</li>
+      <li><b>Мартел:</b> Доран або Червоний Змій.</li>
+      <li><b>Грейджой:</b> Балон, або Еурон.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Чого чекати від сусідів</h3>
+    <ul>
+      <li><b>Мартел:</b> Червоний Змій 4 (2 мечі, 1 вежа); Доран — скидає вас на дно обраного треку (наприклад, із Залізного трону); Аріанна — якщо вона програє в обороні, ви не можете зайти на територію.</li>
+      <li><b>Старк:</b> Еддард 4 (2 мечі); Русе Болтон — після поразки повертає всю руку; Чорна Риба — Старк не втрачає загонів.</li>
+      <li><b>Тайрел:</b> Мейс 4 знищує вашого солдата; Лорас 3 — ланцюжок атак; Королева Шипів знімає ваш наказ поруч із боєм.</li>
+      <li><b>Ланістер:</b> Тайвін 4 (+2 влади); Грегор 3 з трьома мечами; Тиріон скасовує вашу карту — бережіться, коли граєте Пістрявка.</li>
+    </ul>
+  </div>
+  <p class="note">Ефекти — за онлайн-версією Swords and Ravens і розбором карт на BGG; назви карт — мій переклад, звірте з картками.</p>
+</section>
+
+
+<section id="pro">
+  <h2>Просунута гра за Баратеонів</h2>
+  <p class="muted small">Загальна теорія (колоди, ставки, рука) — у розділі <a href="advanced.html">Просунута теорія</a>.</p>
+  <div class="panel">
+    <h3>Карти: зв’язки й послідовність</h3>
+    <ul>
+      <li><b>Станіс рано — Давос потім.</b> Після Станіса Давос стає другою трійкою з мечем, і «немає причин його не грати» <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_29.html" target="_blank" rel="noopener">103%</a>. Давос і Ренлі (обидва по 3) — добрі останні карти циклу.</li>
+      <li><b>Дилема Станіса:</b> віддати трон, щоб Станіс став п’ятіркою проти всіх вищих, чи тримати трон. Тримати трон Баратеону дешево: він сам вирішує нічиї ставок, тож досить зрівнятися з найвищою ставкою. 103% радить тримати.</li>
+      <li><b>Пістрявко — «мабуть, найкраща нульова карта гри».</b> Грайте рано, поки в суперників повні руки: проти Мартела, що вже зіграв Змія й Дорана, Пістрявко лише допоможе йому оновити руку. Цілі: Червоний Змій, Грегор, Еддард. Проти Старка краще скинути Еддарда, а Болтону дати «виграти» там, де він хотів програти <a class="src" href="https://boardgamegeek.com/thread/1117288/a-strategy-guide-part-3-battle-or-the-all-importan" target="_blank" rel="noopener">BGG</a>.</li>
+      <li><b>Правило з FAQ:</b> якщо Пістрявко б’є Болтона, спершу Старк забирає руку, а вже потім Пістрявко скидає карту з оновленої руки <a class="src" href="https://boardgamegeek.com/thread/1171673/patchface-wins-vs-roose-bolton" target="_blank" rel="noopener">BGG</a>. Тобто Еддарда можна забрати навіть після Болтона.</li>
+      <li><b>Салладор Саан:</b> підтримка самого себе теж рахується. Він обнуляє <i>всі</i> не-баратеонські кораблі, зокрема кораблі союзника, що вас підтримують. Проти Віктаріона перемагає той, чия карта спрацює першою за порядком трону. Нестандартне використання: Салладор найкращий в атаці на Штормокрай — обнуляє підтримку кораблів Мартела з Дорнського моря.</li>
+      <li><b>Ренлі</b> спрацьовує лише з перемогою солдата — ще одна причина рано битися за Чорноводну.</li>
+      <li><b>Брієнна</b> — ваша єдина вежа й водночас меч. Бережіть її проти Еддарда, Грегора, Червоного Змія. <b>Мелісандра</b> може знищити корабель, який Мартел щойно зібрав у Сонцеспису.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Стратегія вищого рівня</h3>
+    <ul>
+      <li><b>Дебют Лавіфанса</b> (французька спільнота): «Посилення влади ★» на Драконовому Камені, «Похід 0» у Штормовій затоці, «Посилення влади» в Королівському лісі. Жодної дипломатії до відкриття наказів. Потім атакуєте того зі Старка чи Мартела, хто <i>не</i> поставив «Похід +1» на свій корабель. «Швидкі перемоги Баратеона завжди народжуються з помилки новачка Старка» <a class="src" href="https://tdf-online.forumactif.org/t2853-meilleures-ouvertures-par-famille-en-2eme-edition" target="_blank" rel="noopener">tdf</a>.</li>
+      <li><b>«Дипломат»</b> <a class="src" href="https://boardgamegeek.com/thread/1617472/top-down-analysis-balance-power" target="_blank" rel="noopener">BGG</a>: Старк підтримує вас на морі, Тайрел — у Чорноводній, поки ви їм друг. Ваші реальні цілі: Гаренхол, Розлоги, Штормокрай.</li>
+      <li><b>Флот — суперечка:</b> 103% радить 3 кораблі в Чорноводній затоці й 1 у Штормовій; гайд Thronemaster — щонайменше 2 у Штормовій, бо Аріанна вбиває самотній корабель.</li>
+      <li><b>«Павутина брехні»</b> вимикає Салладора — саме на неї чекають Старк і Мартел. Поки вона не вийшла з колоди III, тримайте в Штормовій затоці запас.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Як сильні суперники грають проти вас</h3>
+    <ul>
+      <li>Старк і Мартел тиснуть на Штормову затоку з двох боків і чекають «Павутину брехні».</li>
+      <li>Мартел у 2-му раунді збирає два кораблі в Сонцеспису й іде на Штормову затоку та Драконів Камінь. Працює лише проти пасивного Баратеона.</li>
+      <li>Королева Шипів знімає підтримку з Чорноводної затоки; набіги з порту Штормокраю.</li>
+      <li>Доран скидає вас із трону. Тоді хоча б Станіс отримує +1 проти всіх вищих.</li>
+      <li><b>Відповідь:</b> не недобирайте кораблів, тримайте 2 у Штормовій затоці, атакуйте Мартела лише після того, як Доран у скиді.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="sources">
+  <h2>Джерела</h2>
+  <div class="panel">
+    <ul class="srclist">
+      <li><b>Правила</b> «Гри престолів» (друге видання) українською й англійською: нейтральні лорди, підтримка, порти, гарнізони.</li>
+      <li><b>Дані мапи, старт і карти</b> — відкритий код онлайн-версії Swords and Ravens: <a href="https://github.com/Longwelwind/swords-and-ravens" target="_blank" rel="noopener">github.com/Longwelwind/swords-and-ravens</a></li>
+      <li><b>BGG, дебюти всіх Домів:</b> <a href="https://boardgamegeek.com/thread/861843/a-collection-of-opening-moves-and-first-round-stra" target="_blank" rel="noopener">A Collection of Opening Moves</a></li>
+      <li><b>BGG, про Баратеонів:</b> <a href="https://boardgamegeek.com/thread/1034788/baratheon-opening-why-taking-kings-landing-on-turn" target="_blank" rel="noopener">Why taking King's Landing on turn 1 may be a bad idea</a> (24 відповіді), <a href="https://boardgamegeek.com/thread/1896490/opinions-on-an-aggressive-baratheon-opening" target="_blank" rel="noopener">Opinions on an aggressive Baratheon opening</a></li>
+      <li><b>BGG, географія й розстановка:</b> <a href="https://boardgamegeek.com/thread/1089292/a-strategy-guide-part-1-geography" target="_blank" rel="noopener">A Strategy Guide, part 1</a></li>
+      <li><b>BGG, карти всіх Домів:</b> <a href="https://boardgamegeek.com/thread/3383336/house-card-descriptions-and-strategy-for-all-8-hou" target="_blank" rel="noopener">House Card Descriptions and Strategy</a></li>
+      <li><b>BGG, порівняння Баратеонів і Тайрелів:</b> <a href="https://boardgamegeek.com/thread/1745386/depth-analysis-tyrells-strategy-and-late-game-obj" target="_blank" rel="noopener">An in-depth analysis of Tyrell's strategy</a></li>
+      <li><b>Блог 103%:</b> <a href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_29.html" target="_blank" rel="noopener">дебюти й Доми</a>, <a href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_15.html" target="_blank" rel="noopener">ставки</a>, <a href="http://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">союзи й ендшпіль</a></li>
+      <li><b>Інше:</b> <a href="https://gotbg1.blogspot.com/2015/05/round-1-2-opening-moves.html" target="_blank" rel="noopener">gotbg1</a>, <a href="https://gmdq.substack.com/p/how-to-win-at-the-game-of-thrones-16-09-05" target="_blank" rel="noopener">gmdq</a>, <a href="https://ffg-forum-archive.entropicdreams.com/topic/270273-most-balanced-game-options/" target="_blank" rel="noopener">форум FFG</a>, <a href="https://grownmengaming.wordpress.com/game-of-thrones-the-board-game-comparing-houses-by-the-numbers/game-of-thrones-board-game-by-the-numbers/got-house-comparison-conclusions/" target="_blank" rel="noopener">статистика</a>, <a href="https://kotaku.com/how-to-win-at-game-of-thrones-the-board-game-1679583371" target="_blank" rel="noopener">Kotaku</a></li>
+    </ul>
+    <p class="muted small">Більшість порад — 2012–2020 років.</p>
+  </div>
+</section>
+
+</div>
+
+
+<script src="alliances.js"></script>
+</body>
+</html>

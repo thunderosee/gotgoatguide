@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Просунута теорія</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: одна колонка ~ 820px, липкий зміст розділів; таблиці колод, правила-тези з джерелами. Палітра: холодний камінь і золото трону */
+:root{
+  --bg:#ECEDEF; --surface:#F8F8FA; --line:#CDD0D6; --ink:#1A1C22; --muted:#5A5F6B;
+  --gold:#8E6A12; --gold-soft:#ECE2C6; --blue:#3B6390; --blue-soft:#DCE5EF; --rose:#B23A4A; --rose-soft:#F3DDE0;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2;
+  --gold:#D9B458; --gold-soft:#3A3220; --blue:#8EB3DD; --blue-soft:#1F2C3A; --rose:#E8808D; --rose-soft:#3A2126; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2;
+  --gold:#D9B458; --gold-soft:#3A3220; --blue:#8EB3DD; --blue-soft:#1F2C3A; --rose:#E8808D; --rose-soft:#3A2126; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:820px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+header.hero{padding-block:24px 12px}
+.lead{font-size:1.08rem}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+nav.toc .row{max-width:820px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;font-size:.9rem;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface);color:var(--ink);outline:none}
+section{padding-top:32px;display:grid;gap:14px;scroll-margin-top:56px}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:7px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px;min-width:0}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:var(--muted);font-size:.95rem}
+.warn{border-left-color:var(--rose)}
+.src{font-family:var(--mono);font-size:.68rem;color:var(--blue);background:var(--blue-soft);padding:1px 6px;border-radius:4px;text-decoration:none;white-space:nowrap;vertical-align:1px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.94rem;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.icon{font-family:var(--mono);font-size:.7rem;padding:1px 6px;border-radius:4px;background:var(--rose-soft);color:var(--rose);white-space:nowrap}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.role .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.role b{font-family:var(--display);font-size:1.2rem}
+.odds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.odd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:2px}
+.odd b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1}
+.odd span{font-size:.9rem;color:var(--muted)}
+.srclist{display:grid;gap:8px;font-size:.92rem}
+.srclist li{overflow-wrap:anywhere}
+footer{padding-top:40px;color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+</style>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-family:var(--body);font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="map.html">Мапа союзів</a><a href="advanced.html" aria-current="page">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<header class="hero"><h1>Просунута теорія</h1></header>
+</div>
+
+<nav class="toc" aria-label="Розділи"><div class="row">
+  <a href="#balance">Баланс сил</a><a href="#decks">Колоди Вестеросу</a><a href="#wildlings">Дикуни</a><a href="#power">Економіка влади</a><a href="#orders">Накази</a><a href="#hand">Бої й рука</a><a href="#diplo">Дипломатія</a><a href="#endgame">Ендшпіль</a><a href="#sources">Джерела</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="balance">
+  <h2>Баланс сил: що буде, коли всі грають добре</h2>
+  <p>Найвідоміший теоретичний текст BGG <a class="src" href="https://boardgamegeek.com/thread/1617472/top-down-analysis-balance-power" target="_blank" rel="noopener">BGG</a> виходить з аксіом: агресія невигідна (бій один на один ослаблює обох, далекі території важко втримати, лідера б’ють усі), тому кожному достатньо <b>одного замку понад свою «природну» сферу</b> на кінець 10-го раунду. Звідси два питання, які сильний гравець ставить щораунду:</p>
+  <ol>
+    <li>Де мій додатковий замок?</li>
+    <li>Як не дати нікому іншому взяти свій?</li>
+  </ol>
+  <div class="panel">
+    <h3>Економічні рейтинги (за автором)</h3>
+    <ul>
+      <li><b>Постачання:</b> Старк > Мартел > Тайрел > Баратеон > Грейджой > Ланістер.</li>
+      <li><b>Збір влади:</b> Старк > Тайрел > Баратеон ≈ Мартел > Ланістер > Грейджой. (Інші гравці заперечують: Грейджой стабільно бере 3 жетони з Пайка й порту.)</li>
+      <li><b>Збір армій:</b> Тайрел ≈ Баратеон ≈ Мартел > Грейджой > Ланістер; Старк окремо — може «засипати» Північ солдатами.</li>
+    </ul>
+  </div>
+  <div class="roles">
+    <div class="role"><span class="k">Всемогутній чемпіон</span><b>Старк</b><p>Північ майже не завоювати. Чотири замки в безпеці, лишається готувати удар у 10-му раунді на Мис Ломиклішня, Стражморе чи Флінтів Перст.</p></div>
+    <div class="role"><span class="k">Кінгмейкер</span><b>Грейджой</b><p>Сильний на старті, бідний у кінці. Кращий шлях — Крижана затока й Скелясте узбережжя, а не знищення Ланістера: після нього Тайрел і Старк заберуть усе.</p></div>
+    <div class="role"><span class="k">Аутсайдер</span><b>Ланістер</b><p>Єдиний шанс — союз із Грейджоєм і «кільце» навколо Скелястого Септу. Ціль — один із трьох замків біля Чорноводної.</p></div>
+    <div class="role"><span class="k">Дипломат</span><b>Баратеон</b><p>Маріонетка двох сусідів: Старк підтримує його на морі, Тайрел — у Чорноводній, поки він їм друг. Ціль — Гаренхол, Розлоги чи Штормокрай.</p></div>
+    <div class="role"><span class="k">Джаґернаут</span><b>Тайрел</b><p>До 8–9 раунду: дві облогові вежі в Старомісті, Лорас і Королева Шипів у руці. У 10-му обирає жертву.</p></div>
+    <div class="role"><span class="k">Принц</span><b>Мартел</b><p>Повна ізоляція, максимум армії й влади. Єдина реалістична ціль — Розлоги, тому він найпередбачуваніший. «Принц, що ніколи не стане королем».</p></div>
+  </div>
+  <div class="panel">
+    <h3>Три неминучі конфлікти й два блоки</h3>
+    <ul>
+      <li>Облога Вінтерфела (Грейджой — Старк), бій за Чорноводну (Баратеон — Ланістер), бій за Розлоги (Тайрел, Баратеон, Мартел).</li>
+      <li>Природні блоки: Старк + Баратеон проти Грейджоя + Ланістера — усі пари й коаліції на <a href="map.html">мапі союзів</a>.</li>
+      <li>Головний підсумок автора: «як зупинити Старка й Тайрела» — бо їхня сила в кінці гри недооцінена.</li>
+    </ul>
+  </div>
+  <p class="note warn">Інші досвідчені гравці відповідають, що людський фактор ламає ці аксіоми, а статистика різних груп різна (в одних найчастіше виграє Грейджой, в інших — Старк). Сприймайте це як карту мислення, а не прогноз.</p>
+</section>
+
+<section id="decks">
+  <h2>Колоди Вестеросу</h2>
+  <p>Три колоди по 10 карт. Фаза Вестеросу починається з 2-го раунду. Карта «Зима близько» тасує колоду (разом із уже зіграними картами) і тягне нову. У колоді III її немає: за гру ви побачите 9 з 10 її карт, тож її можна рахувати точно.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Колода</th><th>Карта</th><th>Шт.</th><th>Ефект</th><th>Дикуни</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="5">I</td><td>Постачання</td><td class="n">3</td><td>Перерахунок бочок і армій</td><td></td></tr>
+      <tr><td>Збирання армій</td><td class="n">3</td><td>Збір у фортецях (2) і замках (1)</td><td></td></tr>
+      <tr><td>Трон із мечів</td><td class="n">2</td><td><b>Власник Залізного трону</b> обирає: постачання, збір армій або нічого</td><td><span class="icon">+1</span></td></tr>
+      <tr><td>Останні дні літа</td><td class="n">1</td><td>Нічого</td><td><span class="icon">+1</span></td></tr>
+      <tr><td>Зима близько</td><td class="n">1</td><td>Перетасувати й тягнути знову</td><td></td></tr>
+      <tr><td rowspan="5">II</td><td>Битва королів</td><td class="n">3</td><td>Ставки на трьох треках</td><td></td></tr>
+      <tr><td>Гра престолів</td><td class="n">3</td><td>Влада за корони й порти</td><td></td></tr>
+      <tr><td>Темні крила, темні слова</td><td class="n">2</td><td><b>Власник ворона</b> обирає: битва королів, гра престолів або нічого</td><td><span class="icon">+1</span></td></tr>
+      <tr><td>Останні дні літа</td><td class="n">1</td><td>Нічого</td><td><span class="icon">+1</span></td></tr>
+      <tr><td>Зима близько</td><td class="n">1</td><td>Перетасувати й тягнути знову</td><td></td></tr>
+      <tr><td rowspan="7">III</td><td>Напад дикунів</td><td class="n">3</td><td>Дикуни атакують із поточною силою</td><td></td></tr>
+      <tr><td>Під мечем</td><td class="n">2</td><td><b>Власник валірійського меча</b> обирає: без оборони, без «Походу +1» або без обмежень</td><td></td></tr>
+      <tr><td>Буря мечів</td><td class="n">1</td><td>Без наказів оборони</td><td><span class="icon">+1</span></td></tr>
+      <tr><td>Осінні дощі</td><td class="n">1</td><td>Без «Походу +1»</td><td><span class="icon">+1</span></td></tr>
+      <tr><td>Море штормів</td><td class="n">1</td><td>Без набігів</td><td><span class="icon">+1</span></td></tr>
+      <tr><td>Павутина брехні</td><td class="n">1</td><td>Без підтримки</td><td><span class="icon">+1</span></td></tr>
+      <tr><td>Бенкет для ворон</td><td class="n">1</td><td>Без посилення влади</td><td><span class="icon">+1</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted">Українські назви карт Вестеросу, крім «Постачання», «Збирання армій», «Битви королів», «Гри престолів» і «Нападу дикунів» (вони з правил), — мій переклад. Склад колод — з даних онлайн-версії Swords and Ravens.</p>
+
+  <h3>Ймовірності в 2-му раунді</h3>
+  <p class="small muted">«Зима близько» фактично робить результат рівноймовірним серед 9 інших карт, тому P = кількість / 9.</p>
+  <div class="odds">
+    <div class="odd"><b>33%</b><span>збирання армій саме по собі</span></div>
+    <div class="odd"><b>56%</b><span>збирання армій, якщо власник трону обере його на «Троні з мечів»</span></div>
+    <div class="odd"><b>33%</b><span>битва королів саме по собі</span></div>
+    <div class="odd"><b>56%</b><span>битва королів, якщо власник ворона обере її</span></div>
+    <div class="odd"><b>30%</b><span>напад дикунів (колода III)</span></div>
+    <div class="odd"><b>1,17</b><span>кроків треку дикунів у середньому за раунд (+2,3 сили)</span></div>
+  </div>
+  <div class="panel">
+    <h3>Як рахувати</h3>
+    <ul>
+      <li><b>Приклад:</b> у раундах 2–4 з колоди II вийшли «Битва королів», «Гра престолів», «Битва королів». Лишилось 7 карт, серед них 1 битва королів. Шанс битви в 5-му раунді падає з 33% до <b>19%</b> (або до 51%, якщо ворон її обере).</li>
+      <li><b>Усі три битви королів вийшли</b> — наступна можлива лише через «Зиму близько» (≈5%). Час ризикувати жетонами в діях, а не берегти їх на ставки. І саме тоді найкраще грати Дорана: його ефект довго не перекриють.</li>
+      <li><b>Колода III не тасується.</b> Якщо «Павутина брехні» ще не вийшла, кожен раунд без підтримки — реальна загроза для всіх, хто тримається на підтримці (Мартел у Дорнському морі, Баратеон у Чорноводній затоці). Після її виходу можна на неї не зважати.</li>
+      <li><b>Контроль колод:</b> власник трону вирішує долю збирання армій і постачання на «Троні з мечів», власник ворона — битву королів на «Темних крилах», власник меча — заборону на «Під мечем». Це прихована цінність кожного жетона домінування.</li>
+    </ul>
+  </div>
+  <p class="note">Наприклад, якщо Грейджой захопив багато замків-пунктів збору, Баратеон на «Троні з мечів» просто обирає «нічого». Так досвідчений Баратеон знижує шанс збору армій у 2-му раунді приблизно до 33%.</p>
+</section>
+
+<section id="wildlings">
+  <h2>Дикуни: колода й ставки</h2>
+  <p>Трек від 0 до 12, жетон стартує на 2. Кожен значок дикунів на картах Вестеросу — +1 поділка (+2 сили). На 12 атака стається одразу. Перемога Нічної варти скидає трек на 0, поразка — на 2 поділки назад. За гру зазвичай буває 3–5 атак. Нічию серед найнижчих ставок вирішує власник Залізного трону.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>Карта</th><th>Найнижча ставка (дикуни перемогли)</th><th>Решта (дикуни перемогли)</th><th>Найвища ставка (варта перемогла)</th></tr></thead>
+    <tbody>
+      <tr><td>Тиша на Стіні</td><td>нічого</td><td>нічого</td><td>нічого</td></tr>
+      <tr><td>Превентивний набіг</td><td>знищити 2 загони або −2 поділки на найвищому треку</td><td>нічого</td><td>дикуни одразу атакують ще раз із силою 6, без цього гравця</td></tr>
+      <tr><td>Вбивці ворон</td><td>усі лицарі стають солдатами</td><td>2 лицарі стають солдатами</td><td>до 2 солдатів стають лицарями</td></tr>
+      <tr><td>Рейдери Торохтія</td><td>постачання −2</td><td>постачання −1</td><td>постачання +1</td></tr>
+      <tr><td>Збір на Молочній</td><td>скинути всі найсильніші карти Дому з руки</td><td>скинути 1 карту на вибір</td><td>повернути всі скинуті карти Дому в руку</td></tr>
+      <tr><td>Король за Стіною</td><td>на дно всіх трьох треків</td><td>на дно вотчин або двору (на вибір)</td><td>на верх будь-якого треку з жетоном домінування</td></tr>
+      <tr><td>Вершники на мамонтах</td><td>знищити 3 загони</td><td>знищити 2 загони</td><td>повернути 1 скинуту карту Дому</td></tr>
+      <tr><td>Нашестя орди</td><td>знищити 2 загони в замку чи фортеці</td><td>знищити 1 загін</td><td>збір армії в одному своєму замку</td></tr>
+      <tr><td>Розвідник-перевертень</td><td>скинути всю владу</td><td>скинути 2 жетони</td><td>повернути всю ставку</td></tr>
+    </tbody>
+  </table></div>
+  <div class="panel">
+    <h3>Як ставити</h3>
+    <ul>
+      <li><b>З вороном:</b> подивіться верхню карту й ставте під неї. Погану («Вершники на мамонтах», «Король за Стіною») можна сховати під низ колоди. Розповідати іншим, що побачили, можна, показувати — ні. Брехати теж можна.</li>
+      <li><b>Наосліп:</b> або багато (щоб стати найвищою ставкою й забрати нагороду), або нічого. Середня ставка — найгірша.</li>
+      <li><b>Мінімальна ставка:</b> якщо варта явно програє, ставте рівно стільки, щоб не бути найнижчим. Власник трону виграє нічиї, тому йому достатньо зрівнятися з найнижчим.</li>
+      <li><b>Нагорода найвищого</b> не завжди вам потрібна: «Король за Стіною» чудовий, «Тиша на Стіні» — нуль. Не переплачуйте за непотрібне.</li>
+      <li><b>Значок у кожній третій-другій карті Вестеросу:</b> рахуйте, скільки до 12, і тримайте запас жетонів, коли трек близько.</li>
+    </ul>
+  </div>
+  <p class="small muted">Назви карт дикунів — мій переклад; ефекти — з даних онлайн-версії Swords and Ravens.</p>
+</section>
+
+<section id="power">
+  <h2>Економіка влади й ставок</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Ніколи не закінчуйте ставки на нулі.</b> Інакше витрачайте все, крім 1–2 жетонів, якщо напад дикунів малоймовірний <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_15.html" target="_blank" rel="noopener">103%</a>.</li>
+      <li><b>Читайте розмір банку.</b> Багато влади в гравців — пріоритет двір і зірочки. Мало (наприклад, після атаки дикунів) — ставте все на трон: усі женуться за двором, і трон, меч та 1–3 зірочки дістаються дешево.</li>
+      <li><b>Вотчини понад меч майже нічого не дають</b> — позиції 2–6 мало відрізняються (крім нічиїх у бою).</li>
+      <li><b>Багато хто ставить 0</b>, тож 1 жетон часто піднімає вас над сусідом.</li>
+      <li><b>Власник трону</b> на наступній битві королів може ставити мінімум, щоб зрівнятися з найнижчими: нічиї вирішує він. Але право на нічиї дає трон, який ви мали <i>на початку</i> ставок, а не куплений у цьому ж раунді.</li>
+      <li><b>Очікуйте переплат:</b> Баратеон — за трон, Грейджой — за меч. Не змагайтеся з ними там, де вам це не критично.</li>
+      <li><b>Входьте в битву королів багатшим хоча б за двох</b> — тоді ваша позиція на треках майже гарантована.</li>
+    </ul>
+  </div>
+  <p class="note">Суперечка: деякі гравці FFG вважають трон «найважливішим треком» (хід першим, нічиї в ставках і з дикунами), 103% ставить вище двір. Обидва праві залежно від банку.</p>
+</section>
+
+<section id="orders">
+  <h2>Теорія наказів</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Набіг сильніший за оборону.</b> Атака майже завжди йде з підтримкою, а набіг знімає саме її. «Накази оборони мають дуже маргінальну бойову користь» <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_15.html" target="_blank" rel="noopener">103%</a>. І набіг із правильної території захищає вашу власну підтримку.</li>
+      <li><b>Атакуйте малим, підтримуйте великим.</b> Один загін заходить, велика армія стоїть поруч на підтримці. Кораблі майже завжди — підтримка або набіг.</li>
+      <li><b>Раунд «масової тривоги».</b> Після збирання армій усі чекають атак і ставлять оборону. Саме тоді найбезпечніше збирати владу на спірних землях із коронами й робити набіги на чужі посилення влади.</li>
+      <li><b>Солдати краще за жетони влади.</b> П’ять земель під солдатами кращі за п’ять під жетонами: кожна дає ще один наказ. Два солдати у двох землях кращі за двох в одній.</li>
+      <li><b>Облогові вежі — на підтримку.</b> На підтримці вони ніколи не відступають, а в атаці дають «безперервний штурм» ланцюжком замків. Порядок збору: спершу кораблі, лицарі в останню чергу.</li>
+      <li><b>Порядок на троні.</b> Хто ходить раніше, той перший робить набіг. Для власника підтримки, яку можна зняти, порядок важливіший за силу.</li>
+      <li><b>Ворон як стримування.</b> Сам факт, що ви можете змінити наказ після відкриття, змушує сусідів не ризикувати посиленням влади поруч.</li>
+      <li><b>Раунди заборон (колода III):</b>
+        <ul>
+          <li>«Павутина брехні» (без підтримки) — раунд, коли «неприступні» моря падають: Тайрел із Лорасом б’є Східне Літнє море, Мартел — Штормову затоку.</li>
+          <li>«Море штормів» (без набігів) — ризиковані місця підтримки (Чорноводна, Річкорин, Затока Залізних) стають безпечними на раунд.</li>
+          <li>Завжди майте запасний план: зайвий корабель, наказ, яким можна відбити втрачене.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="hand">
+  <h2>Бої й керування рукою</h2>
+  <p>Автор найвідомішого гайду BGG: «серце гри — у керуванні рукою», а не в контролі територій <a class="src" href="https://boardgamegeek.com/thread/1117288/a-strategy-guide-part-3-battle-or-the-all-importan" target="_blank" rel="noopener">BGG</a>. Війну на два фронти програють не через брак загонів, а через брак карт у руці.</p>
+  <div class="panel">
+    <h3>Гра «висока чи низька карта»</h3>
+    <ul>
+      <li>Коли обидва мають повну руку, бій — це «камінь-ножиці-папір». Висока карта гарантує перемогу, але суперник це знає й скидає низьку. Низька карта б’є його низьку, але програє високій.</li>
+      <li>Теорія ігор радить змішану стратегію — приблизно 2/3 високої і 1/3 низької, залежно від цінності карт. Не грайте завжди однаково.</li>
+      <li><b>Шаблон, який варто використовувати:</b> обережні гравці грають «мінімакс» — атакують найсильнішою картою, а обороняються найслабшою. Якщо суперник такий, вигравайте нижчою картою.</li>
+      <li>Ранні бої з повною рукою — найкращий час «вивчати» суперників: як Ланістер реагує на атаку на Річкорин — Псом чи Грегором?</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Цикл руки</h3>
+    <ul>
+      <li><b>Грайте низькі карти якомога раніше.</b> Не «сидіть» на руці: хто цілу гру не оновлює руку, той програє.</li>
+      <li><b>Останню карту грайте на своїх умовах.</b> З однією картою ви — «легка ціль»: бій стає детермінованим. Компроміс між «тримати Дорана/Грегора/Бейлона для вирішального бою» і «не мати їх шість боїв» — суть дизайну гри.</li>
+      <li><b>Тиріон — проти передостанньої карти</b> суперника, а не останньої: ви визначаєте, якої карти в нього не буде наступні шість боїв.</li>
+      <li><b>Не атакуйте суперника з 1–2 картами в руці</b> — він саме хоче програти й оновити руку. Ідіть на інший фронт.</li>
+      <li><b>Змушуйте суперника грати сильні карти не там.</b> Мейс — коли у вас немає солдатів у бою. Віктаріон — в обороні як звичайна трійка.</li>
+      <li><b>Проти Старка дайте йому перемогти Болтоном</b> там, де вам не шкода: він лишається з Великим Джоном і без руки на 3–4 бої. Пістрявком краще скидати Еддарда, ніж Болтона, — тоді Старк змушений грати Болтона.</li>
+      <li><b>Турніри з союзником:</b> домовлені бої, щоб обом прокрутити руку. Посилюють союз, але працюють лише між тими, хто довіряє.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Мечі й вежі</h3>
+    <ul>
+      <li><b>У грі завжди бракує загонів:</b> 5 лицарів, 6 кораблів, 2 облогові вежі на Дім, ліміт постачання, рідкісні збирання армій. Тому мета ранніх боїв — не замки, а вбити загони суперника.</li>
+      <li><b>Не витрачайте мечі на вежі.</b> Еурон проти Пса — погана перемога: загони Ланістера відступлять і повернуться з Грегором.</li>
+      <li><b>Знайте, у кого скільки веж:</b> у Ланістера лише Пес, у Баратеона лише Брієнна (і вона ж його меч), у Старка дві (Родрік і Чорна Риба), у Мартела вежі на сильних картах (Червоний Змій, Арео).</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Доран: три способи</h3>
+    <ul>
+      <li><b>Стримування, а не покарання.</b> Погрожуйте Дораном до атаки. Після атаки на вас краще втратити довіру, ніж витратити його зі злості. Виконана погроза втрачає силу.</li>
+      <li><b>Після битви королів</b> — коли наступна найменш імовірна (рахуйте колоду II). Скинути когось на дно треку перед новими ставками — марно.</li>
+      <li><b>Посеред раунду:</b> скинути суперника на дно Залізного трону — він втрачає порядок ходу й може пропустити похід; на дно вотчин — змінює нічиї в боях до кінця раунду.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="diplo">
+  <h2>Дипломатія для досвідчених</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Грайте з гравцями, а не з грою.</b> Найкращий хід визначає те, що думають інші, а не абстрактна оцінка. Витратьте хід, щоб зрозуміти, хто є хто <a class="src" href="https://boardgamegeek.com/thread/1104355/a-strategy-guide-part-2-diplomacy-or-how-not-to-br" target="_blank" rel="noopener">BGG</a>.</li>
+      <li><b>Ховайте свій стиль.</b> Якщо ви завжди обережні — інколи бийте першим. Непередбачуваність — ресурс.</li>
+      <li><b>Союзи — не з сусідами.</b> «Не дружіть із тими, хто поруч». Сусіди укладають лише пакти про ненапад з датою закінчення: «до 6-го раунду».</li>
+      <li><b>Обіцяна підтримка не гарантована.</b> Накази виконуються по черзі, тож підтримку можна просто не надати в останню мить.</li>
+      <li><b>Час зради:</b> гайд Perry радить не раніше 8-го раунду. Поширені умови розриву пакту: «суперник може взяти 7-й замок» або «почався 9-й раунд».</li>
+      <li><b>Покарання лідера важко організувати:</b> «ніхто не хоче йти на жертву». Тому лідеру часто вдається проскочити — і тому ж ви маєте не виглядати лідером.</li>
+      <li><b>Шантаж кінгмейкером.</b> Якщо сусід зробив вирішальний крок (наприклад, Баратеон взяв Вузьке море), а стіл його не карає — погрожуйте «віддати» гру комусь іншому. Свої загони переведіть у землі без замків: нападники полюють за замками.</li>
+      <li><b>Хто вибув чи відстає — все одно вирішує,</b> хто переможе. Не наживайте ворогів без потреби.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="endgame">
+  <h2>Ендшпіль</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Тримайтеся біля 5 замків</b> — «6 замків роблять вас великою мішенню». Потім беріть два за один раунд <a class="src" href="https://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">103%</a>.</li>
+      <li><b>Ривок у 8-му чи 9-му раунді</b>, або в раунд без підтримки. Решту наказів — оборонні. Сильна позиція має закінчити гру в 9-му, а не чекати 10-го.</li>
+      <li><b>У 10-му раунді «нікому нічого втрачати».</b> Лідери блокують, ті, хто трохи відстає, б’ють того, хто програв великі бої, а «фермери» (Арбор, Драконів Камінь) кидаються на порожні замки.</li>
+      <li><b>Нічия:</b> за правилами 2-го видання — більше земель, потім постачання, потім трон. (103% помилково пише «фортеці»; перевірено за українськими правилами.) Тому в останньому раунді вигідно захоплювати навіть порожні землі без замків.</li>
+      <li><b>Норма Thronemaster:</b> бездіяльність в останньому раунді, коли двоє можуть виграти, — ще не кінгмейкінг; відбивати власні замки — завжди законно.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Джерела</h2>
+  <div class="panel">
+    <ul class="srclist">
+      <li><b>BGG:</b> <a href="https://boardgamegeek.com/thread/1617472/top-down-analysis-balance-power" target="_blank" rel="noopener">Top-down analysis of a balance of power</a> (25 повідомлень), <a href="https://boardgamegeek.com/thread/1104355/a-strategy-guide-part-2-diplomacy-or-how-not-to-br" target="_blank" rel="noopener">A Strategy Guide, Part 2 — Diplomacy</a>, <a href="https://boardgamegeek.com/thread/1117288/a-strategy-guide-part-3-battle-or-the-all-importan" target="_blank" rel="noopener">Part 3 — Battle (hand management)</a>, <a href="https://boardgamegeek.com/thread/1089292/a-strategy-guide-part-1-geography" target="_blank" rel="noopener">Part 1 — Geography</a></li>
+      <li><b>Склад колод і карти дикунів</b> — дані онлайн-версії Swords and Ravens: <a href="https://github.com/Longwelwind/swords-and-ravens" target="_blank" rel="noopener">github.com/Longwelwind/swords-and-ravens</a>; ймовірності пораховано за цими даними.</li>
+      <li><b>Блог 103%:</b> <a href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board.html" target="_blank" rel="noopener">карти й території</a>, <a href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_15.html" target="_blank" rel="noopener">бої, загони й жетони</a>, <a href="https://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">ендшпіль і дипломатія</a></li>
+      <li><b>Гайд Perry французькою:</b> <a href="https://tdf-online.forumactif.org/t2892-strategie" target="_blank" rel="noopener">географія</a>, <a href="https://tdf-online.forumactif.org/t2893-guide-strategique-perrytom-partie-2-diplomatie" target="_blank" rel="noopener">дипломатія</a>, <a href="https://tdf-online.forumactif.org/t2894-guide-strategique-perrytom-partie-3-batailles" target="_blank" rel="noopener">бої</a></li>
+      <li><b>Форуми:</b> <a href="https://ffg-forum-archive.entropicdreams.com/topic/65331-other-strategies/" target="_blank" rel="noopener">FFG — other strategies</a>, <a href="https://tdf-online.forumactif.org/t1535-et-si-on-parlait-un-peu-plus-de-strategie" target="_blank" rel="noopener">tdf-online — про стратегію</a>, Thronemaster (лише уривки з пошуку)</li>
+    </ul>
+    <p class="muted small">Деякі цитати з французьких сторінок взято через переказ, їх варто перевіряти.</p>
+  </div>
+</section>
+</div>
+
+</body>
+</html>

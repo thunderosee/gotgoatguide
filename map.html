@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мапа союзів Вестеросу</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#ECEDEF; --surface:#F8F8FA; --line:#CDD0D6; --ink:#1A1C22; --muted:#5A5F6B; --accent:#8E6A12;
+  --rival:#B23A4A; --contest:#9A6A0B; --peace:#2F7A45; --pincer:#3B6390; --far:#6B7080;
+  --rival-bg:#F3DDE0; --contest-bg:#F1E6CC; --peace-bg:#DCEBDF; --pincer-bg:#DCE5EF; --far-bg:#E4E5E8;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458;
+  --rival:#E8808D; --contest:#DDB04F; --peace:#7CC48D; --pincer:#8EB3DD; --far:#A1A6B2;
+  --rival-bg:#3A2126; --contest-bg:#3A3220; --peace-bg:#1E3324; --pincer-bg:#1F2C3A; --far-bg:#26282E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458;
+  --rival:#E8808D; --contest:#DDB04F; --peace:#7CC48D; --pincer:#8EB3DD; --far:#A1A6B2;
+  --rival-bg:#3A2126; --contest-bg:#3A3220; --peace-bg:#1E3324; --pincer-bg:#1F2C3A; --far-bg:#26282E; color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:1.8rem;padding-top:24px}
+h2{font-size:1.3rem}
+h3{font-size:1.05rem}
+p{margin:0}
+a{color:inherit}
+.muted{color:var(--muted)}
+section{padding-top:28px;display:grid;gap:12px}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 9px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-weight:700;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+
+.mx{display:grid;grid-template-columns:minmax(64px,auto) repeat(6,minmax(0,1fr));gap:3px}
+.mx>button,.mx>span{font:inherit;font-size:.82rem;border:0;border-radius:5px;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;color:var(--ink)}
+.mx .hd{background:transparent;font-weight:700;cursor:pointer;font-size:.78rem;overflow:hidden}
+.mx .hd.row{justify-content:flex-start;padding-left:4px}
+.mx .hd:hover,.mx .hd.on{color:var(--accent)}
+.mx .diag{background:transparent}
+.mx .c{cursor:pointer;font-weight:600}
+.mx .c.rival{background:var(--rival-bg);color:var(--rival)}
+.mx .c.contest{background:var(--contest-bg);color:var(--contest)}
+.mx .c.peace{background:var(--peace-bg);color:var(--peace)}
+.mx .c.pincer{background:var(--pincer-bg);color:var(--pincer)}
+.mx .c.far{background:var(--far-bg);color:var(--far);font-weight:400}
+.mx .c.dim{opacity:.45}
+.mx .c.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.mx button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ab{display:none}
+@media (max-width:560px){.mx .full{display:none}.mx .ab{display:inline}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+
+.panel{display:grid;gap:10px}
+.panel .b{font-size:.92rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:99px;white-space:nowrap;vertical-align:1px}
+.pill.rival{background:var(--rival-bg);color:var(--rival)}
+.pill.contest{background:var(--contest-bg);color:var(--contest)}
+.pill.peace{background:var(--peace-bg);color:var(--peace)}
+.pill.pincer{background:var(--pincer-bg);color:var(--pincer)}
+.pill.far{background:var(--far-bg);color:var(--far)}
+.src{font-size:.72rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:0 5px;border-radius:4px;white-space:nowrap}
+.src:hover{color:var(--ink)}
+.plist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.plist button{font:inherit;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:var(--ink);cursor:pointer;display:grid;gap:2px}
+.plist button:hover,.plist button:focus-visible{border-color:var(--ink);outline:none}
+.plist .t{font-size:.88rem;color:var(--muted)}
+.kv{display:grid;gap:2px}
+.kv .k{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+.blocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.bloc{display:grid;gap:6px;align-content:start}
+.bloc .who{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="map.html" aria-current="page">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<h1>Мапа союзів</h1>
+
+<section>
+  <p class="muted">Усі 15 пар Домів. Клітинка — стосунки на старті. Натисніть клітинку, щоб побачити угоду, союз і кому вигідна їхня війна; натисніть Дім — хто об’єднується проти нього.</p>
+  <div class="layout">
+    <div class="box">
+      <div class="mx" id="mx" role="grid" aria-label="Матриця стосунків Домів"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="box panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <h2>Блоки з трьох і більше Домів</h2>
+  <div class="blocs" id="blocs"></div>
+</section>
+</div>
+
+<script src="alliances.js"></script>
+<script>
+const AB = {stark:"Ст",greyjoy:"Гр",lannister:"Ла",baratheon:"Ба",tyrell:"Та",martell:"Ма"};
+const mx = document.getElementById("mx"), panel = document.getElementById("panel");
+let cells = [], heads = [];
+
+mx.appendChild(document.createElement("span"));
+ORDER.forEach(h => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "hd"; b.dataset.h = h;
+  b.innerHTML = `<span class="full">${escA(HOUSES[h].short)}</span><span class="ab">${AB[h]}</span>`;
+  b.setAttribute("aria-label", HOUSES[h].name);
+  b.addEventListener("click", () => selectHouse(h));
+  mx.appendChild(b); heads.push(b);
+});
+ORDER.forEach(r => {
+  const rh = document.createElement("button");
+  rh.type = "button"; rh.className = "hd row"; rh.dataset.h = r; rh.textContent = HOUSES[r].short;
+  rh.addEventListener("click", () => selectHouse(r));
+  mx.appendChild(rh); heads.push(rh);
+  ORDER.forEach(c => {
+    if (r === c) { const d = document.createElement("span"); d.className = "diag"; d.textContent = "·"; mx.appendChild(d); return; }
+    const p = pairOf(r, c);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "c " + p.t; b.textContent = TYPES[p.t].cell;
+    b.dataset.a = r; b.dataset.b = c;
+    b.setAttribute("aria-label", `${HOUSES[r].short} і ${HOUSES[c].short}: ${TYPES[p.t].label}`);
+    b.addEventListener("click", () => selectPair(r, c));
+    mx.appendChild(b); cells.push(b);
+  });
+});
+document.getElementById("legend").innerHTML = Object.entries(TYPES).map(([k, v]) =>
+  `<span><i style="background:var(--${k}-bg);outline:1px solid var(--${k})"></i><b>${v.cell}</b> — ${v.desc}</span>`).join("");
+
+function mark(fn, hset){
+  cells.forEach(c => { const s = fn(c); c.classList.toggle("sel", s === 2); c.classList.toggle("dim", s === 0); });
+  heads.forEach(h => h.classList.toggle("on", hset.includes(h.dataset.h)));
+}
+function selectPair(x, y){
+  const p = pairOf(x, y);
+  mark(c => ((c.dataset.a === x && c.dataset.b === y) || (c.dataset.a === y && c.dataset.b === x)) ? 2 : 0, [x, y]);
+  panel.innerHTML = `<h2>${escA(HOUSES[p.a].short)} × ${escA(HOUSES[p.b].short)}</h2>
+    <div><span class="pill ${p.t}">${TYPES[p.t].label}</span></div>
+    <p class="b">Кордон: ${escA(p.border)}</p>
+    ${pairBody(p)}
+    <div>${srcLinks(p.src)}</div>
+    <p class="b">Плани: <a href="${HOUSES[p.a].url}">${escA(HOUSES[p.a].name)}</a>, <a href="${HOUSES[p.b].url}">${escA(HOUSES[p.b].name)}</a></p>`;
+  history.replaceState(null, "", "#" + p.a + "-" + p.b);
+}
+function selectHouse(h){
+  mark(c => (c.dataset.a === h || c.dataset.b === h) ? 1 : 0, [h]);
+  const g = AGAINST[h];
+  const list = ORDER.filter(o => o !== h).map(o => {
+    const p = pairOf(h, o);
+    return `<li><button type="button" data-o="${o}"><span><b>${escA(HOUSES[o].short)}</b> <span class="pill ${p.t}">${TYPES[p.t].label}</span></span><span class="t">${escA(p.deal || p.together)}</span></button></li>`;
+  }).join("");
+  panel.innerHTML = `<h2>${escA(HOUSES[h].name)}</h2>
+    <div class="kv"><span class="k">Проти них об’єднуються</span><span>${escA(g.who)}</span></div>
+    <div class="kv"><span class="k">Як їх зупиняють</span><span>${escA(g.how)}</span></div>
+    <div class="kv"><span class="k">Кого кличуть на допомогу</span><span>${escA(g.reply)}</span></div>
+    <div class="kv"><span class="k">Пари</span><ul class="plist">${list}</ul></div>
+    <p class="b"><a href="${HOUSES[h].url}">План Дому →</a></p>`;
+  panel.querySelectorAll("button[data-o]").forEach(b => b.addEventListener("click", () => selectPair(h, b.dataset.o)));
+  history.replaceState(null, "", "#" + h);
+}
+
+document.getElementById("blocs").innerHTML = BLOCS.map(b => {
+  const who = b.who.map(h => HOUSES[h].short).join(" + ") + (b.vs ? " проти " + b.vs.map(h => HOUSES[h].short).join(" + ") : "");
+  return `<div class="box bloc"><h3>${escA(b.title)}</h3><span class="who">${escA(who)}</span><p>${escA(b.text)}</p><div>${srcLinks(b.src)}</div></div>`;
+}).join("");
+
+const hash = location.hash.slice(1);
+const hp = hash.split("-");
+if (hp.length === 2 && HOUSES[hp[0]] && HOUSES[hp[1]]) selectPair(hp[0], hp[1]);
+else selectHouse(HOUSES[hash] ? hash : "tyrell");
+</script>
+</body>
+</html>

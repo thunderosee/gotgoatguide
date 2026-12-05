@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>План Дому Мартелів</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: одна колонка ~ 780px, липка навігація; раунди як таймлайн, сценарії як «якщо → роби». Палітра: дорнське сонце — помаранчеве на нейтральному камені */
+:root{
+  --bg:#EEEDEB; --surface:#F9F8F6; --line:#D3CEC7; --ink:#201B17; --muted:#625A51;
+  --primary:#A2470E; --gold:#8E6A12; --rose:#A83F4A; --blue:#3B5F86; --ally:#3E7A47;
+  --gold-soft:#ECE2C6; --primary-soft:#F1DFD2; --rose-soft:#F1DCDF; --blue-soft:#DCE4EE;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14110F; --surface:#1D1916; --line:#36302A; --ink:#EDE7E1; --muted:#AA9F94;
+  --primary:#EE9455; --gold:#D9B458; --rose:#E08490; --blue:#8FB0D6; --ally:#7FC08A;
+  --gold-soft:#3A3220; --primary-soft:#3A2618; --rose-soft:#3A2126; --blue-soft:#1F2C3A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110F; --surface:#1D1916; --line:#36302A; --ink:#EDE7E1; --muted:#AA9F94;
+  --primary:#EE9455; --gold:#D9B458; --rose:#E08490; --blue:#8FB0D6; --ally:#7FC08A;
+  --gold-soft:#3A3220; --primary-soft:#3A2618; --rose-soft:#3A2126; --blue-soft:#1F2C3A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;color:var(--primary)}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--primary)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+header.hero{padding-block:24px 12px}
+.motto{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.75rem;padding:4px 10px;border-radius:99px;background:var(--primary-soft);color:var(--primary)}
+.chip.gold{background:var(--gold-soft);color:var(--gold)}
+
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+nav.toc .row{max-width:780px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;font-size:.9rem;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface);color:var(--ink);outline:none}
+
+section{padding-top:32px;display:grid;gap:14px;scroll-margin-top:56px}
+.lead{font-size:1.08rem}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px;min-width:0}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:var(--muted);font-size:.95rem}
+.src{font-family:var(--mono);font-size:.68rem;color:var(--blue);background:var(--blue-soft);padding:1px 6px;border-radius:4px;text-decoration:none;white-space:nowrap;vertical-align:1px}
+a.src:hover{text-decoration:underline}
+
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.start .panel{gap:4px}
+.start b{font-family:var(--display);font-size:1.2rem}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.trk{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.trk span{font-size:.85rem;color:var(--muted)}
+.trk b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+
+.round{display:grid;grid-template-columns:40px 1fr;gap:16px}
+.round .num{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1;text-align:right;padding-top:2px}
+.round .body{display:grid;gap:12px;min-width:0;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.orders{display:grid;gap:8px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.order .where{font-weight:700}
+.order .tok{font-family:var(--mono);font-size:.74rem;padding:3px 8px;border-radius:5px;background:var(--primary-soft);color:var(--primary);white-space:nowrap}
+.order .tok.cp{background:var(--gold-soft);color:var(--gold)}
+.order .tok.def{background:var(--rose-soft);color:var(--rose)}
+.order .why{grid-column:1/-1;color:var(--muted);font-size:.95rem}
+@media (max-width:480px){.round{grid-template-columns:1fr}.round .num{text-align:left;font-size:2rem}}
+
+.scen{display:grid;gap:12px}
+.if{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.if .cond{font-family:var(--display);font-size:1.05rem;font-weight:700}
+.if .cond span{color:var(--gold)}
+
+.house{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.house:last-child{border-bottom:0}
+.house .hn{font-family:var(--display);font-size:1.3rem;font-weight:700}
+.house .rel{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.rel.ally{color:var(--ally)} .rel.rival{color:var(--rose)} .rel.mixed{color:var(--gold)}
+.house .txt{display:grid;gap:6px;min-width:0}
+@media (max-width:520px){.house{grid-template-columns:1fr;gap:6px}}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.tools input:focus-visible,.zbtn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.zbtn{font:inherit;font-size:.85rem;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.zbtn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--bg)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+#names table{min-width:600px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:700;font-size:1rem;color:var(--gold)}
+td.ua{font-weight:700;min-width:180px}
+td.ua [contenteditable]{outline:none;border-radius:4px;padding:1px 3px;margin:-1px -3px;display:inline-block;min-width:60px}
+td.ua [contenteditable]:focus{background:var(--gold-soft)}
+.mark{font-family:var(--mono);font-size:.68rem;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.mark.ok{background:var(--primary-soft);color:var(--primary)}
+.mark.book{background:var(--blue-soft);color:var(--blue)}
+.mark.guess{background:var(--gold-soft);color:var(--gold)}
+.mark.mine{background:var(--rose-soft);color:var(--rose)}
+td.zone{color:var(--muted);white-space:nowrap}
+tr.focus td.en{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.88rem;color:var(--muted)}
+.srclist{display:grid;gap:8px;font-size:.92rem}
+.srclist li{overflow-wrap:anywhere}
+footer{padding-top:40px;color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+
+/* Дипломатія зі спільних даних */
+.dp{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dp:last-of-type{border-bottom:0}
+.dp-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.dp-h a{font-weight:700;font-size:1.08rem}
+.dp-b{font-size:.88rem;color:var(--muted)}
+.dp-s{margin-top:2px}
+.dp p{font-size:.96rem}
+.dp-more{padding-top:10px}
+.pill{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.pill.rival{background:#F3DDE0;color:#B23A4A}.pill.contest{background:#F1E6CC;color:#8A5E07}
+.pill.peace{background:#DCEBDF;color:#2F7A45}.pill.pincer{background:#DCE5EF;color:#3B6390}.pill.far{background:#E4E5E8;color:#5A5F6B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill{filter:invert(.88) hue-rotate(180deg)}}
+:root[data-theme="dark"] .pill{filter:invert(.88) hue-rotate(180deg)}
+.startlist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.startlist .muted{font-size:.92rem}
+</style>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-family:var(--body);font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html" aria-current="page">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<header class="hero"><h1>Дім Мартелів</h1></header>
+</div>
+
+<nav class="toc" aria-label="Розділи"><div class="row">
+  <a href="#idea">Ідея</a><a href="#question">Чекати чи бити</a><a href="#opening">Раунди 1–3</a><a href="#fleet">Флот</a><a href="#mid">Мітельшпіль</a><a href="#end">Ендшпіль</a><a href="#diplo">Дипломатія</a><a href="#bids">Ставки й Доран</a><a href="#cards">Карти</a><a href="#pro">Для досвідчених</a><a href="names.html#martell">Назви ↗</a><a href="#sources">Джерела</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="idea">
+  <h2>Фортеця, з якої важко вийти</h2>
+  <p>Мартели — один із найважчих Домів для перемоги: їх легко захищати й важко добити, тому Мартел часто фінішує «пристойно», але рідко першим. Перемога майже завжди приходить у 10-му раунді, а не раніше.</p>
+  <div class="panel">
+    <h3>Сильні й слабкі сторони</h3>
+    <ul>
+      <li><b>Сильні:</b> 2 зірочки з першого раунду (можна збирати армію через «Посилення влади ★» у Сонцеспису), Дорнське море як недосяжна база підтримки, лише двоє сусідів, найкращі оборонні карти (Аріанна, Доран).</li>
+      <li><b>Слабкі:</b> одна фортеця, мало місць для збору влади (рання битва королів б’є по вас найболючіше), бідний на бочки старт, і будь-яка ціль поза Дорном далеко від вашої бази.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Шлях до 7 замків</h3>
+    <p><b>Ядро (4):</b> Сонцеспис (фортеця), Айронвуд, Зорепад, Штормокрай (замки) <a class="src" href="https://boardgamegeek.com/thread/1089292/a-strategy-guide-part-1-geography" target="_blank" rel="noopener">BGG</a>.</p>
+    <p><b>+3:</b> майже завжди через Тайрела: Розлоги, Небосад, Староміст. Альтернатива — Драконів Камінь через Штормову затоку («місія неможлива» без Старка) <a class="src" href="https://boardgamegeek.com/thread/1756264/investigation-of-martells-options" target="_blank" rel="noopener">BGG</a>.</p>
+    <p class="muted small">Більшість перемог Мартела — 6 замків і добре постачання наприкінці 10-го раунду.</p>
+  </div>
+  <div class="panel"><h3>Старт</h3><ul class="startlist"><li><b>Сонцеспис</b> — лицар + солдат. <span class="muted">фортеця, порт у Східне Літнє море, гарнізон 2; 1 бочка, 1 корона</span></li><li><b>Соляне узбережжя</b> — солдат. <span class="muted">1 бочка; межує із Зорепадом і Айронвудом</span></li><li><b>Дорнське море</b> — корабель. <span class="muted">серце вашої оборони</span></li></ul><p class="muted small">Треки: залізний трон 4-те · вотчини 3-тє · королівський двір 3-тє · постачання 2 · влада 5.</p></div>
+  <p class="note">3-тє місце при дворі — 2 зірочки. Двоє ваших сусідів стартують слабше: у Тайрела 0 зірочок, у Баратеона 1. Це ваша перевага на перші раунди.</p>
+</section>
+
+<section id="question">
+  <h2>Чекати чи бити?</h2>
+  <div class="panel">
+    <h3>«Говори тихо й тримай велику палицю»</h3>
+    <ul>
+      <li>Не загрожуйте сусідам, укріпіть кільце навколо Дорнського моря, нарощуйте армію через «Посилення влади ★» і бийте в середині гри, коли сусід ослаб <a class="src" href="https://boardgamegeek.com/thread/911615/how-win-martell" target="_blank" rel="noopener">BGG</a>.</li>
+      <li>Аналітик BGG визнає, що «черепаха й очікування помилок» на практиці працює досить успішно, бо сусіди-люди помиляються <a class="src" href="https://boardgamegeek.com/thread/1756264/investigation-of-martells-options" target="_blank" rel="noopener">BGG</a>.</li>
+      <li>Французькі гравці: атаки в 1–2 раунді «надто випадкові» <a class="src" href="https://tdf-online.forumactif.org/t179-les-martell-a-l-attaque" target="_blank" rel="noopener">tdf</a>.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>«Мартел — Дім ривка»</h3>
+    <ul>
+      <li>Той самий аналітик для досвідченого столу радить агресію з самого старту проти Тайрела, бо атака на Баратеона — тупик (Гавань і Штормова затока надто захищені).</li>
+      <li>Ранній морський удар на Тайрела у 2-му раунді (3 кораблі проти одного) іноді працює — але лише якщо не випала карта збирання армій, і робить вас ворогом усього півдня <a class="src" href="https://boardgamegeek.com/thread/1272973/how-to-properly-play-martell-no-muster-from-cards" target="_blank" rel="noopener">BGG</a>.</li>
+      <li>Гравець із 200+ партіями відповідає: з десяти таких спроб Мартел виграє одну-дві й буде розгромлений у п’яти-шести.</li>
+    </ul>
+  </div>
+  <p class="note"><b>Мій висновок для вашого столу новачків:</b> терпляча гра. Займіть свої чотири замки, збирайте армію щораунду, тримайте море, а бийте тоді, коли Тайрел чи Баратеон увʼязнуть у війні з кимось іншим.</p>
+</section>
+
+<section id="opening">
+  <h2>Раунди 1–3</h2>
+
+  <div class="panel">
+    <h3>Перед першим раундом: переговори</h3>
+    <ul>
+      <li><b>Баратеон:</b> «Штормокрай нейтральний до 4–5 раунду», ви не будуєте кораблі в порту Штормокраю, він не заходить у Східне Літнє море. Така угода вигідна вам: Штормокрай ваш, щойно ви захочете, бо ви підтримуєте його з Дорнського моря, а Баратеон — ні <a class="src" href="https://boardgamegeek.com/thread/911615/how-win-martell" target="_blank" rel="noopener">BGG</a>.</li>
+      <li><b>Тайрел:</b> домовтеся про Ущелину принца. Варіанти: нейтральна до 3 раунду, або ваша — «так у нас обох буде однаково бочок, а в тебе ще й Арбор для влади».</li>
+      <li><b>Старк і Ланістер:</b> далекі союзники. Старк — проти Баратеона на морі, Ланістер — проти Тайрела.</li>
+    </ul>
+    <p class="note">Мартелу потрібні союзники. Але натякайте сусідам, що в разі нападу ви відповісте Дораном: «нічого болючішого, ніж отримати Дорана одразу після того, як витратив усю владу на зірочки».</p>
+  </div>
+
+  <div class="round">
+    <div class="num">1</div>
+    <div class="body">
+      <p><b>Фази Вестеросу немає.</b> Найпоширеніший дебют — французька спільнота називає його «єдиним життєздатним» <a class="src" href="https://tdf-online.forumactif.org/t2853-meilleures-ouvertures-par-famille-en-2eme-edition" target="_blank" rel="noopener">tdf</a> <a class="src" href="https://boardgamegeek.com/thread/1756264/investigation-of-martells-options" target="_blank" rel="noopener">BGG</a>:</p>
+      <div class="orders">
+        <div class="order"><span class="where">Сонцеспис (лицар + солдат)</span><span class="tok cp">Посилення влади ★</span>
+          <span class="why">Замість влади збираєте армію на 2 очки: корабель у Дорнське море й солдата в Сонцеспис. Два кораблі в Дорнському морі не викликають підозр і готові як до оборони, так і до удару.</span></div>
+        <div class="order"><span class="where">Дорнське море (корабель)</span><span class="tok">Похід +1 ★</span>
+          <span class="why">У Східне Літнє море. «Обов’язково», інакше Баратеон просто займе його. «Похід +1» також дозволяє виграти бій, якщо Баратеон поліз туди першим.</span></div>
+        <div class="order"><span class="where">Соляне узбережжя (солдат)</span><span class="tok">Похід 0</span>
+          <span class="why">У Зорепад: замок і бочка. На Соляному узбережжі покладіть жетон влади (там бочка).</span></div>
+      </div>
+      <div class="panel">
+        <h3>Альтернативи</h3>
+        <ul>
+          <li><b>«Влада замість Зорепаду»:</b> на Соляному узбережжі Посилення влади (+1). Ви йдете в 2-й раунд із більшою кількістю жетонів, що рятує при ранній битві королів. Досвідчений гравець BGG вважає це важливішим за бочку; інший — навпаки <a class="src" href="https://boardgamegeek.com/thread/911615/how-win-martell" target="_blank" rel="noopener">BGG</a>.</li>
+          <li><b>«Захоплення Штормокраю» (103%):</b> Сонцеспис Похід +1 — лицар у Штормокрай, солдат в Айронвуд; Соляне узбережжя Похід −1 у Зорепад. Більше замків, але без збору армії й з ризиком сварки з Баратеоном, який іноді теж іде туди в 1-му раунді.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="round">
+    <div class="num">2</div>
+    <div class="body">
+      <p><b>Спершу фаза Вестеросу.</b> Реагуйте на карти:</p>
+      <ul>
+        <li><b>«Збирання армій»:</b> Сонцеспис 2, Зорепад 1. Кораблі в Східне Літнє море; якщо Тайрел ще не тримає Західне Літнє море, корабель із Зорепаду можна поставити прямо туди — Тайрел цього дуже боїться.</li>
+        <li><b>«Битва королів»:</b> найгірша карта для Мартела. Головне — зберегти хоча б одну зірочку для «Посилення влади ★».</li>
+        <li><b>«Постачання»:</b> швидко добирайтеся до 4 бочок: Сонцеспис, Соляне узбережжя, Зорепад, Ущелина принца.</li>
+      </ul>
+      <div class="orders">
+        <div class="order"><span class="where">Сонцеспис</span><span class="tok">Похід +1 ★</span>
+          <span class="why">Лицар у Зорепад (лицар захищає краще, ніж солдат, якого вб’є Мейс Тайрел), солдат у Кістяну дорогу (корона). Один солдат лишається для наступного «Посилення влади ★».</span></div>
+        <div class="order"><span class="where">Дорнське море</span><span class="tok">Підтримка +1 ★</span>
+          <span class="why">Дістає Штормокрай, Кістяну дорогу, Айронвуд і Сонцеспис. Дорнське море межує лише зі Східним Літнім, тож поки Східне ваше, цю підтримку ніхто не зніме.</span></div>
+        <div class="order"><span class="where">Східне Літнє море</span><span class="tok def">Набіг / Оборона</span>
+          <span class="why">Оборона, якщо поруч кораблі Баратеона чи Тайрела. Набіг — на Західне Літнє море чи Штормову затоку, коли там чужа підтримка.</span></div>
+        <div class="order"><span class="where">Соляне узбережжя / Зорепад</span><span class="tok cp">Посилення влади</span>
+          <span class="why">Мартел бідний на владу — збирайте її скрізь, де безпечно.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="round">
+    <div class="num">3</div>
+    <div class="body">
+      <ul>
+        <li><b>Айронвуд</b> (замок) — займіть, це центр вашої мережі підтримки: межує із Зорепадом, Ущелиною принца, Кістяною дорогою, Сонцесписом і Дорнським морем.</li>
+        <li><b>Штормокрай</b> — за угодою з Баратеоном або коли він зайнятий Гаванню. З підтримкою з Дорнського моря його легко втримати.</li>
+        <li><b>Ущелина принца</b> (бочка, корона) — лише в межах домовленості з Тайрелом. «Багато воєн починається саме через неї».</li>
+      </ul>
+      <p class="note">До кінця 3-го раунду добре мати 3–4 замки (Сонцеспис, Зорепад, Айронвуд, можливо Штормокрай), 3 кораблі й хоча б одну зірочку.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fleet">
+  <h2>Флот Мартелів</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Дорнське море</b> — перший пріоритет: 2–3 кораблі з підтримкою. Звідси ви тримаєте весь Дорн і Штормокрай.</li>
+      <li><b>Східне Літнє море</b> — 1–2 кораблі. Межує із Західним Літнім (Тайрел), Штормовою затокою (Баратеон) і Дорнським. Хто тримає Східне, той може зняти підтримку з Дорнського, тому його втрата дуже небезпечна.</li>
+      <li><b>Порт Сонцеспису</b> — будуйте туди кораблі навіть під блокадою, збирайте владу.</li>
+      <li><b>Порт Штормокраю</b> — відкриває Штормову затоку. Удар на неї без Старка — «місія неможлива»: Баратеон тримає там 3 кораблі, підтримку й Салладора Саана.</li>
+      <li><b>Західне Літнє море</b> — реальніша морська ціль. Оборона Тайрела там слабша, особливо після Дорана, що забрав його зірочки.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mid">
+  <h2>Мітельшпіль: якщо… то…</h2>
+  <div class="scen">
+    <div class="if"><div class="cond"><span>Якщо</span> Тайрел і Баратеон воюють між собою</div>
+      <ul><li>Ідеально. Ставте набіг на Кістяній дорозі щораунду: ваша потенційна допомога — ваша дипломатична валюта. Обидва проситимуть вас.</li>
+      <li>Нарощуйте армію й флот, обирайте момент удару.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> Тайрел ослаб</div>
+      <ul><li>Наземний похід: почніть із Тривежжя трьома лицарями (бочка; звідти можна зробити набіг на Староміст), потім Дорнське прикордоння. Перенесіть центр підтримки з Айронвуду в Ущелину принца <a class="src" href="https://boardgamegeek.com/thread/1756264/investigation-of-martells-options" target="_blank" rel="noopener">BGG</a>.</li>
+      <li>Морем — Західне Літнє море, коли Доран забрав у Тайрела зірочки.</li>
+      <li>Бережіться Лораса й Королеви Шипів: вони можуть перенести війну у ваш Дорн.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> Баратеон ослаб (війна зі Старком чи Тайрелом)</div>
+      <ul><li>Штормокрай, потім Королівський ліс. Штормову затоку беріть лише зі Старком-союзником.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> Тайрел і Баратеон домовились проти вас</div>
+      <ul><li>Найгірший сценарій. Оборона в Дорні вам по силах (Аріанна, Дорнське море), але перемоги так не буде.</li>
+      <li>Шукайте Ланістера (проти Тайрела) і Старка (проти Баратеона) — союз «через голову» сусідів.</li></ul></div>
+  </div>
+</section>
+
+<section id="end">
+  <h2>Ендшпіль</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Ціль — 6 замків і добре постачання на кінець 10-го раунду.</b> Сім для Мартела майже завжди означає зайти в Простір Тайрела.</li>
+      <li><b>Удар у 10-му раунді на Розлоги</b> з Кістяної дороги (2 облогові вежі + лицар + «Похід +1») — «улюблений план усіх», але Королева Шипів може зняти ваш похід <a class="src" href="https://boardgamegeek.com/thread/1756264/investigation-of-martells-options" target="_blank" rel="noopener">BGG</a>. Ходіть після Тайрела й Баратеона.</li>
+      <li><b>Доран</b> перед вирішальним раундом: скиньте суперника з треку двору, щоб у нього не було «Походу +1» і «Оборони +2».</li>
+      <li><b>Останній раунд:</b> кораблі в Східному й Західному Літньому морі — міст на порожні замки Тайрела.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="diplo">
+  <h2>Дипломатія з кожним Домом</h2>
+  <div class="panel"><div id="diplo-list" data-house="martell"></div></div>
+</section>
+
+<section id="bids">
+  <h2>Ставки й найсильніша карта</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Королівський двір:</b> ваша стратегія тримається на «Посиленні влади ★». Зберегти хоча б одну зірочку — головне в кожній битві королів.</li>
+      <li><b>Вотчини:</b> меч корисний, особливо коли збирань армій мало.</li>
+      <li><b>Залізний трон:</b> ходити раніше за Тайрела означає вільно робити набіги й залишати території <a class="src" href="https://boardgamegeek.com/thread/1756264/investigation-of-martells-options" target="_blank" rel="noopener">BGG</a>.</li>
+      <li><b>Влади мало завжди.</b> Збирайте її при кожній нагоді й не лишайтеся з нулем.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Як використовувати Дорана</h3>
+    <ul>
+      <li>Доран одразу скидає суперника на дно обраного треку впливу. Аналітик BGG: «Дорана часто марнують як стримування, але для цього є Аріанна. Доран — одна з найагресивніших карт у грі».</li>
+      <li>Найкраще — одразу після битви королів: забрати в обраного ворога зірочки, Залізний трон чи меч.</li>
+      <li>Або щоб відібрати в майбутньої жертви «Посилення влади ★» перед вашою атакою.</li>
+      <li>Він повертається в руку приблизно раз на 3 раунди. Обирайте ціль уважно.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="cards">
+  <h2>Карти Мартелів і небезпечні карти сусідів</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Сила</th><th>Карта</th><th>Мечі / вежі</th><th>Ефект і як грати</th></tr></thead>
+      <tbody>
+        <tr><td class="num">4</td><td><b>Червоний Змій</b></td><td>2 мечі, 1 вежа</td><td>Без ефекту. Найсильніша ударна карта; грайте агресивно.</td></tr>
+        <tr><td class="num">3</td><td><b>Арео Гота</b></td><td>1 вежа</td><td>Без ефекту.</td></tr>
+        <tr><td class="num">2</td><td><b>Обара Сенд</b></td><td>1 меч</td><td>Без ефекту.</td></tr>
+        <tr><td class="num">2</td><td><b>Темна Зоря</b></td><td>1 меч</td><td>Без ефекту.</td></tr>
+        <tr><td class="num">1</td><td><b>Німерія Сенд</b></td><td>—</td><td>В обороні отримує вежу, в атаці — меч.</td></tr>
+        <tr><td class="num">1</td><td><b>Аріанна Мартел</b></td><td>—</td><td>Якщо ви обороняєтеся й програли, нападник не може зайти на територію (повертається звідки прийшов). Ваші загони все одно відступають. «Мабуть, найкраща оборонна карта» — бережіть проти облогових веж і Лораса.</td></tr>
+        <tr><td class="num">0</td><td><b>Доран Мартел</b></td><td>—</td><td>Одразу скидає суперника на дно обраного треку впливу.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Чого чекати від сусідів</h3>
+    <ul>
+      <li><b>Тайрел:</b> Мейс 4 знищує вашого солдата (тому в Зорепад краще лицаря); Лорас 3 — ланцюжок атак, після падіння Зорепаду загрожує Сонцеспису; Королева Шипів знімає ваш наказ поруч із боєм.</li>
+      <li><b>Баратеон:</b> Станіс 4; Салладор Саан обнуляє ваші кораблі, якщо його підтримують; Пістрявко може скинути Дорана чи Червоного Змія з вашої руки.</li>
+    </ul>
+  </div>
+  <p class="note">Ефекти — за онлайн-версією Swords and Ravens і розбором карт на BGG; назви карт — мій переклад, звірте з картками.</p>
+</section>
+
+
+<section id="pro">
+  <h2>Просунута гра за Мартелів</h2>
+  <p class="muted small">Загальна теорія (колоди, ставки, рука) — у розділі <a href="advanced.html">Просунута теорія</a>.</p>
+  <div class="panel">
+    <h3>Карти: зв’язки й послідовність</h3>
+    <ul>
+      <li><b>Доран — стримування, а не покарання</b> <a class="src" href="https://tdf-online.forumactif.org/t2894-guide-strategique-perrytom-partie-3-batailles" target="_blank" rel="noopener">tdf</a>. Найсильніший момент — одразу після битви королів, коли наступна найменш імовірна. Доран на Тайрела до першої битви королів — помилка новачка.</li>
+      <li><b>Доран посеред раунду:</b>
+        <ul>
+          <li>Скинути суперника на дно Залізного трону — він може пропустити свій хід походу.</li>
+          <li>На дно вотчин — змінює нічиї в боях до кінця раунду. Валірійський меч одразу переходить, і новий власник може використати його в цьому ж бою.</li>
+          <li>Уже поставлені зірочки лишаються дійсними.</li>
+        </ul>
+      </li>
+      <li><b>Аналітик BGG:</b> «Дорана марнують як погрозу — для цього є Аріанна. Доран — одна з найагресивніших карт»: забрати в обраного ворога «Посилення влади ★» перед вашою атакою, або трон і меч після битви королів <a class="src" href="https://boardgamegeek.com/thread/1756264/investigation-of-martells-options" target="_blank" rel="noopener">BGG</a>.</li>
+      <li><b>Аріанна</b> — бережіть проти облогових веж і Лораса; тримайте в резерві, якщо Баратеон наближається до 7 замків. За FAQ похід Лораса після Аріанни знімається.</li>
+      <li><b>Не лишайте самотнього солдата в Зорепаді</b> — він кличе швидкого Лораса й змушує витратити Аріанну. Айронвуд безпечніший.</li>
+      <li><b>Червоний Змій</b> — грайте як Еддарда, щоб нищити загони. Але він — одна з двох ваших веж (ще Арео; Німерія — лише в обороні), тож проти мечів Тайрела вам важко уникати втрат. Не «збирайте» мечі — використовуйте.</li>
+      <li><b>Фіктивні атаки й турніри</b> з дружнім сусідом допомагають швидше повернути Дорана в руку.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Стратегія вищого рівня</h3>
+    <ul>
+      <li><b>Для досвідченого столу аналітик BGG радить війну з Тайрелом від старту</b> — атака на Баратеона безнадійна. Сухопутний маршрут:
+        <ol>
+          <li>Тривежжя трьома лицарями. Тайрел втрачає бочку й мусить обирати між обороною Західного Літнього моря й підтримкою з Небосаду. Звідти ж ваш набіг на Староміст.</li>
+          <li>Далі Дорнське прикордоння.</li>
+          <li>Перенесіть центр підтримки з Айронвуду в Ущелину принца й будьте вище за Тайрела на троні.</li>
+        </ol>
+      </li>
+      <li><b>Морський маршрут:</b> Західне Літнє море (максимальна оборона Тайрела там ~8). Доран забирає його зірочки, меч, фіктивні атаки виснажують руку. Штормова затока без Старка — «місія неможлива».</li>
+      <li><b>Східне Літнє море</b> — єдина зона, що підтримує і Штормокрай, і Зорепад; тому її найчастіше атакують набігами.</li>
+      <li><b>Проти подвійного тиску</b> Баратеон + Тайрел: 2–3 кораблі з підтримкою в Дорнському морі, 1 у Східному Літньому, збір армії в Сонцеспису, фронт в Айронвуді.</li>
+      <li><b>Реалістична мета</b> — 6 замків і добре постачання на кінець 10-го раунду, а не 7.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Як сильні суперники грають проти вас</h3>
+    <ul>
+      <li>Пістрявко скидає Дорана або Червоного Змія.</li>
+      <li>«Павутина брехні» ламає підтримку з Дорнського моря; набіги на Східне Літнє море.</li>
+      <li>Коли Доран очевидно на підході — вбивають ваші загони заздалегідь; Королева Шипів знімає ваш похід у 10-му раунді.</li>
+      <li>Ранній агресивний Тайрел часто розбиває Мартела. Один французький гравець — 8 разів із 17.</li>
+      <li><b>Відповідь:</b> нехай Доран завжди буде в руці, коли сусіди планують атаку; тримайте Східне Літнє море.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="sources">
+  <h2>Джерела</h2>
+  <div class="panel">
+    <ul class="srclist">
+      <li><b>Правила</b> «Гри престолів» (друге видання) українською й англійською: нейтральні лорди, порти, нічия наприкінці гри.</li>
+      <li><b>Дані мапи, старт і карти</b> — відкритий код онлайн-версії Swords and Ravens: <a href="https://github.com/Longwelwind/swords-and-ravens" target="_blank" rel="noopener">github.com/Longwelwind/swords-and-ravens</a></li>
+      <li><b>BGG, про Мартелів:</b> <a href="https://boardgamegeek.com/thread/911615/how-win-martell" target="_blank" rel="noopener">How to Win with Martell</a> (25 повідомлень), <a href="https://boardgamegeek.com/thread/1756264/investigation-of-martells-options" target="_blank" rel="noopener">Investigation of Martell's options</a>, <a href="https://boardgamegeek.com/thread/1272973/how-to-properly-play-martell-no-muster-from-cards" target="_blank" rel="noopener">How to properly play Martell</a> (25 повідомлень)</li>
+      <li><b>BGG, загальне:</b> <a href="https://boardgamegeek.com/thread/861843/a-collection-of-opening-moves-and-first-round-stra" target="_blank" rel="noopener">збірка дебютів</a>, <a href="https://boardgamegeek.com/thread/1089292/a-strategy-guide-part-1-geography" target="_blank" rel="noopener">гайд з географії</a>, <a href="https://boardgamegeek.com/thread/3383336/house-card-descriptions-and-strategy-for-all-8-hou" target="_blank" rel="noopener">карти всіх Домів</a>, <a href="https://boardgamegeek.com/thread/1745386/depth-analysis-tyrells-strategy-and-late-game-obj" target="_blank" rel="noopener">аналіз Тайрелів (розділ про Мартела)</a></li>
+      <li><b>Блог 103%:</b> <a href="http://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board.html" target="_blank" rel="noopener">Мартели</a>, <a href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_15.html" target="_blank" rel="noopener">ставки</a>, <a href="http://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">союзи</a></li>
+      <li><b>Французькі форуми:</b> <a href="https://tdf-online.forumactif.org/t2853-meilleures-ouvertures-par-famille-en-2eme-edition" target="_blank" rel="noopener">найкращі дебюти 2-го видання</a>, <a href="https://tdf-online.forumactif.org/t179-les-martell-a-l-attaque" target="_blank" rel="noopener">Мартели в атаці</a>, <a href="https://tronedefer.forums-actifs.net/t2861-liste-des-ouvertures-de-la-maison-martell" target="_blank" rel="noopener">дебюти Мартелів</a></li>
+      <li><b>Інше:</b> <a href="https://ffg-forum-archive.entropicdreams.com/topic/270273-most-balanced-game-options/" target="_blank" rel="noopener">статистика на форумі FFG</a>, <a href="https://gotbg1.blogspot.com/2015/05/round-1-2-opening-moves.html" target="_blank" rel="noopener">gotbg1</a>, <a href="https://enk.kapsi.fi/guides/agot_houses.html" target="_blank" rel="noopener">enk.kapsi.fi</a>, <a href="https://kotaku.com/how-to-win-at-game-of-thrones-the-board-game-1679583371" target="_blank" rel="noopener">Kotaku</a></li>
+    </ul>
+    <p class="muted small">Більшість порад — 2013–2018 років.</p>
+  </div>
+</section>
+
+</div>
+
+
+<script src="alliances.js"></script>
+</body>
+</html>

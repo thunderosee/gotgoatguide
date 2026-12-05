@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Назви територій</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#ECEDEF; --surface:#F8F8FA; --line:#CDD0D6; --ink:#1A1C22; --muted:#5A5F6B; --accent:#8E6A12; --accent-bg:#ECE2C6;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458; --accent-bg:#3A3220; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458; --accent-bg:#3A3220; color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:12px}
+h1{font-size:1.8rem;line-height:1.2;margin:0;padding-top:24px}
+p{margin:0}
+.muted{color:var(--muted)}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 9px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-weight:700;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input{flex:1 1 220px;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.zbtn{font:inherit;font-size:.85rem;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.zbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tools input:focus-visible,.zbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.94rem;min-width:600px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.ua{font-weight:700;min-width:170px}
+td.ua [contenteditable]{outline:none;border-radius:4px;padding:1px 3px;margin:-1px -3px;display:inline-block;min-width:60px}
+td.ua [contenteditable]:focus{background:var(--accent-bg)}
+.mine{font-size:.7rem;font-weight:400;padding:1px 6px;border-radius:4px;margin-left:6px;background:var(--accent-bg);color:var(--accent);white-space:nowrap}
+td.zone{color:var(--muted);white-space:nowrap}
+td.note{color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html" aria-current="page">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<h1>Назви територій</h1>
+<p class="muted">Англійська мапа ↔ ваше поле. Назви звірено з фото поля й українськими правилами; символи — за даними онлайн-версії Swords and Ravens. Українську назву можна клацнути й виправити — зміна зберігається в цьому браузері.</p>
+<div class="tools">
+  <input type="search" id="q" placeholder="Пошук: Highgarden, Небосад…" aria-label="Пошук території">
+  <div class="chips" id="hf" role="group" aria-label="Важливі для Дому"></div>
+</div>
+<div class="tablebox">
+  <table>
+    <thead><tr><th>English</th><th>Українською</th><th>Регіон</th><th>Що там</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+</div>
+</div>
+<script>
+const R = [
+  ["Highgarden", "Небосад", "Простір", "фортеця, 2 бочки, старт Тайрелів: лицар + солдат", "245"],
+  ["The Reach", "Розлоги", "Простір", "замок", "2345"],
+  ["Oldtown", "Староміст", "Простір", "фортеця, порт", "45"],
+  ["Three Towers", "Тривежжя", "Простір", "1 бочка", "45"],
+  ["The Arbor", "Арбор", "Простір", "1 корона", "4"],
+  ["Dornish Marches", "Дорнське прикордоння", "Простір", "1 корона, старт Тайрелів: солдат", "45"],
+  ["Searoad Marches", "Морський гостинець", "Річки й Захід", "1 бочка", "124"],
+  ["Sunspear", "Сонцеспис", "Дорн", "фортеця, порт, 1 бочка, 1 корона, старт Мартелів: лицар + солдат", "45"],
+  ["Yronwood", "Айронвуд", "Дорн", "замок", "45"],
+  ["Starfall", "Зорепад", "Дорн", "замок, 1 бочка", "45"],
+  ["Salt Shore", "Соляне узбережжя", "Дорн", "1 бочка, старт Мартелів: солдат", "5"],
+  ["Prince's Pass", "Ущелина принца", "Дорн", "1 бочка, 1 корона", "45"],
+  ["The Boneway", "Кістяна дорога", "Дорн", "1 корона", "345"],
+  ["King's Landing", "Королівська Гавань", "Корона", "фортеця, 2 корони, нейтральний лорд 5", "234"],
+  ["Blackwater", "Чорноводна", "Корона", "2 бочки", "234"],
+  ["Kingswood", "Королівський ліс", "Корона", "1 бочка, 1 корона, старт Баратеонів: солдат", "35"],
+  ["Storm's End", "Штормокрай", "Корона", "замок, порт", "345"],
+  ["Dragonstone", "Драконів Камінь", "Корона", "фортеця, порт, 1 бочка, 1 корона, старт Баратеонів: лицар + солдат", "3"],
+  ["Crackclaw Point", "Мис Ломиклішня", "Корона", "замок", "023"],
+  ["Lannisport", "Ланіспорт", "Річки й Захід", "фортеця, порт, 2 бочки, старт Ланістерів: лицар + солдат, корабель у порту", "124"],
+  ["Stoney Sept", "Скелястий Септ", "Річки й Захід", "1 корона, старт Ланістерів: солдат", "23"],
+  ["Harrenhal", "Гаренхол", "Річки й Захід", "замок, 1 корона", "123"],
+  ["Riverrun", "Річкорин", "Річки й Захід", "фортеця, 1 бочка, 1 корона", "123"],
+  ["Seagard", "Стражморе", "Річки й Захід", "фортеця, 1 бочка, 1 корона", "012"],
+  ["The Twins", "Близнючки", "Річки й Захід", "1 корона", "01"],
+  ["The Eyrie", "Соколине Гніздо", "Долина", "замок, 1 бочка, 1 корона, нейтральний лорд 6", "03"],
+  ["The Mountains of the Moon", "Місячні гори", "Долина", "1 бочка", "03"],
+  ["The Fingers", "Пальці", "Долина", "1 бочка", "0"],
+  ["Moat Cailin", "Кейлінський Рів", "Північ", "замок", "01"],
+  ["Greywater Watch", "Сторожа Сіроводдя", "Північ", "1 бочка, старт Грейджоїв: солдат", "01"],
+  ["Flint's Finger", "Флінтів Перст", "Північ", "замок", "01"],
+  ["Winterfell", "Вінтерфел", "Північ", "фортеця, порт, 1 бочка, 1 корона, старт Старків: лицар + солдат", "01"],
+  ["White Harbor", "Біла Гавань", "Північ", "замок, порт, старт Старків: солдат", "01"],
+  ["Widow's Watch", "Удовина Сторожа", "Північ", "1 бочка", "0"],
+  ["The Stony Shore", "Скелясте узбережжя", "Північ", "1 бочка", "01"],
+  ["Karhold", "Карголд", "Північ", "1 корона", "0"],
+  ["Castle Black", "Чорний замок", "Північ", "1 корона", "0"],
+  ["Pyke", "Пайк", "Залізні острови", "фортеця, порт, 1 бочка, 1 корона, старт Грейджоїв: лицар + солдат, корабель у порту", "12"],
+  ["Redwyne Straights", "Редвинська протока", "Моря", "старт Тайрелів: корабель", "45"],
+  ["West Summer Sea", "Західне Літнє море", "Моря", "", "45"],
+  ["East Summer Sea", "Східне Літнє море", "Моря", "", "345"],
+  ["Sea of Dorne", "Дорнське море", "Моря", "старт Мартелів: корабель", "35"],
+  ["Sunset Sea", "Призахідне море", "Моря", "", "0124"],
+  ["The Golden Sound", "Золота протока", "Моря", "старт Ланістерів: корабель", "12"],
+  ["Blackwater Bay", "Чорноводна затока", "Моря", "", "3"],
+  ["Ironman's Bay", "Затока Залізних", "Моря", "старт Грейджоїв: корабель", "012"],
+  ["Shipbreaker Bay", "Штормова затока", "Моря", "старт Баратеонів: 2 кораблі", "035"],
+  ["The Narrow Sea", "Вузьке море", "Моря", "", "013"],
+  ["The Shivering Sea", "Мерзле море", "Моря", "старт Старків: корабель", "0"],
+  ["Bay of Ice", "Крижана затока", "Моря", "", "01"]
+];
+const HN = ["Старки","Грейджої","Ланістери","Баратеони","Тайрели","Мартели"];
+const HK = ["stark","greyjoy","lannister","baratheon","tyrell","martell"];
+const KEY = "names-v1";
+let saved = {};
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) saved = JSON.parse(raw) || {};
+  else {
+    ["tyrell","baratheon","greyjoy","stark","martell","lannister"].forEach(h => {
+      const old = JSON.parse(localStorage.getItem(h + "-names-v1") || "{}") || {};
+      for (const k in old) if (!(k in saved)) saved[k] = old[k];
+    });
+    if (Object.keys(saved).length) localStorage.setItem(KEY, JSON.stringify(saved));
+  }
+} catch (e) { saved = {}; }
+let house = -1;
+const hf = document.getElementById("hf");
+[["Усі", -1], ...HN.map((n, i) => [n, i])].forEach(([n, i]) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "zbtn"; b.textContent = n;
+  b.setAttribute("aria-pressed", i === house ? "true" : "false");
+  b.addEventListener("click", () => { house = i; [...hf.children].forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false")); draw(); });
+  hf.appendChild(b);
+});
+const ZO = ["Північ","Долина","Залізні острови","Річки й Захід","Корона","Простір","Дорн","Моря"];
+const rows = R.slice().sort((a, b) => ZO.indexOf(a[2]) - ZO.indexOf(b[2]));
+const tb = document.getElementById("tb"), q = document.getElementById("q");
+function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function draw(){
+  const s = q.value.trim().toLowerCase();
+  tb.innerHTML = "";
+  rows.forEach(([en, ua, z, note, f]) => {
+    const name = saved[en] || ua;
+    if (house >= 0 && !f.includes(String(house))) return;
+    if (s && !(en + " " + name + " " + ua).toLowerCase().includes(s)) return;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${esc(en)}</td><td class="ua"><span contenteditable="true" spellcheck="false" data-en="${esc(en)}">${esc(name)}</span>${saved[en] ? '<span class="mine">ваше</span>' : ""}</td><td class="zone">${esc(z)}</td><td class="note">${esc(note)}</td>`;
+    tb.appendChild(tr);
+  });
+  if (!tb.children.length) tb.innerHTML = '<tr><td colspan="4" class="muted">Нічого не знайдено.</td></tr>';
+}
+tb.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.isContentEditable) { e.preventDefault(); e.target.blur(); } });
+tb.addEventListener("focusout", e => {
+  const el = e.target; if (!el.isContentEditable) return;
+  const en = el.dataset.en, row = R.find(r => r[0] === en), v = el.textContent.trim();
+  if (!v || v === row[1]) delete saved[en]; else saved[en] = v;
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+  draw();
+});
+q.addEventListener("input", draw);
+const hh = HK.indexOf(location.hash.slice(1));
+if (hh >= 0) hf.children[hh + 1].click(); else draw();
+</script>
+</body>
+</html>

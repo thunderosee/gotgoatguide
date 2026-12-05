@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>План Дому Грейджоїв</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: одна колонка ~ 780px, липка навігація; раунди як таймлайн, сценарії як «якщо → роби». Палітра: холодне море й золото Залізних островів */
+:root{
+  --bg:#ECEFF0; --surface:#F7F9F9; --line:#C7D0D3; --ink:#172126; --muted:#52626A;
+  --primary:#1F5966; --gold:#93700F; --rose:#A83F4A; --blue:#3B5F86; --ally:#3E7A47;
+  --gold-soft:#EAE0C2; --primary-soft:#D6E4E7; --rose-soft:#F1DCDF; --blue-soft:#DCE4EE;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1416; --surface:#172024; --line:#2B383D; --ink:#E2EAEC; --muted:#98AAB0;
+  --primary:#74B8C5; --gold:#D9B458; --rose:#E08490; --blue:#8FB0D6; --ally:#7FC08A;
+  --gold-soft:#3A3220; --primary-soft:#1C2F34; --rose-soft:#3A2126; --blue-soft:#1F2C3A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1416; --surface:#172024; --line:#2B383D; --ink:#E2EAEC; --muted:#98AAB0;
+  --primary:#74B8C5; --gold:#D9B458; --rose:#E08490; --blue:#8FB0D6; --ally:#7FC08A;
+  --gold-soft:#3A3220; --primary-soft:#1C2F34; --rose-soft:#3A2126; --blue-soft:#1F2C3A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:780px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.4rem;font-weight:700;color:var(--primary)}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--primary)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+header.hero{padding-block:24px 12px}
+.motto{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.75rem;padding:4px 10px;border-radius:99px;background:var(--primary-soft);color:var(--primary)}
+.chip.gold{background:var(--gold-soft);color:var(--gold)}
+
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+nav.toc .row{max-width:780px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;font-size:.9rem;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface);color:var(--ink);outline:none}
+
+section{padding-top:32px;display:grid;gap:14px;scroll-margin-top:56px}
+.lead{font-size:1.08rem}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;gap:10px;min-width:0}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:var(--muted);font-size:.95rem}
+.src{font-family:var(--mono);font-size:.68rem;color:var(--blue);background:var(--blue-soft);padding:1px 6px;border-radius:4px;text-decoration:none;white-space:nowrap;vertical-align:1px}
+a.src:hover{text-decoration:underline}
+
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.start .panel{gap:4px}
+.start b{font-family:var(--display);font-size:1.2rem}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.trk{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.trk span{font-size:.85rem;color:var(--muted)}
+.trk b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+
+.round{display:grid;grid-template-columns:40px 1fr;gap:16px}
+.round .num{font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1;text-align:right;padding-top:2px}
+.round .body{display:grid;gap:12px;min-width:0;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.orders{display:grid;gap:8px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.order .where{font-weight:700}
+.order .tok{font-family:var(--mono);font-size:.74rem;padding:3px 8px;border-radius:5px;background:var(--primary-soft);color:var(--primary);white-space:nowrap}
+.order .tok.cp{background:var(--gold-soft);color:var(--gold)}
+.order .tok.def{background:var(--rose-soft);color:var(--rose)}
+.order .why{grid-column:1/-1;color:var(--muted);font-size:.95rem}
+@media (max-width:480px){.round{grid-template-columns:1fr}.round .num{text-align:left;font-size:2rem}}
+
+.scen{display:grid;gap:12px}
+.if{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.if .cond{font-family:var(--display);font-size:1.05rem;font-weight:700}
+.if .cond span{color:var(--gold)}
+
+.house{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.house:last-child{border-bottom:0}
+.house .hn{font-family:var(--display);font-size:1.3rem;font-weight:700}
+.house .rel{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.rel.ally{color:var(--ally)} .rel.rival{color:var(--rose)} .rel.mixed{color:var(--gold)}
+.house .txt{display:grid;gap:6px;min-width:0}
+@media (max-width:520px){.house{grid-template-columns:1fr;gap:6px}}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.tools input:focus-visible,.zbtn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.zbtn{font:inherit;font-size:.85rem;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.zbtn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--bg)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+#names table{min-width:600px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:700;font-size:1rem;color:var(--gold)}
+td.ua{font-weight:700;min-width:180px}
+td.ua [contenteditable]{outline:none;border-radius:4px;padding:1px 3px;margin:-1px -3px;display:inline-block;min-width:60px}
+td.ua [contenteditable]:focus{background:var(--gold-soft)}
+.mark{font-family:var(--mono);font-size:.68rem;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.mark.ok{background:var(--primary-soft);color:var(--primary)}
+.mark.book{background:var(--blue-soft);color:var(--blue)}
+.mark.guess{background:var(--gold-soft);color:var(--gold)}
+.mark.mine{background:var(--rose-soft);color:var(--rose)}
+td.zone{color:var(--muted);white-space:nowrap}
+tr.focus td.en{font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.88rem;color:var(--muted)}
+.srclist{display:grid;gap:8px;font-size:.92rem}
+.srclist li{overflow-wrap:anywhere}
+footer{padding-top:40px;color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+
+/* Дипломатія зі спільних даних */
+.dp{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dp:last-of-type{border-bottom:0}
+.dp-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.dp-h a{font-weight:700;font-size:1.08rem}
+.dp-b{font-size:.88rem;color:var(--muted)}
+.dp-s{margin-top:2px}
+.dp p{font-size:.96rem}
+.dp-more{padding-top:10px}
+.pill{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.pill.rival{background:#F3DDE0;color:#B23A4A}.pill.contest{background:#F1E6CC;color:#8A5E07}
+.pill.peace{background:#DCEBDF;color:#2F7A45}.pill.pincer{background:#DCE5EF;color:#3B6390}.pill.far{background:#E4E5E8;color:#5A5F6B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill{filter:invert(.88) hue-rotate(180deg)}}
+:root[data-theme="dark"] .pill{filter:invert(.88) hue-rotate(180deg)}
+.startlist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.startlist .muted{font-size:.92rem}
+</style>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-family:var(--body);font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html" aria-current="page">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<header class="hero"><h1>Дім Грейджоїв</h1></header>
+</div>
+
+<nav class="toc" aria-label="Розділи"><div class="row">
+  <a href="#idea">Ідея</a><a href="#question">Ланістер чи Старк</a><a href="#opening">Раунди 1–3</a><a href="#fleet">Флот</a><a href="#mid">Мітельшпіль</a><a href="#end">Ендшпіль</a><a href="#diplo">Дипломатія</a><a href="#bids">Ставки</a><a href="#cards">Карти</a><a href="#pro">Для досвідчених</a><a href="names.html#greyjoy">Назви ↗</a><a href="#sources">Джерела</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="idea">
+  <h2>Найсильніший старт, найдовша тінь</h2>
+  <p>Грейджої — один із двох найсильніших Домів у грі вшістьох. Сила — у флоті, валірійському мечі й найкращих бойових картах. Слабкість — нуль зірочок на старті й те, що ранній лідер-Грейджой стає «ціллю номер один» для всього столу.</p>
+  <div class="panel">
+    <h3>Ключ до всього — Залізна затока</h3>
+    <p>Затока Залізних межує з чотирма замками, три з яких фортеці: Пайк, Стражморе, Річкорин і Флінтів Перст. «Хто тримає Затоку Залізних, той часто перемагає» <a class="src" href="https://boardgamegeek.com/thread/1089292/a-strategy-guide-part-1-geography" target="_blank" rel="noopener">BGG</a>. Втратити її — майже напевно програти партію.</p>
+  </div>
+  <div class="panel">
+    <h3>Шлях до 7 замків</h3>
+    <p><b>Ядро (3):</b> Пайк (фортеця), Стражморе (фортеця), Флінтів Перст (замок).</p>
+    <p><b>+4, південний шлях:</b> Річкорин і Ланіспорт (обидві фортеці) — після них «гра майже закінчена» <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_22.html" target="_blank" rel="noopener">103%</a>. Далі Гаренхол і Кейлінський Рів.</p>
+    <p><b>+4, північний шлях:</b> Кейлінський Рів, Вінтерфел, Біла Гавань. Повільніше: Старк програє бої «безболісно» <a class="src" href="https://boardgamegeek.com/thread/923856/greyjoy-opening-moves" target="_blank" rel="noopener">BGG</a>.</p>
+  </div>
+  <div class="panel"><h3>Старт</h3><ul class="startlist"><li><b>Пайк</b> — лицар + солдат. <span class="muted">острів, фортеця, гарнізон 2; 1 бочка, 1 корона</span></li><li><b>Порт Пайка</b> — корабель. <span class="muted">виходить у Затоку Залізних</span></li><li><b>Затока Залізних</b> — корабель. <span class="muted">серце вашої гри</span></li><li><b>Сторожа Сіроводдя</b> — солдат. <span class="muted">1 бочка; межує з Рвом, Стражморе, Перстом</span></li></ul><p class="muted small">Треки: залізний трон 5-те · вотчини 1-ше · королівський двір 6-те · постачання 2 · влада 5.</p></div>
+  <p class="note">1-ше місце на вотчинах дає валірійський меч (+1 у бою раз на раунд) і перемогу в усіх нічиїх у бою. 6-те при дворі — нуль зірочок. Офіційний FAQ v2.0 (2019) додав Ланістерам ще корабель у порту Ланіспорту. Через нього ви вже не можете в першому раунді взяти і Річкорин, і Золоту протоку одночасно, тож ранній удар по Ланістеру став ще ризикованішим.</p>
+</section>
+
+<section id="question">
+  <h2>Ланістер чи Старк?</h2>
+  <p>Це найбільша суперечка в джерелах, і рішення треба прийняти до першого наказу.</p>
+  <div class="panel">
+    <h3>Аргументи за мир із Ланістером (більшість)</h3>
+    <ul>
+      <li>«Щоразу, коли Грейджой і Ланістер рано зчіплюються, обидва застрягають у війні на всю гру, і жоден не має шансів» — найкраще для обох пакт про ненапад із самого старту, коли Грейджой не чіпає Золоту протоку й Річкорин <a class="src" href="https://boardgamegeek.com/thread/923856/greyjoy-opening-moves" target="_blank" rel="noopener">BGG</a>.</li>
+      <li>Гравець за Старків у тому ж треді: «Я люблю цю бійню» — і перемагав у 4-му раунді, поки Грейджой добивав Ланістера.</li>
+      <li>Досвідчений гравець радить бити Ланістера лише з 4–5 раунду, а до 7–8 раунду взяти й утримати Річкорин і Гаренхол <a class="src" href="https://boardgamegeek.com/thread/923856/greyjoy-opening-moves" target="_blank" rel="noopener">BGG</a>.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Аргументи за ранній удар по Ланістеру</h3>
+    <ul>
+      <li>Землі навколо Затоки Залізних і Золотої протоки — 4 фортеці й замок. Утримання їх майже гарантує перемогу.</li>
+      <li>Ранній удар працює лише тоді, коли ви в одному раунді берете <b>і Золоту протоку, і Річкорин</b>. Інакше — бійня, в якій не виграє ніхто <a class="src" href="https://boardgamegeek.com/thread/923856/greyjoy-opening-moves" target="_blank" rel="noopener">BGG</a>.</li>
+      <li>Досвідчений Ланістер має відповіді на це (три походи, підміна наказу вороном), тож для новачка це ризикована гра.</li>
+    </ul>
+  </div>
+  <p class="note"><b>Мій висновок для вашого столу:</b> пакт із Ланістером на старті, експансія в «свої» замки (Стражморе, Флінтів Перст) і тиск на Старка через Кейлінський Рів. На Ланістера переходьте, коли він ослабне через Тайрела чи Баратеона або коли це дасть перемогу.</p>
+</section>
+
+<section id="opening">
+  <h2>Раунди 1–3</h2>
+
+  <div class="panel">
+    <h3>Перед першим раундом: переговори</h3>
+    <ul>
+      <li><b>Ланістер:</b> пакт про ненапад. Ви не чіпаєте Золоту протоку й Річкорин, він не чіпає Затоку Залізних і Призахідне море. Гравці за Ланістерів часто вважають такий мир несправедливим, бо Призахідне море лишається за вами, — будьте готові поступитися дрібницею.</li>
+      <li><b>Баратеон:</b> далекий союзник. Ваш спільний ворог — Старк. Підштовхуйте його збирати флот на Вузькому морі.</li>
+      <li><b>Старк:</b> нічого не обіцяйте щодо Кейлінського Рову.</li>
+      <li><b>Тайрел:</b> союзник проти Ланістера в майбутньому; сусідом стаєте лише через Призахідне море.</li>
+    </ul>
+  </div>
+
+  <div class="round">
+    <div class="num">1</div>
+    <div class="body">
+      <p><b>Фази Вестеросу немає. Зірочок немає.</b> Мета: забрати свої два замки без бою й зібрати владу <a class="src" href="https://boardgamegeek.com/thread/861843/a-collection-of-opening-moves-and-first-round-stra" target="_blank" rel="noopener">BGG</a> <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_22.html" target="_blank" rel="noopener">103%</a>.</p>
+      <div class="orders">
+        <div class="order"><span class="where">Пайк (лицар + солдат)</span><span class="tok">Похід 0</span>
+          <span class="why">Перекиданням через корабель у Затоці Залізних: лицар у Стражморе (фортеця, бочка, корона), солдат у Флінтів Перст (замок). Обидва вільні. Пайк порожнім захищає гарнізон 2.</span></div>
+        <div class="order"><span class="where">Сторожа Сіроводдя (солдат)</span><span class="tok cp">Посилення влади</span>
+          <span class="why">+1 жетон. Солдат лишається на кордоні з Кейлінським Ровом.</span></div>
+        <div class="order"><span class="where">Порт Пайка (корабель)</span><span class="tok cp">Посилення влади</span>
+          <span class="why">+1 жетон (порт рахується як земля без корон), якщо в Затоці Залізних немає ворожих кораблів.</span></div>
+        <div class="order"><span class="where">Затока Залізних (корабель)</span><span class="tok">Підтримка</span>
+          <span class="why">Корабель має стояти на місці, бо через нього йде перекидання з Пайка. Підтримка прикриває Стражморе й Флінтів Перст.</span></div>
+      </div>
+      <p class="muted small">Підсумок: 3 замки (Пайк, Стражморе, Перст), 7 жетонів влади, жодної війни. Ланістер має 3 зірочки й збере армію, але ви йому не загрожуєте, а він — вам.</p>
+      <div class="panel">
+        <h3>Інші варіанти зі спільноти</h3>
+        <ul>
+          <li><b>«Агресивний» (103% A):</b> Сторожа Сіроводдя Похід −1 у Флінтів Перст; Пайк Похід 0 — лицар у Стражморе, солдат у Річкорин. Ланістер не може втримати Річкорин у першому раунді, але це оголошення війни.</li>
+          <li><b>«Морський» (103% B):</b> як основний варіант, але корабель із Затоки Залізних іде в Призахідне море (виконуйте цей похід після походу з Пайка). Затока лишається порожньою — лише якщо Ланістер погодився на мир.</li>
+          <li><b>Удар по Ланістеру (BGG):</b> Пайк Похід −1, Затока Залізних Похід 0 на Золоту протоку з Віктаріоном. Беріть і протоку, і Річкорин або не починайте зовсім.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="round">
+    <div class="num">2</div>
+    <div class="body">
+      <p><b>Спершу фаза Вестеросу.</b> Реагуйте на карти:</p>
+      <ul>
+        <li><b>«Збирання армій»:</b> Пайк 2 очки (кораблі в порт або Затоку Залізних), Стражморе 2 (фортеця!), Флінтів Перст 1. Пріоритет — кораблі: другий у Затоку Залізних, потім у Призахідне море. На суші — лицар у Стражморе для Кейлінського Рову.</li>
+        <li><b>«Битва королів»:</b> головне — вирватися з нуля зірочок, див. <a href="#bids">Ставки</a>.</li>
+        <li><b>«Постачання»:</b> у вас Пайк, Стражморе й Сторожа Сіроводдя по 1 бочці. Тримайте Сторожу хоча б жетоном влади.</li>
+        <li><b>«Гра престолів»:</b> корони на Пайку, Стражморе, Близнючках; +1 за корабель у порту Пайка.</li>
+      </ul>
+      <div class="orders">
+        <div class="order"><span class="where">Затока Залізних</span><span class="tok">Підтримка</span>
+          <span class="why">Підтримку звідси зняти можуть лише кораблі із Золотої протоки чи Призахідного моря. За миру з Ланістером вона недосяжна.</span></div>
+        <div class="order"><span class="where">Сторожа Сіроводдя</span><span class="tok def">Набіг</span>
+          <span class="why">На Кейлінський Рів: зніміть наказ Старка до того, як він атакує ваш Стражморе чи Сторожу.</span></div>
+        <div class="order"><span class="where">Стражморе (лицар)</span><span class="tok def">Оборона / Підтримка</span>
+          <span class="why">Межує з Кейлінським Ровом, Близнючками й Річкорином. Ваш передній край.</span></div>
+        <div class="order"><span class="where">Порт Пайка</span><span class="tok cp">Посилення влади</span>
+          <span class="why">Ще +1, поки затока ваша.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="round">
+    <div class="num">3</div>
+    <div class="body">
+      <p><b>Розвилка: Кейлінський Рів чи накопичення.</b></p>
+      <ul>
+        <li><b>Кейлінський Рів</b> (замок) — головна ціль проти Старка. Атакуйте зі Стражморе чи Сторожі з підтримкою іншої. Рів межує з Вінтерфелом і Білою Гаванню, тож тримати його важко — він «легше утримується, ніж Річкорин», але Старк піде на нього всім.</li>
+        <li><b>Близнючки</b> (корона) — тихе джерело влади, якщо Старк туди не дивиться.</li>
+        <li><b>Призахідне море</b> — візьміть кораблем, щойно у вас 2 кораблі в Затоці Залізних. Воно відкриває Морський гостинець і Крижану затоку.</li>
+        <li><b>Ланістер ослаб</b> (воює з Тайрелом чи Баратеоном) — тоді Золота протока й Річкорин в одному раунді.</li>
+      </ul>
+      <p class="note">До кінця 3-го раунду добре мати 3–4 замки, 3 кораблі й 10+ жетонів влади.</p>
+    </div>
+  </div>
+</section>
+
+<section id="fleet">
+  <h2>Флот Грейджоїв</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Затока Залізних</b> — 2–3 кораблі завжди. Межує із Золотою протокою й Призахідним морем.</li>
+      <li><b>Призахідне море</b> — критичне для руху куди-небудь, крім Пайка: межує з Крижаною затокою, Золотою протокою й Західним Літнім морем, береги — Флінтів Перст і Морський гостинець. Підтримка звідти прикриває Перст від раптової атаки Старка.</li>
+      <li><b>Золота протока</b> — ключ до Річкорину й Ланіспорту. Хто її тримає, тому безпечна підтримка в Затоці Залізних. Беріть лише в межах плану проти Ланістера.</li>
+      <li><b>Крижана затока</b> — море Старків: межує з Вінтерфелом (і його портом), Скелястим узбережжям, Чорним замком, Флінтовим Перстом і Сторожею Сіроводдя. Корабель Старка там загрожує вашому Персту й Сторожі, ваш корабель там — Вінтерфелу.</li>
+      <li><b>Будуйте кораблі.</b> На BGG є партія, де Ланістер виграв, бо «Грейджой так і не збудував жодного корабля». «Посилення влади» в порту чи Стражморе поруч із ворожими кораблями знімуть набігом.</li>
+      <li><b>Порт Пайка</b> — збирайте сюди кораблі навіть під блокадою. Корабель у порту може робити набіг на Затоку Залізних.</li>
+      <li><b>Віктаріон</b> подвоює силу ваших кораблів в атаці (+2 замість +1). Але Тиріон Ланістер може скасувати його в бою <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_29.html" target="_blank" rel="noopener">103%</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mid">
+  <h2>Мітельшпіль: якщо… то…</h2>
+  <div class="scen">
+    <div class="if"><div class="cond"><span>Якщо</span> мир із Ланістером тримається</div>
+      <ul><li>Тисніть на Старка: Кейлінський Рів, потім Вінтерфел через Крижану затоку й Скелясте узбережжя.</li>
+      <li>Шукайте Баратеона як другого гравця проти Старка (кліщі з Вузького моря).</li>
+      <li>З 4–5 раунду, якщо Ланістер ослаб, переходьте на Річкорин <a class="src" href="https://boardgamegeek.com/thread/923856/greyjoy-opening-moves" target="_blank" rel="noopener">BGG</a>.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> Ланістера тисне Тайрел чи Баратеон</div>
+      <ul><li>Ваш момент: Золота протока й Річкорин в одному раунді, потім Ланіспорт (флот допоможе), а не Гаренхол <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_22.html" target="_blank" rel="noopener">103%</a>.</li>
+      <li>Допоможіть Тайрелу підготувати удар Лорасом на Ланіспорт — і заберіть своє.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> Старк і Ланістер домовились проти вас</div>
+      <ul><li>Обороняйте Затоку Залізних, Стражморе й Сторожу Сіроводдя. Ваш набіг працює першим лише якщо ви вище за них на троні.</li>
+      <li>Шукайте Баратеона й Тайрела як противагу.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> ви застрягли на Півночі</div>
+      <ul><li>Типова пастка Грейджоїв: Старка важко добити, а Ланістер тим часом росте <a class="src" href="https://tdf-online.forumactif.org/t177-greyjoy-et-baratheon-2-familles-dangereuses" target="_blank" rel="noopener">tdf</a>.</li>
+      <li>Тримайте Рів, але переключайтеся на Річкорин, щойно з’явиться нагода.</li></ul></div>
+    <div class="if"><div class="cond"><span>Якщо</span> лідер — ви</div>
+      <ul><li>Ранній лідер-Грейджой стає «ціллю номер один». Новачки часто програють саме тому, що Грейджой вирвався вперед, а стіл не встиг об’єднатися, — але досвідчені столи об’єднуються.</li>
+      <li>Тримайте близько 5 замків і не показуйте ривка до 8–9 раунду.</li></ul></div>
+  </div>
+</section>
+
+<section id="end">
+  <h2>Ендшпіль</h2>
+  <div class="panel">
+    <ul>
+      <li><b>5 замків із трьома фортецями</b> — і ривок на 2 замки за раунд у 8–9 раунді <a class="src" href="http://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">103%</a>.</li>
+      <li><b>Удар на Вінтерфел з Бейлоном</b> у 9-му або 10-му раунді, з трьома кораблями в підтримці з моря. Досвідчений гравець робить його в 9-му, щоб мати шанс на контратаку <a class="src" href="https://boardgamegeek.com/thread/923856/greyjoy-opening-moves" target="_blank" rel="noopener">BGG</a>.</li>
+      <li><b>Останні два раунди</b> той самий гравець присвячує обороні того, що вже взяв.</li>
+      <li><b>Найкращі карти</b> (Еурон, Віктаріон, Бейлон) тримайте на вирішальні бої. Після них ваша сила в бою падає дуже швидко.</li>
+      <li><b>Останній раунд:</b> обороняти нічого не треба. Кораблі — міст для перекидання на порожні замки.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="diplo">
+  <h2>Дипломатія з кожним Домом</h2>
+  <div class="panel"><div id="diplo-list" data-house="greyjoy"></div></div>
+</section>
+
+<section id="bids">
+  <h2>Ставки на треках впливу</h2>
+  <div class="panel">
+    <ul>
+      <li><b>Королівський двір — головний пріоритет,</b> коли в грі багато влади: гра без зірочок дуже важка, і з нуля важко вибратися <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_15.html" target="_blank" rel="noopener">103%</a>. Ціль — 3-тє місце (2 зірочки).</li>
+      <li><b>Вотчини й меч:</b> Грейджої схильні переплачувати за меч. Меч сильний, але зірочки в довгій грі важливіші. Тримайте меч, лише якщо це дешево.</li>
+      <li><b>Залізний трон:</b> ставте, коли влади в грі мало. Ходити раніше за Ланістера — золото, особливо коли він зібрав облогову вежу проти вас <a class="src" href="https://boardgamegeek.com/thread/861843/a-collection-of-opening-moves-and-first-round-stra" target="_blank" rel="noopener">BGG</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="cards">
+  <h2>Карти Грейджоїв і небезпечні карти сусідів</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Сила</th><th>Карта</th><th>Мечі / вежі</th><th>Ефект і як грати</th></tr></thead>
+      <tbody>
+        <tr><td class="num">4</td><td><b>Еурон Вороняче Око</b></td><td>1 меч</td><td>Без ефекту. Найсильніша карта; бережіть на вирішальні бої.</td></tr>
+        <tr><td class="num">3</td><td><b>Віктаріон Грейджой</b></td><td>—</td><td>В атаці ваші кораблі (і ті, що підтримують) дають +2 замість +1. Головна морська карта.</td></tr>
+        <tr><td class="num">2</td><td><b>Теон Грейджой</b></td><td>—</td><td>В обороні замку чи фортеці: +1 сила й 1 меч.</td></tr>
+        <tr><td class="num">2</td><td><b>Бейлон Грейджой</b></td><td>—</td><td>Надрукована сила карти суперника стає 0. Скасовує Еддарда й Тайвіна.</td></tr>
+        <tr><td class="num">1</td><td><b>Аша Грейджой</b></td><td>—</td><td>Якщо вас ніхто не підтримує: +2 мечі й 1 вежа.</td></tr>
+        <tr><td class="num">1</td><td><b>Дагмер Розщеплена Щелепа</b></td><td>1 меч, 1 вежа</td><td>Без ефекту.</td></tr>
+        <tr><td class="num">0</td><td><b>Ерон Мокроволосий</b></td><td>—</td><td>Одразу можна заплатити 2 жетони влади, скинути його й зіграти іншу карту. Дозволяє «підглянути» карту суперника й підібрати відповідь, а також швидше прокручувати руку.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h3>Чого чекати від сусідів</h3>
+    <ul>
+      <li><b>Ланістер:</b> Тайвін 4 (+2 влади); Грегор 3 з трьома мечами — знищує армії; Тиріон скасовує вашу карту (наприклад, Віктаріона); Кевен — в атаці солдати по +2; Серсея — знімає ваш наказ будь-де.</li>
+      <li><b>Старк:</b> Еддард 4 з двома мечами; Русе Болтон повертає Старку всю руку після поразки; Чорна Риба — Старк не втрачає загонів; Кетлін подвоює його оборону.</li>
+      <li><b>Баратеон:</b> Пістрявко може скинути з вашої руки Бейлона чи Еурона.</li>
+    </ul>
+  </div>
+  <p class="note">Ефекти — за онлайн-версією Swords and Ravens і розбором карт на BGG; назви карт — мій переклад, звірте з картками.</p>
+</section>
+
+
+<section id="pro">
+  <h2>Просунута гра за Грейджоїв</h2>
+  <p class="muted small">Загальна теорія (колоди, ставки, рука) — у розділі <a href="advanced.html">Просунута теорія</a>.</p>
+  <div class="panel">
+    <h3>Карти: зв’язки й послідовність</h3>
+    <ul>
+      <li><b>Бейлон — найсильніша карта гри й найкраще стримування</b> <a class="src" href="https://boardgamegeek.com/thread/1117288/a-strategy-guide-part-3-battle-or-the-all-importan" target="_blank" rel="noopener">BGG</a>. Поки він у руці, Старк не полізе в зайняту вами Крижану затоку. Але:
+        <ul>
+          <li>він обнуляє лише <i>надруковану</i> силу — Кевен (+2 за солдатів) і Кетлін (подвоєна оборона) його обходять;</li>
+          <li>передостанньою картою його ловить Тиріон;</li>
+          <li>після Бейлона якнайшвидше оновлюйте руку.</li>
+        </ul>
+      </li>
+      <li><b>Ерон</b> — в атаці, у середині й кінці гри, проти суперника з виснаженою рукою: спершу бачите його карту, потім ставите мінімально достатню. <b>Ніколи не лишайте Ерона останньою картою</b> — без інших карт заміна неможлива <a class="src" href="https://ffg-forum-archive.entropicdreams.com/topic/68815-using-damphair-house-card-last-card-in-hand-and-capturing-hostages/" target="_blank" rel="noopener">FFG</a>. Поки Ерон у руці, блеф Ланістера не працює. Пам’ятайте: кожна заміна — 2 жетони, мінус у наступних ставках.</li>
+      <li><b>Віктаріон слабкий в обороні</b> — сильні суперники змушують вас оборонятися, щоб він став звичайною трійкою.</li>
+      <li><b>Еурон</b> з одним мечем рідко вбиває: у Старка дві карти з вежами, у Ланістера Пес. Перемога Еурона над Псом — лише відступ, який повернеться з Грегором.</li>
+      <li><b>Кетлін проти Бейлона:</b> Кетлін з «Обороною +2» б’є Бейлона, але програє Еурону й Віктаріону.</li>
+      <li><b>Економія карт:</b> якщо досить малої карти — грайте малу. Не витрачайте велику на дрібний бій <a class="src" href="https://tdf-online.forumactif.org/t2853-meilleures-ouvertures-par-famille-en-2eme-edition" target="_blank" rel="noopener">tdf</a>. Аша незручна (ви майже завжди з підтримкою кораблів), Теон — добре стримування на замках.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Стратегія вищого рівня</h3>
+    <ul>
+      <li><b>«Кінгмейкер»</b> <a class="src" href="https://boardgamegeek.com/thread/1617472/top-down-analysis-balance-power" target="_blank" rel="noopener">BGG</a>: найкращий план — Крижана затока й Скелясте узбережжя (4 бочки, Флінтів Перст стає недоторканним) і холодний мир зі Старком. Знищення Ланістера — пастка: ви не втримаєте все узбережжя, і Тайрел чи Старк заберуть замок, що дасть їм перемогу.</li>
+      <li><b>Суперечка:</b> Perry радить спершу взяти Золоту протоку (тоді підтримка в Затоці Залізних безпечна, а набіги дістають «Посилення влади» в Ланіспорті), 103% — спершу Призахідне море.</li>
+      <li><b>Асиметрія мапи:</b> Затока Залізних межує з Річкорином, а Золота протока зі Стражморе — ні. Тому Ланістеру тримати Річкорин важче, ніж вам Стражморе.</li>
+      <li><b>Слабке місце — підтримка:</b> Пайк — єдине безпечне посилення влади, Сторожа Сіроводдя — єдина інша зона підтримки, і Старк дістає її набігом із Крижаної затоки чи Кейлінського Рову.</li>
+      <li><b>Сигнал атаки:</b> якщо в Ланістера більше двох кораблів, вдарте по Золотій протоці одразу — Віктаріон б’є будь-яку кількість кораблів.</li>
+      <li><b>Вибивати гравця рано не варто</b> — це дратує стіл. Вінтерфел чи Ланіспорт беріть у середині або наприкінці гри.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Як сильні суперники грають проти вас</h3>
+    <ul>
+      <li>Ланістер ставить корабель у Призахідне море, збирає ще два в Золоту протоку й постійно знімає вашу підтримку набігами.</li>
+      <li>Тиріон проти Віктаріона в морському бою — «головна загроза» для вас.</li>
+      <li>Набіг на підтримку в Затоці Залізних, щоб забрати Стражморе; Старк, якого підштовхнули атакувати.</li>
+      <li>Якщо ви надто агресивні на старті, проти вас об’єднується стіл.</li>
+      <li><b>Відповідь:</b> тримайте Ерона, поки Тиріон не в скиді; лишайтеся вище за Ланістера на троні; не відкривайте другого фронту.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="sources">
+  <h2>Джерела</h2>
+  <div class="panel">
+    <ul class="srclist">
+      <li><b>Правила</b> «Гри престолів» (друге видання) українською й англійською: порти, гарнізони, перекидання морем.</li>
+      <li><b>Дані мапи й старт</b> — відкритий код онлайн-версії Swords and Ravens: <a href="https://github.com/Longwelwind/swords-and-ravens" target="_blank" rel="noopener">github.com/Longwelwind/swords-and-ravens</a></li>
+      <li><b>BGG, про Грейджоїв:</b> <a href="https://boardgamegeek.com/thread/923856/greyjoy-opening-moves" target="_blank" rel="noopener">Greyjoy Opening Moves</a> (19 повідомлень про війну з Ланістером)</li>
+      <li><b>BGG, дебюти всіх Домів:</b> <a href="https://boardgamegeek.com/thread/861843/a-collection-of-opening-moves-and-first-round-stra" target="_blank" rel="noopener">A Collection of Opening Moves</a></li>
+      <li><b>BGG, географія:</b> <a href="https://boardgamegeek.com/thread/1089292/a-strategy-guide-part-1-geography" target="_blank" rel="noopener">A Strategy Guide, part 1</a></li>
+      <li><b>BGG, карти всіх Домів:</b> <a href="https://boardgamegeek.com/thread/3383336/house-card-descriptions-and-strategy-for-all-8-hou" target="_blank" rel="noopener">House Card Descriptions and Strategy</a></li>
+      <li><b>Блог 103%:</b> <a href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_22.html" target="_blank" rel="noopener">Грейджої й дебюти</a>, <a href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board_15.html" target="_blank" rel="noopener">ставки</a>, <a href="http://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">союзи й ендшпіль</a></li>
+      <li><b>Французькі форуми:</b> <a href="https://tdf-online.forumactif.org/t177-greyjoy-et-baratheon-2-familles-dangereuses" target="_blank" rel="noopener">tdf-online</a>, <a href="https://tdf-online.forumactif.org/t2853-meilleures-ouvertures-par-famille-en-2eme-edition" target="_blank" rel="noopener">найкращі дебюти 2-го видання</a>, <a href="https://forum.trictrac.net/t/le-trone-de-fer-jeu-de-plateau/154400" target="_blank" rel="noopener">Tric Trac</a></li>
+      <li><b>Інше:</b> <a href="https://ffg-forum-archive.entropicdreams.com/topic/57485-lannister-concerns-game-is-unbalanced/page/3" target="_blank" rel="noopener">форум FFG</a>, <a href="https://grownmengaming.wordpress.com/game-of-thrones-the-board-game-comparing-houses-by-the-numbers/game-of-thrones-board-game-by-the-numbers/got-house-comparison-conclusions/" target="_blank" rel="noopener">статистика</a>, <a href="https://kotaku.com/how-to-win-at-game-of-thrones-the-board-game-1679583371" target="_blank" rel="noopener">Kotaku</a></li>
+    </ul>
+    <p class="muted small">Більшість порад — 2012–2022 років.</p>
+  </div>
+</section>
+
+</div>
+
+
+<script src="alliances.js"></script>
+</body>
+</html>

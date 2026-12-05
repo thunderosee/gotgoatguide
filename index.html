@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Путівник по Вестеросу</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#ECEDEF; --surface:#F8F8FA; --line:#CDD0D6; --ink:#1A1C22; --muted:#5A5F6B; --accent:#8E6A12; --accent-bg:#ECE2C6;
+  --h-tyrell:#2E6A3A; --h-baratheon:#A3770A; --h-greyjoy:#1F5966; --h-stark:#2E4E6B; --h-martell:#A2470E; --h-lannister:#9B1C2C;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458; --accent-bg:#3A3220;
+  --h-tyrell:#79BA86; --h-baratheon:#E2B33C; --h-greyjoy:#74B8C5; --h-stark:#8FB3D4; --h-martell:#EE9455; --h-lannister:#EC7C88; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458; --accent-bg:#3A3220;
+  --h-tyrell:#79BA86; --h-baratheon:#E2B33C; --h-greyjoy:#74B8C5; --h-stark:#8FB3D4; --h-martell:#EE9455; --h-lannister:#EC7C88; color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:1.8rem;padding-top:24px}
+h2{font-size:1.3rem}
+h3{font-size:1.1rem}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+section{padding-top:28px;display:grid;gap:12px}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 9px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-weight:700;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.links{grid-template-columns:1fr}}
+a.card,.rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink)}
+a.card:hover,a.card:focus-visible{border-color:var(--ink);outline:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+a.house{border-left:4px solid var(--hc)}
+a.house:hover,a.house:focus-visible{border-color:var(--hc)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rate{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.mine{font-size:.72rem;font-weight:400;padding:1px 7px;border-radius:99px;background:var(--accent-bg);color:var(--accent);margin-left:6px;vertical-align:2px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.rules{grid-template-columns:1fr}}
+.rule b{font-size:1rem}
+.src{font-size:.75rem;color:var(--muted)}
+.src a{color:inherit}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home" aria-current="page">Путівник</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<h1>Путівник по Вестеросу</h1>
+<p class="muted">Гра престолів, друге видання: 6 гравців, базова гра без карт переваги.</p>
+
+<section>
+  <div class="links">
+    <a class="card" href="map.html"><h3>Мапа союзів</h3><p class="muted small">Усі 15 пар Домів, блоки й коаліція проти кожного.</p></a>
+    <a class="card" href="advanced.html"><h3>Просунута теорія</h3><p class="muted small">Колоди, влада, накази, рука, дипломатія, ендшпіль.</p></a>
+    <a class="card" href="names.html"><h3>Назви територій</h3><p class="muted small">Англійська мапа ↔ ваше поле.</p></a>
+  </div>
+</section>
+
+<section>
+  <h2>Плани Домів</h2>
+  <div class="grid">
+    <a class="card house" href="tyrell.html" style="--hc:var(--h-tyrell)"><div class="top"><h3>Тайрели<span class="mine">ваш Дім</span></h3><span class="rate">10,1%</span></div><p>Мир із Мартелом, тихе накопичення влади, ривок з 3 до 7 замків за два раунди Лорасом.</p></a>
+    <a class="card house" href="baratheon.html" style="--hc:var(--h-baratheon)"><div class="top"><h3>Баратеони</h3><span class="rate">18,1%</span></div><p>Королівська Гавань у 1-му раунді, Залізний трон, флот у Чорноводній затоці, Чорноводна заради бочок.</p></a>
+    <a class="card house" href="greyjoy.html" style="--hc:var(--h-greyjoy)"><div class="top"><h3>Грейджої</h3><span class="rate">25,1%</span></div><p>Тримати Затоку Залізних, мир із Ланістером на старті, тиск на Старка через Кейлінський Рів.</p></a>
+    <a class="card house" href="stark.html" style="--hc:var(--h-stark)"><div class="top"><h3>Старки</h3><span class="rate">23,9%</span></div><p>«Похід +1» на кораблі у Вузьке море в 1-му раунді, чотири природні замки, цикл карт через Болтона.</p></a>
+    <a class="card house" href="martell.html" style="--hc:var(--h-martell)"><div class="top"><h3>Мартели</h3><span class="rate">13,6%</span></div><p>Кільце навколо Дорнського моря, збір армії щораунду, Доран одразу після битви королів.</p></a>
+    <a class="card house" href="lannister.html" style="--hc:var(--h-lannister)"><div class="top"><h3>Ланістери</h3><span class="rate">9,2%</span></div><p>Мир із Грейджоєм, центр підтримки у Скелястому Септі, ворон після відкриття наказів, ривок у 10-му раунді.</p></a>
+  </div>
+  <p class="src">Відсоток — частка перемог у ~12 500 онлайн-партіях Thronemaster (<a href="https://ffg-forum-archive.entropicdreams.com/topic/270273-most-balanced-game-options/" target="_blank" rel="noopener">форум FFG</a>); рівний шанс — 16,7%. За столом новачків баланс інший.</p>
+</section>
+
+<section>
+  <h2>Правила, які новачки забувають</h2>
+  <div class="rules">
+    <div class="rule"><b>Жетон влади на покинутому замку</b><p>Виводите загони — кладіть жетон влади, інакше замок не ваш і не рахується до перемоги.</p></div>
+    <div class="rule"><b>Ворон — після відкриття наказів</b><p>Власник ворона бачить усі накази й може замінити один свій. Або підглянути карту дикунів.</p></div>
+    <div class="rule"><b>Нічия в бою — за вотчинами</b><p>Перемагає той, хто вище на треку вотчин. Ланістери й Баратеони там унизу — атакуйте з запасом.</p></div>
+    <div class="rule"><b>Нічия в кінці гри</b><p>Більше замків і фортець → більше земель → вище постачання → вище на Залізному троні.</p></div>
+    <div class="rule"><b>Нейтральний лорд</b><p>Карти Домів не граються. Атакуючий може отримати підтримку, лорд — ні. Атака на нього — єдиний бій цього походу.</p></div>
+    <div class="rule"><b>Порт</b><p>Кораблі збирають у порт навіть під ворожою блокадою. Посилення влади в порту дає +1, якщо в морі немає ворогів.</p></div>
+    <div class="rule"><b>Постачання</b><p>Армія з двох і більше загонів (і кораблів теж) має вміщатися в ліміт бочок. Самотній загін ліміту не займає.</p></div>
+    <div class="rule"><b>Посилення влади ★</b><p>На замку чи фортеці замість влади дозволяє зібрати армію, як при карті збирання армій.</p></div>
+  </div>
+</section>
+</div>
+</body>
+</html>
+
+</body></html>
