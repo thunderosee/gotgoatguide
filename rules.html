@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Правила для новачків</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#ECEDEF; --surface:#F8F8FA; --line:#CDD0D6; --ink:#1A1C22; --muted:#5A5F6B; --accent:#8E6A12; --accent-bg:#ECE2C6;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458; --accent-bg:#3A3220; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458; --accent-bg:#3A3220; color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:1.8rem;padding-top:24px}
+h2{font-size:1.3rem;display:flex;align-items:baseline;gap:10px}
+h2 .n{flex:none;font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-bg);border-radius:99px;min-width:24px;height:24px;display:inline-grid;place-items:center;transform:translateY(-2px)}
+h3{font-size:1.02rem}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.2em}
+li+li{margin-top:3px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+section{padding-top:28px;display:grid;gap:12px}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 9px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-weight:700;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.goal{border-left:4px solid var(--accent);padding:16px 18px;gap:10px}
+.goal .big{font-size:1.15rem;font-weight:700}
+.tldr{counter-reset:t;list-style:none;padding:0;display:grid;gap:6px}
+.tldr li{counter-increment:t;display:grid;grid-template-columns:24px 1fr;gap:8px;margin:0}
+.tldr li::before{content:counter(t);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-bg);border-radius:99px;width:22px;height:22px;display:grid;place-items:center;margin-top:1px}
+
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.g3{grid-template-columns:1fr}}
+@media (max-width:640px){.g2{grid-template-columns:1fr}}
+@media (max-width:460px){.g4:not(.units){grid-template-columns:1fr}}
+
+.unit{display:grid;gap:2px}
+.unit .v{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.phase .k{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.94rem;min-width:620px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.step{font-size:.75rem;font-weight:700;color:var(--muted)}
+.tip{font-size:.88rem;color:var(--muted)}
+.tip b{color:var(--ink)}
+.next{display:flex;flex-wrap:wrap;gap:8px}
+.next a{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:.92rem}
+.next a:hover,.next a:focus-visible{border-color:var(--ink);outline:none}
+.src{font-size:.75rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="rules.html" aria-current="page">Правила для новачків</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<h1>Правила для новачків</h1>
+<p class="muted">Уся гра на одній сторінці: прочитайте один раз перед першою партією, решту підкаже ширма.</p>
+
+<section>
+  <div class="box goal">
+    <p class="big">Мета: захопити найбільше територій із замками та фортецями.</p>
+    <p>Гра триває <b>10 раундів</b>. Хто першим має <b>7 замків і фортець</b>, перемагає одразу. Інакше після 10-го раунду перемагає той, у кого їх найбільше. При нічиїй вирішують кількість земель, потім рівень постачання, потім позиція на треку Залізного трону.</p>
+  </div>
+  <div class="box">
+    <h3>Гра у п'яти реченнях</h3>
+    <ol class="tldr">
+      <li>Щораунду ви таємно кладете по одному жетону наказу на кожну свою територію з загонами.</li>
+      <li>Усі одночасно відкривають накази й виконують їх по черзі: спершу набіги, потім походи, потім посилення влади.</li>
+      <li>Похід на територію з чужими загонами — це бій: сили порівнюють, кожен додає таємно вибрану карту Дому.</li>
+      <li>Жетони влади — це гроші гри: ними роблять ставки за три треки впливу і закріплюють за собою території.</li>
+      <li>Домовлятися можна про що завгодно, але жодна обіцянка не обов'язкова.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">1</span>Що у вас є</h2>
+  <div class="g4 units">
+    <div class="box unit"><span class="v">1</span><h3>Солдат</h3><p class="small muted">Сила в бою.</p></div>
+    <div class="box unit"><span class="v">2</span><h3>Лицар</h3><p class="small muted">Сила в бою.</p></div>
+    <div class="box unit"><span class="v">1</span><h3>Корабель</h3><p class="small muted">Сила в морі; підтримує бої і на суші. Ходить тільки морями й портами.</p></div>
+    <div class="box unit"><span class="v">4</span><h3>Облогова вежа</h3><p class="small muted">Лише коли атакує замок чи фортецю. Інакше 0 і не відступає.</p></div>
+  </div>
+  <div class="g3">
+    <div class="box"><h3>15 жетонів наказів</h3><p class="small">10 звичайних + 5 особливих ★. Скільки ★ можна викласти за раунд, залежить від треку королівського двору.</p></div>
+    <div class="box"><h3>Жетони влади</h3><p class="small">На старті 5. Лежать на виду, але перед ставкою ховаються за ширму.</p></div>
+    <div class="box"><h3>7 карт Дому</h3><p class="small">Персонажі з силою і властивістю, граються в бою. Коли зіграні всі 7, на руку повертаються 6, остання лишається у скиді.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Раунд — три фази</h2>
+  <div class="g3">
+    <div class="box phase">
+      <span class="k">Фаза I</span>
+      <h3>Вестерос</h3>
+      <p class="small">Відкрийте по верхній карті з колод I, II і III і виконайте їх по порядку. Це події: збирання армій, постачання, ставки на треки, дикуни, заборони наказів.</p>
+      <p class="tip"><b>У першому раунді пропускається.</b></p>
+    </div>
+    <div class="box phase">
+      <span class="k">Фаза II</span>
+      <h3>Планування</h3>
+      <ol class="small">
+        <li>Кожен таємно кладе <b>рівно 1 наказ</b> лицем донизу на кожну територію, де є його загони.</li>
+        <li>Усі одночасно відкривають накази.</li>
+        <li>Власник ворона може замінити один свій наказ або подивитися верхню карту дикунів.</li>
+      </ol>
+    </div>
+    <div class="box phase">
+      <span class="k">Фаза III</span>
+      <h3>Дії</h3>
+      <ol class="small">
+        <li><b>Набіги</b>: по одному, у порядку ходів.</li>
+        <li><b>Походи</b>: по одному, у порядку ходів, доки не скінчаться.</li>
+        <li><b>Посилення влади</b>: у порядку ходів.</li>
+        <li>Очищення: зняти оборону й підтримку, підняти розгромлені загони.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="tip"><b>Порядок ходів</b> — це трек Залізного трону: хто вище, той ходить першим у кожному кроці.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>П'ять наказів</h2>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Наказ</th><th>Що робить</th><th>Звичайні</th><th>Особливий ★</th></tr></thead>
+      <tbody>
+        <tr><td>Похід</td><td>Загони йдуть на сусідні території, разом або групами. Якщо там ворог — бій, але лише один бій на наказ. Число на жетоні додається до сили нападника.</td><td class="num">+0 і −1</td><td class="num">+1</td></tr>
+        <tr><td>Оборона</td><td>Додає силу оборонцю в кожному бою на цій території до кінця раунду.</td><td class="num">+1 і +1</td><td class="num">+2</td></tr>
+        <tr><td>Підтримка</td><td>Загони з цієї території додають свою силу в бій на сусідній території — вам чи будь-кому іншому, на ваш вибір. Самі в бій не втягуються.</td><td class="num">2 шт.</td><td class="num">+1 до підтримки</td></tr>
+        <tr><td>Набіг</td><td>Знімає сусідній ворожий наказ набігу, підтримки або посилення влади. Зняли посилення влади — берете 1 владу, суперник скидає 1. З суші не можна робити набіг на море.</td><td class="num">2 шт.</td><td class="num">знімає й оборону</td></tr>
+        <tr><td>Посилення влади</td><td>Берете 1 владу + 1 за кожну корону на території. У морі не діє.</td><td class="num">2 шт.</td><td class="num">на замку чи фортеці можна замість влади зібрати армію</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Бій</h2>
+  <div class="g4">
+    <div class="box"><span class="step">КРОК 1</span><h3>Підтримка</h3><p class="small">Сусіди з наказом підтримки оголошують, кому допомагають.</p></div>
+    <div class="box"><span class="step">КРОК 2</span><h3>Сила</h3><p class="small">Загони на полі бою + підтримка + наказ (похід у нападника, оборона в оборонця) + гарнізон.</p></div>
+    <div class="box"><span class="step">КРОК 3</span><h3>Карти Дому</h3><p class="small">Обидва таємно вибирають карту, одночасно відкривають і додають її силу. Власник валірійського меча може додати +1 (раз на раунд).</p></div>
+    <div class="box"><span class="step">КРОК 4</span><h3>Підсумок</h3><p class="small">Більша сила перемагає. Нічия — перемагає той, хто вище на треку вотчин.</p></div>
+  </div>
+  <div class="g2">
+    <div class="box"><h3>Втрати</h3><p class="small">Переможений втрачає 1 загін за кожен <b>меч</b> на карті переможця, мінус кожне <b>укріплення</b> на своїй карті. Які загони втратити, вибирає сам — краще солдатів.</p></div>
+    <div class="box"><h3>Відступ</h3><p class="small">Нападник повертається, звідки прийшов. Оборонець відступає на сусідню вільну або свою територію, але не туди, звідки прийшов нападник. Немає куди — загони знищено. Ті, хто відступив, <b>розгромлені</b>: кладуться набік і до кінця раунду не дають сили.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Три треки впливу</h2>
+  <div class="g3">
+    <div class="box"><h3>Залізний трон</h3><p class="small">Визначає порядок ходів. Перший отримує <b>Залізний трон</b> і вирішує всі нічиї, крім нічиїх у бою та в підсумку гри.</p></div>
+    <div class="box"><h3>Вотчини</h3><p class="small">Вищий виграє нічию в бою. Перший отримує <b>валірійський меч</b>: +1 у бою раз на раунд.</p></div>
+    <div class="box"><h3>Королівський двір</h3><p class="small">Зірки на вашій поділці — скільки особливих наказів можна викласти. Перший отримує <b>ворона</b>.</p></div>
+  </div>
+  <p class="tip">Місця на треках розігрують картою Вестеросу «Битва королів»: кожен затискає в кулаку скільки завгодно влади, усі розкривають одночасно, більша ставка — вище місце. <b>Ставки скидаються всі, і переможців, і переможених.</b></p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Влада, контроль і постачання</h2>
+  <div class="g3">
+    <div class="box"><h3>Звідки влада</h3><ul class="small"><li>Наказ посилення влади.</li><li>Карта «Гра престолів»: 1 за кожну корону на ваших землях і 1 за кожен порт зі своїм кораблем, якщо в сусідньому морі немає ворога.</li><li>Набіг на чуже посилення влади.</li></ul></div>
+    <div class="box"><h3>Контроль території</h3><p class="small">Територія ваша, поки там стоїть ваш загін. Ідете звідти походом — покладіть жетон влади, і вона лишиться вашою. Без жетона ви її втрачаєте, а з нею і замок. Свою престольну землю ви контролюєте з початку гри.</p></div>
+    <div class="box"><h3>Постачання</h3><p class="small">Бочки на ваших землях визначають, скільки <b>армій</b> (2+ загони на одній території) ви можете мати і якого розміру. Самотній загін армією не вважається. Не можна рушити, зібрати чи відступити понад ліміт; якщо ліміт упав — зайве знищується.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Карти Вестеросу, які трапляються найчастіше</h2>
+  <div class="g2">
+    <div class="box"><h3>Збирання армій</h3><p class="small">Фортеця дає 2 очки, замок — 1. Солдат чи корабель коштує 1, лицар чи вежа — 2, поліпшити солдата до лицаря чи вежі — 1. Нові загони ставлять на ту саму територію; кораблі — у сусідній порт або море. Невитрачені очки згоряють.</p></div>
+    <div class="box"><h3>Дикуни</h3><p class="small">Символи мамонта на картах Вестеросу просувають загрозу. На поділці 12 або з картою «Напад дикунів» усі таємно ставлять владу. Сума ≥ сили дикунів — відбили, найбільша ставка отримує нагороду. Не відбили — найменша ставка отримує найгірший штраф, решта — легший.</p></div>
+    <div class="box"><h3>Постачання · Гра престолів · Битва королів</h3><p class="small">Перерахувати бочки · зібрати владу за корони й порти · ставки на треки впливу.</p></div>
+    <div class="box"><h3>Заборони на раунд</h3><p class="small">«Буря мечів» — без оборони, «Осінні дощі» — без походу +1, «Море штормів» — без набігів, «Бенкет круків» — без посилення влади, «Павутина омани» — без підтримки.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Мапа</h2>
+  <div class="g2">
+    <div class="box"><ul class="small">
+      <li><b>Сусідні</b> — це території зі спільним кордоном. Річка розділяє землі, міст з'єднує.</li>
+      <li><b>Перекидання морем:</b> якщо у ланцюжку морів у кожному є ваш корабель, загони можуть одним походом перейти між землями на його кінцях.</li>
+      <li><b>Порт</b>: до 3 кораблів. Кораблі будують там навіть під блокадою, але набіг із порту можна робити лише на море.</li>
+    </ul></div>
+    <div class="box"><ul class="small">
+      <li><b>Нейтральний лорд</b>: щоб захопити, сила походу має бути не менша за число на жетоні. Карти Дому не граються, лорда ніхто не підтримує, нападника — можна.</li>
+      <li><b>Гарнізон</b> на престольній землі додає оборонцю свою силу. Бій буде, навіть якщо загонів там немає.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">9</span>Дипломатія — три заборони</h2>
+  <div class="box"><ul class="small">
+    <li>Не можна показувати іншим свої викладені чи невикладені жетони наказів.</li>
+    <li>Не можна дарувати, міняти чи передавати будь-які компоненти: владу, накази, карти, жетони.</li>
+    <li>Ставки завжди таємні, показувати їх заздалегідь не можна.</li>
+  </ul><p class="tip">Усе інше дозволено: обіцяти, блефувати, зраджувати.</p></div>
+</section>
+
+<section>
+  <h2>Що далі</h2>
+  <div class="next">
+    <a href="index.html#forgot">Правила, які новачки забувають →</a>
+    <a href="names.html">Назви територій →</a>
+    <a href="advanced.html">Просунута теорія →</a>
+  </div>
+  <p class="src">За офіційними правилами та короткою пам'яткою «Гра престолів. Друге видання» (Geekach). Базова гра для 6 гравців, без карт переваги в бою.</p>
+</section>
+</div>
+</body>
+</html>
