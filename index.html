@@ -38,7 +38,8 @@ section{padding-top:28px;display:grid;gap:12px}
 .sitenav a.home{font-weight:700;color:var(--ink)}
 .sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
 
-.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.links{grid-template-columns:1fr}}
 a.card,.rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink)}
 a.card:hover,a.card:focus-visible{border-color:var(--ink);outline:none}
@@ -61,7 +62,7 @@ a.card.start:hover,a.card.start:focus-visible{border-color:var(--accent)}
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home" aria-current="page">Путівник</a><a href="rules.html">Правила для новачків</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home" aria-current="page">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html">Карта поля</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
 <div class="wrap">
 <h1>Путівник по Вестеросу</h1>
 <p class="muted">Гра престолів, друге видання: 6 гравців, базова гра без карт переваги.</p>
@@ -69,6 +70,7 @@ a.card.start:hover,a.card.start:focus-visible{border-color:var(--accent)}
 <section>
   <a class="card start" href="rules.html"><span class="kick">Вперше граєте?</span><h3>Правила для новачків — уся гра на одній сторінці</h3><p class="muted small">Мета, три фази раунду, п'ять наказів, бій, треки впливу, влада й постачання. Читається за 5 хвилин.</p></a>
   <div class="links">
+    <a class="card" href="board.html"><h3>Карта поля</h3><p class="muted small">Клікабельна схема: символи, сусіди й стартові позиції кожної території.</p></a>
     <a class="card" href="map.html"><h3>Мапа союзів</h3><p class="muted small">Усі 15 пар Домів, блоки й коаліція проти кожного.</p></a>
     <a class="card" href="advanced.html"><h3>Просунута теорія</h3><p class="muted small">Колоди, влада, накази, рука, дипломатія, ендшпіль.</p></a>
     <a class="card" href="names.html"><h3>Назви територій</h3><p class="muted small">Англійська мапа ↔ ваше поле.</p></a>

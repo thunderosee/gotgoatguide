@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карта поля</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#ECEDEF; --surface:#F8F8FA; --line:#CDD0D6; --ink:#1A1C22; --muted:#5A5F6B; --accent:#8E6A12; --accent-bg:#ECE2C6;
+  --land:#E4DFD2; --land-line:#8F887A; --sea:#2F6E9E; --sea-bg:#DCE7F0; --edge:#A9A396; --barrel:#A0682A; --crown:#B08A12;
+  --h-tyrell:#2E6A3A; --h-baratheon:#A3770A; --h-greyjoy:#1F5966; --h-stark:#2E4E6B; --h-martell:#A2470E; --h-lannister:#9B1C2C; --h-neutral:#6B6F78;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458; --accent-bg:#3A3220;
+  --land:#2C2A25; --land-line:#7D766A; --sea:#7FB2DA; --sea-bg:#1B2A36; --edge:#5A564E; --barrel:#D39A5A; --crown:#E2BE4A;
+  --h-tyrell:#79BA86; --h-baratheon:#E2B33C; --h-greyjoy:#74B8C5; --h-stark:#8FB3D4; --h-martell:#EE9455; --h-lannister:#EC7C88; --h-neutral:#A1A6B2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121317; --surface:#1B1D22; --line:#30343C; --ink:#E7E8EC; --muted:#A1A6B2; --accent:#D9B458; --accent-bg:#3A3220;
+  --land:#2C2A25; --land-line:#7D766A; --sea:#7FB2DA; --sea-bg:#1B2A36; --edge:#5A564E; --barrel:#D39A5A; --crown:#E2BE4A;
+  --h-tyrell:#79BA86; --h-baratheon:#E2B33C; --h-greyjoy:#74B8C5; --h-stark:#8FB3D4; --h-martell:#EE9455; --h-lannister:#EC7C88; --h-neutral:#A1A6B2; color-scheme:dark}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:12px}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:1.8rem;padding-top:24px}
+h2{font-size:1.25rem}
+h3{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.sitenav{background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:6px max(16px,env(safe-area-inset-left,0px))}
+.sitenav-row{max-width:1040px;margin:0 auto;display:flex;gap:2px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.sitenav a{flex:none;font-size:.88rem;text-decoration:none;color:var(--muted);padding:5px 9px;border-radius:6px;white-space:nowrap}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--ink);background:var(--bg);outline:none}
+.sitenav a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav a.home{font-weight:700;color:var(--ink)}
+.sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.zbtn{font:inherit;font-size:.85rem;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.zbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.zbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chips .lbl{font-size:.85rem;color:var(--muted);margin-right:2px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}
+.mapbox{background:var(--sea-bg);border:1px solid var(--line);border-radius:10px;overflow:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:820px){.mapbox svg{min-width:720px}.hint{display:block}}
+.hint{display:none;font-size:.82rem;color:var(--muted)}
+svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.panel{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:12px;max-height:calc(100vh - 24px);overflow:auto}
+.panel .close{display:none}
+#pc{display:grid;gap:12px}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));top:auto;max-height:46vh;z-index:5;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  .panel[hidden]{display:none}
+  .panel .close{display:block;position:absolute;top:8px;right:8px;font:inherit;font-size:1.2rem;line-height:1;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+  body.sheet{padding-bottom:50vh}
+}
+.ttl{display:grid;gap:2px;padding-right:36px}
+.ttl .en{font-size:.85rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.82rem;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.tag.hl{background:var(--accent-bg);border-color:transparent;color:var(--accent);font-weight:700}
+.nb{display:flex;flex-wrap:wrap;gap:6px}
+.nb button{font:inherit;font-size:.85rem;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.nb button.sea{color:var(--sea);font-style:italic}
+.nb button:hover,.nb button:focus-visible{border-color:var(--ink);outline:none}
+.hs{display:flex;flex-wrap:wrap;gap:6px}
+.hs a{font-size:.85rem;text-decoration:none;color:var(--ink);padding:3px 10px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--hc)}
+.hs a:hover{border-color:var(--hc)}
+.sec{display:grid;gap:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted);align-items:center}
+.legend svg{display:inline-block;width:auto;height:16px;vertical-align:-3px;margin-right:4px}
+.src{font-size:.75rem;color:var(--muted)}
+.src a{color:inherit}
+
+/* map */
+.e{stroke:var(--edge);stroke-width:1.6;fill:none}
+.e.s{stroke:var(--sea);stroke-opacity:.45;stroke-dasharray:4 4}
+.n{cursor:pointer}
+.n .dot{fill:var(--land);stroke:var(--land-line);stroke-width:1.5}
+.n.sea .dot{fill:var(--sea-bg);stroke:var(--sea);stroke-dasharray:3 3}
+.n .lab{font-size:13.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--sea-bg);stroke-width:4px;stroke-linejoin:round;text-anchor:middle}
+.n.sea .lab{fill:var(--sea);font-style:italic;font-weight:500}
+.n .ic{fill:var(--ink)}
+.n .br{fill:var(--barrel)}
+.n .cr{fill:var(--crown)}
+.n .gar{font-size:10px;font-weight:700;fill:#fff;text-anchor:middle}
+.n:focus{outline:none}
+.n:focus-visible .dot,.n:hover .dot{stroke:var(--ink);stroke-width:2.5}
+svg.sel .e{opacity:.15}
+svg.sel .e.on{opacity:1;stroke:var(--accent);stroke-width:3;stroke-dasharray:none;stroke-opacity:1}
+svg.sel .n{opacity:.35}
+svg.sel .n.on,svg.sel .n.nb1{opacity:1}
+svg.sel .n.on .dot{stroke:var(--accent);stroke-width:3.5}
+svg.fil .n:not(.f){opacity:.3}
+svg.fil .e{opacity:.35}
+svg.fil.sel .n:not(.f):not(.on):not(.nb1){opacity:.25}
+</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html" aria-current="page">Карта поля</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<div class="wrap">
+<h1>Карта поля</h1>
+<p class="muted">Схема всіх 50 територій: натисніть будь-яку, щоб побачити її символи, сусідів і кому вона потрібна.</p>
+<div class="chips" id="hf" role="group" aria-label="Підсвітити території Дому"><span class="lbl">Підсвітити:</span></div>
+<div class="legend" aria-hidden="true">
+  <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--land)" stroke="var(--land-line)" stroke-width="1.5"/><path class="ic" d="M3.5 12V6h1.6v1.4h1.4V6h3v1.4h1.4V6h1.6v6z" fill="var(--ink)" transform="translate(0 -0.5)"/></svg>фортеця</span>
+  <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--land)" stroke="var(--land-line)" stroke-width="1.5"/><path d="M5 11.5V7h1.3v1.1h1.1V7h1.2v1.1h1.1V7H11v4.5z" fill="var(--ink)"/></svg>замок</span>
+  <span><svg viewBox="0 0 10 12"><rect x="1" y="1" width="8" height="10" rx="3" fill="var(--barrel)"/></svg>бочка постачання</span>
+  <span><svg viewBox="0 0 12 10"><path d="M1 9L0 2l3 3 3-4 3 4 3-3-1 7z" fill="var(--crown)"/></svg>корона</span>
+  <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--h-stark)"/></svg>старт Дому</span>
+  <span><svg viewBox="0 0 30 16"><line x1="2" y1="8" x2="28" y2="8" stroke="var(--edge)" stroke-width="2"/></svg>сусіди по суші</span>
+  <span><svg viewBox="0 0 30 16"><line x1="2" y1="8" x2="28" y2="8" stroke="var(--sea)" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 4"/></svg>море</span>
+</div>
+<p class="hint">Схему можна гортати пальцем вліво-вправо.</p>
+<div class="layout">
+  <div class="mapbox"><svg id="map" role="img" aria-label="Схема поля Вестеросу"></svg></div>
+  <aside class="panel" id="panel" aria-live="polite">
+    <button type="button" class="close" id="close" aria-label="Закрити">×</button>
+    <div id="pc"><div class="ttl"><h2>Оберіть територію</h2><p class="muted small">Натисніть на кружечок або назву моря. Сусідні території підсвітяться, а тут з'являться подробиці.</p></div>
+    <div class="sec"><h3>Як читати схему</h3><p class="small">Лінія між двома територіями означає, що вони сусідні: між ними можна йти походом, підтримувати й робити набіги. Річки вже враховані — якщо лінії немає, сусідства немає.</p></div></div>
+  </aside>
+</div>
+<p class="src">Схема умовна: розташування приблизне, межі й форми не відтворено. Сусідство й символи — за даними відкритої онлайн-версії <a href="https://github.com/Longwelwind/swords-and-ravens" target="_blank" rel="noopener">Swords and Ravens</a> (поле для 6 гравців, базова гра) і звірені з вашим списком <a href="names.html">назв територій</a>. Пограти на справжньому полі онлайн можна на <a href="https://swordsandravens.net" target="_blank" rel="noopener">swordsandravens.net</a>.</p>
+</div>
+<script>
+const T = {"blackwater":["Чорноводна","Blackwater","Корона",0,325,883,0,2,0,0,null,null,"labaty"],
+"kings-landing":["Королівська Гавань","King's Landing","Корона",0,486,899,2,0,2,5,null,null,"labaty"],
+"the-reach":["Розлоги","The Reach","Простір",0,359,999,1,0,0,0,null,null,"labatyma"],
+"kingswood":["Королівський ліс","Kingswood","Корона",0,569,934,0,1,1,0,"baratheon","солдат","bama"],
+"blackwater-bay":["Чорноводна затока","Blackwater Bay","Моря",1,567,843,0,0,0,0,null,null,"ba"],
+"crackclaw-point":["Мис Ломиклішня","Crackclaw Point","Корона",0,485,798,1,0,0,0,null,null,"stlaba"],
+"harrenhal":["Гаренхол","Harrenhal","Річки й Захід",0,394,751,1,0,1,0,null,null,"grlaba"],
+"stoney-sept":["Скелястий Септ","Stoney Sept","Річки й Захід",0,303,780,0,0,1,0,"lannister","солдат","laba"],
+"riverrun":["Річкорин","Riverrun","Річки й Захід",0,309,692,2,1,1,0,null,null,"grlaba"],
+"lannisport":["Ланіспорт","Lannisport","Річки й Захід",0,213,720,2,2,0,2,"lannister","лицар + солдат, корабель у порту","grlaty"],
+"pyke":["Пайк","Pyke","Залізні острови",0,89,584,2,1,1,2,"greyjoy","лицар + солдат, корабель у порту","grla"],
+"ironmans-bay":["Затока Залізних","Ironman's Bay","Моря",1,129,543,0,0,0,0,"greyjoy","корабель","stgrla"],
+"the-golden-sound":["Золота протока","The Golden Sound","Моря",1,56,837,0,0,0,0,"lannister","корабель","grla"],
+"seagard":["Стражморе","Seagard","Річки й Захід",0,248,546,2,1,1,0,null,null,"stgrla"],
+"sunset-sea":["Призахідне море","Sunset Sea","Моря",1,41,467,0,0,0,0,null,null,"stgrlaty"],
+"flints-finger":["Флінтів Перст","Flint's Finger","Північ",0,169,476,1,0,0,0,null,null,"stgr"],
+"greywater-watch":["Сторожа Сіроводдя","Greywater Watch","Північ",0,251,457,0,1,0,0,"greyjoy","солдат","stgr"],
+"searoad-marches":["Морський гостинець","Searoad Marches","Річки й Захід",0,182,875,0,1,0,0,null,null,"grlaty"],
+"bay-of-ice":["Крижана затока","Bay of Ice","Моря",1,40,93,0,0,0,0,null,null,"stgr"],
+"castle-black":["Чорний замок","Castle Black","Північ",0,442,23,0,0,1,0,null,null,"st"],
+"karhold":["Карголд","Karhold","Північ",0,544,108,0,0,1,0,null,null,"st"],
+"winterfell":["Вінтерфел","Winterfell","Північ",0,298,231,2,1,1,2,"stark","лицар + солдат","stgr"],
+"the-stony-shore":["Скелясте узбережжя","The Stony Shore","Північ",0,173,283,0,1,0,0,null,null,"stgr"],
+"white-harbor":["Біла Гавань","White Harbor","Північ",0,451,279,1,0,0,0,"stark","солдат","stgr"],
+"widows-watch":["Удовина Сторожа","Widow's Watch","Північ",0,535,321,0,1,0,0,null,null,"st"],
+"the-shivering-sea":["Мерзле море","The Shivering Sea","Моря",1,686,275,0,0,0,0,"stark","корабель","st"],
+"moat-cailin":["Кейлінський Рів","Moat Cailin","Північ",0,333,476,1,0,0,0,null,null,"stgr"],
+"the-narrow-sea":["Вузьке море","The Narrow Sea","Моря",1,688,431,0,0,0,0,null,null,"stgrba"],
+"the-fingers":["Пальці","The Fingers","Долина",0,509,535,0,1,0,0,null,null,"st"],
+"the-twins":["Близнючки","The Twins","Річки й Захід",0,374,569,0,0,1,0,null,null,"stgr"],
+"the-mountains-of-the-moon":["Місячні гори","The Mountains of the Moon","Долина",0,459,625,0,1,0,0,null,null,"stba"],
+"the-eyrie":["Соколине Гніздо","The Eyrie","Долина",0,558,692,1,1,1,6,null,null,"stba"],
+"shipbreaker-bay":["Штормова затока","Shipbreaker Bay","Моря",1,687,935,0,0,0,0,"baratheon","2 кораблі","stbama"],
+"dragonstone":["Драконів Камінь","Dragonstone","Корона",0,691,751,2,1,1,2,"baratheon","лицар + солдат","ba"],
+"sunspear":["Сонцеспис","Sunspear","Дорн",0,575,1187,2,1,1,2,"martell","лицар + солдат","tyma"],
+"sea-of-dorne":["Дорнське море","Sea of Dorne","Моря",1,512,1141,0,0,0,0,"martell","корабель","bama"],
+"east-summer-sea":["Східне Літнє море","East Summer Sea","Моря",1,551,1341,0,0,0,0,null,null,"batyma"],
+"salt-shore":["Соляне узбережжя","Salt Shore","Дорн",0,473,1242,0,1,0,0,"martell","солдат","ma"],
+"storms-end":["Штормокрай","Storm's End","Корона",0,532,1064,1,0,0,0,null,null,"batyma"],
+"the-boneway":["Кістяна дорога","The Boneway","Дорн",0,449,1071,0,0,1,0,null,null,"batyma"],
+"princes-pass":["Ущелина принца","Prince's Pass","Дорн",0,316,1116,0,1,1,0,null,null,"tyma"],
+"yronwood":["Айронвуд","Yronwood","Дорн",0,364,1194,1,0,0,0,null,null,"tyma"],
+"three-towers":["Тривежжя","Three Towers","Простір",0,222,1170,0,1,0,0,null,null,"tyma"],
+"starfall":["Зорепад","Starfall","Дорн",0,291,1268,1,1,0,0,null,null,"tyma"],
+"the-arbor":["Арбор","The Arbor","Простір",0,66,1279,0,0,1,0,null,null,"ty"],
+"west-summer-sea":["Західне Літнє море","West Summer Sea","Моря",1,222,1340,0,0,0,0,null,null,"tyma"],
+"redwyne-straights":["Редвинська протока","Redwyne Straights","Моря",1,83,1220,0,0,0,0,"tyrell","корабель","tyma"],
+"oldtown":["Староміст","Oldtown","Простір",0,170,1107,2,0,0,0,null,null,"tyma"],
+"highgarden":["Небосад","Highgarden","Простір",0,165,978,2,2,0,2,"tyrell","лицар + солдат","latyma"],
+"dornish-marches":["Дорнське прикордоння","Dornish Marches","Простір",0,309,1058,0,0,1,0,"tyrell","солдат","tyma"]};
+const ADJ = [["bay-of-ice","castle-black"],["bay-of-ice","flints-finger"],["bay-of-ice","greywater-watch"],["bay-of-ice","sunset-sea"],["bay-of-ice","the-stony-shore"],["bay-of-ice","winterfell"],["blackwater","crackclaw-point"],["blackwater","harrenhal"],["blackwater","kings-landing"],["blackwater","searoad-marches"],["blackwater","stoney-sept"],["blackwater","the-reach"],["blackwater-bay","crackclaw-point"],["blackwater-bay","kings-landing"],["blackwater-bay","kingswood"],["blackwater-bay","shipbreaker-bay"],["castle-black","karhold"],["castle-black","the-shivering-sea"],["castle-black","winterfell"],["crackclaw-point","harrenhal"],["crackclaw-point","kings-landing"],["crackclaw-point","shipbreaker-bay"],["crackclaw-point","the-mountains-of-the-moon"],["crackclaw-point","the-narrow-sea"],["dornish-marches","highgarden"],["dornish-marches","oldtown"],["dornish-marches","princes-pass"],["dornish-marches","the-boneway"],["dornish-marches","the-reach"],["dornish-marches","three-towers"],["dragonstone","shipbreaker-bay"],["east-summer-sea","salt-shore"],["east-summer-sea","sea-of-dorne"],["east-summer-sea","shipbreaker-bay"],["east-summer-sea","starfall"],["east-summer-sea","storms-end"],["east-summer-sea","sunspear"],["east-summer-sea","west-summer-sea"],["flints-finger","greywater-watch"],["flints-finger","ironmans-bay"],["flints-finger","sunset-sea"],["greywater-watch","ironmans-bay"],["greywater-watch","moat-cailin"],["greywater-watch","seagard"],["harrenhal","riverrun"],["harrenhal","stoney-sept"],["highgarden","oldtown"],["highgarden","redwyne-straights"],["highgarden","searoad-marches"],["highgarden","the-reach"],["highgarden","west-summer-sea"],["ironmans-bay","pyke"],["ironmans-bay","riverrun"],["ironmans-bay","seagard"],["ironmans-bay","sunset-sea"],["ironmans-bay","the-golden-sound"],["karhold","the-shivering-sea"],["karhold","winterfell"],["kings-landing","kingswood"],["kings-landing","the-reach"],["kingswood","shipbreaker-bay"],["kingswood","storms-end"],["kingswood","the-boneway"],["kingswood","the-reach"],["lannisport","riverrun"],["lannisport","searoad-marches"],["lannisport","stoney-sept"],["lannisport","the-golden-sound"],["moat-cailin","seagard"],["moat-cailin","the-narrow-sea"],["moat-cailin","the-twins"],["moat-cailin","white-harbor"],["moat-cailin","winterfell"],["oldtown","redwyne-straights"],["oldtown","three-towers"],["princes-pass","starfall"],["princes-pass","the-boneway"],["princes-pass","three-towers"],["princes-pass","yronwood"],["redwyne-straights","the-arbor"],["redwyne-straights","three-towers"],["redwyne-straights","west-summer-sea"],["riverrun","seagard"],["riverrun","stoney-sept"],["riverrun","the-golden-sound"],["salt-shore","starfall"],["salt-shore","sunspear"],["salt-shore","yronwood"],["sea-of-dorne","storms-end"],["sea-of-dorne","sunspear"],["sea-of-dorne","the-boneway"],["sea-of-dorne","yronwood"],["seagard","the-twins"],["searoad-marches","stoney-sept"],["searoad-marches","sunset-sea"],["searoad-marches","the-golden-sound"],["searoad-marches","the-reach"],["searoad-marches","west-summer-sea"],["shipbreaker-bay","storms-end"],["shipbreaker-bay","the-narrow-sea"],["starfall","west-summer-sea"],["starfall","yronwood"],["storms-end","the-boneway"],["sunset-sea","the-golden-sound"],["sunset-sea","west-summer-sea"],["sunspear","yronwood"],["the-arbor","west-summer-sea"],["the-boneway","the-reach"],["the-boneway","yronwood"],["the-eyrie","the-mountains-of-the-moon"],["the-eyrie","the-narrow-sea"],["the-fingers","the-mountains-of-the-moon"],["the-fingers","the-narrow-sea"],["the-fingers","the-twins"],["the-mountains-of-the-moon","the-narrow-sea"],["the-mountains-of-the-moon","the-twins"],["the-narrow-sea","the-shivering-sea"],["the-narrow-sea","the-twins"],["the-narrow-sea","white-harbor"],["the-narrow-sea","widows-watch"],["the-shivering-sea","white-harbor"],["the-shivering-sea","widows-watch"],["the-shivering-sea","winterfell"],["the-stony-shore","winterfell"],["three-towers","west-summer-sea"],["white-harbor","widows-watch"],["white-harbor","winterfell"]];
+const PORT = {"winterfell":"bay-of-ice","dragonstone":"shipbreaker-bay","sunspear":"east-summer-sea","pyke":"ironmans-bay","lannisport":"the-golden-sound","oldtown":"redwyne-straights","storms-end":"shipbreaker-bay","white-harbor":"the-narrow-sea"};
+// T: id -> [укр. назва, англ. назва, зона, море?, x, y, рівень замку (2 фортеця, 1 замок), бочки, корони, гарнізон/лорд, стартовий Дім, стартові загони, важливо для Домів]
+const HOUSES = {st:["stark","Старки"],gr:["greyjoy","Грейджої"],la:["lannister","Ланістери"],ba:["baratheon","Баратеони"],ty:["tyrell","Тайрели"],ma:["martell","Мартели"]};
+const HKEY = {stark:"st",greyjoy:"gr",lannister:"la",baratheon:"ba",tyrell:"ty",martell:"ma"};
+// Підправлені позиції, щоб підписи не накладались.
+const POS = {
+  "castle-black":[440,40],"karhold":[590,95],"bay-of-ice":[70,110],"winterfell":[330,180],"the-stony-shore":[150,265],
+  "white-harbor":[450,285],"widows-watch":[600,250],"the-shivering-sea":[690,170],"the-narrow-sea":[690,470],
+  "flints-finger":[110,430],"greywater-watch":[235,415],"moat-cailin":[365,430],"sunset-sea":[40,520],
+  "ironmans-bay":[150,520],"pyke":[60,610],"seagard":[255,520],"the-twins":[385,550],"the-fingers":[540,520],
+  "the-mountains-of-the-moon":[465,640],"the-eyrie":[590,700],"riverrun":[300,640],"lannisport":[160,720],
+  "the-golden-sound":[50,800],"stoney-sept":[265,770],"harrenhal":[390,730],"crackclaw-point":[520,795],
+  "dragonstone":[700,760],"blackwater-bay":[620,860],"searoad-marches":[160,860],"blackwater":[320,860],
+  "kings-landing":[480,900],"kingswood":[600,960],"shipbreaker-bay":[715,1000],"highgarden":[130,980],
+  "the-reach":[330,970],"dornish-marches":[280,1070],"the-boneway":[440,1070],"storms-end":[580,1065],
+  "oldtown":[130,1110],"three-towers":[200,1200],"princes-pass":[320,1160],"yronwood":[410,1215],
+  "sea-of-dorne":[540,1150],"sunspear":[640,1235],"salt-shore":[500,1285],"starfall":[300,1290],
+  "redwyne-straights":[60,1230],"the-arbor":[70,1320],"west-summer-sea":[220,1360],"east-summer-sea":[620,1350]
+};
+const W = 760, H = 1400;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const pos = id => POS[id] || [T[id][4], T[id][5]];
+const NB = {}; Object.keys(T).forEach(id => NB[id] = []);
+ADJ.forEach(([a, b]) => { NB[a].push(b); NB[b].push(a); });
+const portOf = {}; for (const l in PORT) (portOf[PORT[l]] ||= []).push(l);
+const hc = h => `var(--h-${h})`;
+
+const gE = el("g", {}, svg), gN = el("g", {}, svg);
+const edges = ADJ.map(([a, b]) => {
+  const [x1, y1] = pos(a), [x2, y2] = pos(b);
+  const e = el("line", {x1, y1, x2, y2, class: "e" + (T[a][3] || T[b][3] ? " s" : "")}, gE);
+  e.dataset.a = a; e.dataset.b = b; return e;
+});
+
+function wrap(name) {
+  if (name.length <= 12 || !name.includes(" ")) return [name];
+  const w = name.split(" "); let best = [name], bd = 1e9;
+  for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(" "), b = w.slice(i).join(" "); const d = Math.max(a.length, b.length); if (d < bd) { bd = d; best = [a, b]; } }
+  return best;
+}
+const CASTLE2 = "M-8 6V-3.5h2.7v2.2h2.3V-3.5h6v2.2h2.3V-3.5H8V6z";
+const CASTLE1 = "M-4.5 4V-2h1.8v1.4h1.6V-2h2.2v1.4h1.6V-2h1.8v6z";
+const nodes = {};
+Object.keys(T).forEach(id => {
+  const t = T[id], [x, y] = pos(id), sea = !!t[3];
+  const g = el("g", {class: "n" + (sea ? " sea" : ""), transform: `translate(${x} ${y})`, tabindex: "0", role: "button", "aria-label": t[0]}, gN);
+  g.dataset.id = id; nodes[id] = g;
+  el("title", {}, g).textContent = t[0];
+  el("circle", {r: sea ? 16 : 22, fill: "transparent"}, g);
+  if (sea) {
+    el("circle", {class: "dot", r: 8}, g);
+    const lines = wrap(t[0]);
+    lines.forEach((s, i) => { const tx = el("text", {class: "lab", y: 22 + i * 14}, g); tx.textContent = s; });
+    return;
+  }
+  const neutral = t[9] && !t[10];
+  const dot = el("circle", {class: "dot", r: 16}, g);
+  if (t[10]) { dot.style.fill = hc(t[10]); dot.style.stroke = hc(t[10]); }
+  if (neutral) { dot.style.fill = "var(--h-neutral)"; dot.style.stroke = "var(--h-neutral)"; }
+  if (t[6]) { const p = el("path", {class: "ic", d: t[6] === 2 ? CASTLE2 : CASTLE1}, g); if (t[10] || neutral) p.style.fill = "#fff"; }
+  if (neutral) { el("circle", {cx: 14, cy: -14, r: 8.5, fill: "var(--ink)"}, g); const n = el("text", {class: "gar", x: 14, y: -10.5}, g); n.textContent = t[9]; n.style.fill = "var(--bg)"; }
+  const lines = wrap(t[0]);
+  lines.forEach((s, i) => { const tx = el("text", {class: "lab", y: 32 + i * 15}, g); tx.textContent = s; });
+  const n = t[7] + t[8];
+  if (n) {
+    const sy = 32 + lines.length * 15 - 7; let sx = -(n * 11 - 3) / 2;
+    for (let i = 0; i < t[7]; i++, sx += 11) el("rect", {class: "br", x: sx, y: sy, width: 8, height: 10, rx: 3}, g);
+    for (let i = 0; i < t[8]; i++, sx += 11) el("path", {class: "cr", d: "M1 9L0 2l3 3 3-4 3 4 3-3-1 7z", transform: `translate(${sx - 1} ${sy}) scale(.85)`}, g);
+  }
+  if (PORT[id]) {
+    const [px, py] = pos(PORT[id]); const dx = px - x, dy = py - y, L = Math.hypot(dx, dy) || 1;
+    el("circle", {cx: dx / L * 21, cy: dy / L * 21, r: 5, fill: "var(--sea)", stroke: "var(--sea-bg)", "stroke-width": 1.5}, g);
+  }
+});
+
+const pc = document.getElementById("pc"), panel = document.getElementById("panel");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
+let selId = null;
+function select(id, push = true) {
+  selId = id;
+  svg.classList.toggle("sel", !!id);
+  Object.values(nodes).forEach(n => n.classList.remove("on", "nb1"));
+  edges.forEach(e => e.classList.toggle("on", !!id && (e.dataset.a === id || e.dataset.b === id)));
+  if (!id) { panel.hidden = matchMedia("(max-width:820px)").matches; document.body.classList.remove("sheet"); if (push) history.replaceState(null, "", location.pathname); return; }
+  nodes[id].classList.add("on"); NB[id].forEach(n => nodes[n].classList.add("nb1"));
+  const t = T[id], sea = !!t[3], tags = [];
+  if (t[6] === 2) tags.push('<span class="tag hl">Фортеця · 2 очки збору</span>');
+  if (t[6] === 1) tags.push('<span class="tag hl">Замок · 1 очко збору</span>');
+  if (t[7]) tags.push(`<span class="tag">${t[7]} ${plural(t[7], "бочка", "бочки", "бочок")}</span>`);
+  if (t[8]) tags.push(`<span class="tag">${t[8]} ${plural(t[8], "корона", "корони", "корон")}</span>`);
+  if (PORT[id]) tags.push(`<span class="tag">Порт → ${esc(T[PORT[id]][0])}</span>`);
+  if (t[9] && t[10]) tags.push(`<span class="tag">Гарнізон ${t[9]}</span>`);
+  if (t[9] && !t[10]) tags.push(`<span class="tag hl">Нейтральний лорд ${t[9]}</span>`);
+  if (!sea && !t[6] && !t[7] && !t[8]) tags.push('<span class="tag">Без символів</span>');
+  const nbs = NB[id].slice().sort((a, b) => T[a][3] - T[b][3] || T[a][0].localeCompare(T[b][0], "uk"));
+  const btn = n => `<button type="button" class="${T[n][3] ? "sea" : ""}" data-go="${n}">${esc(T[n][0])}</button>`;
+  let h = `<div class="ttl"><h2>${esc(t[0])}</h2><span class="en">${esc(t[1])} · ${esc(sea ? "море" : t[2])}</span></div>`;
+  if (tags.length) h += `<div class="tags">${tags.join("")}</div>`;
+  if (t[10]) h += `<div class="sec"><h3>Старт</h3><div class="hs"><a href="${HOUSES[HKEY[t[10]]][0]}.html" style="--hc:${hc(t[10])}">${HOUSES[HKEY[t[10]]][1]}</a></div><p class="small">${esc(t[11])}${t[6] && t[9] ? `, гарнізон ${t[9]}` : ""}.</p></div>`;
+  h += `<div class="sec"><h3>Сусіди · ${nbs.length}</h3><div class="nb">${nbs.map(btn).join("")}</div></div>`;
+  if (sea && portOf[id]) h += `<div class="sec"><h3>Порти в цьому морі</h3><div class="nb">${portOf[id].map(btn).join("")}</div></div>`;
+  const imp = (t[12].match(/../g) || []);
+  if (imp.length) h += `<div class="sec"><h3>Важлива для</h3><div class="hs">${imp.map(k => `<a href="${HOUSES[k][0]}.html" style="--hc:${hc(HOUSES[k][0])}">${HOUSES[k][1]}</a>`).join("")}</div></div>`;
+  if (t[9] && !t[10]) h += `<p class="small muted">Щоб захопити, сила походу має бути не менша за ${t[9]}. Карти Дому не граються, лорда ніхто не підтримує.</p>`;
+  if (sea) h += `<p class="small muted">Сюди ходять лише кораблі. Ланцюжок морів із вашими кораблями дає змогу перекинути загони між землями на його кінцях.</p>`;
+  pc.innerHTML = h;
+  panel.hidden = false; document.body.classList.toggle("sheet", matchMedia("(max-width:820px)").matches);
+  if (push) history.replaceState(null, "", "#" + id);
+}
+gN.addEventListener("click", e => { const g = e.target.closest(".n"); if (g) select(g.dataset.id === selId ? null : g.dataset.id); });
+gN.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".n")) { e.preventDefault(); select(e.target.closest(".n").dataset.id); } });
+svg.addEventListener("click", e => { if (!e.target.closest(".n")) select(null); });
+pc.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { select(b.dataset.go); nodes[b.dataset.go].scrollIntoView({block: "nearest", behavior: "smooth"}); } });
+document.getElementById("close").addEventListener("click", () => select(null));
+document.addEventListener("keydown", e => { if (e.key === "Escape") select(null); });
+
+const hf = document.getElementById("hf");
+[["Нічого", null], ...Object.keys(HOUSES).map(k => [HOUSES[k][1], k])].forEach(([n, k]) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "zbtn"; b.textContent = n; b.setAttribute("aria-pressed", k ? "false" : "true");
+  b.addEventListener("click", () => {
+    [...hf.querySelectorAll("button")].forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
+    svg.classList.toggle("fil", !!k);
+    Object.keys(T).forEach(id => nodes[id].classList.toggle("f", !!k && (T[id][12].match(/../g) || []).includes(k)));
+  });
+  hf.appendChild(b);
+});
+if (matchMedia("(max-width:820px)").matches) panel.hidden = true;
+const h0 = decodeURIComponent(location.hash.slice(1));
+if (T[h0]) { select(h0, false); nodes[h0].scrollIntoView({block: "center", inline: "center"}); }
+</script>
+</body>
+</html>
