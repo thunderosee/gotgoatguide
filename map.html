@@ -85,10 +85,21 @@ section{padding-top:28px;display:grid;gap:12px}
 .blocs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 .bloc{display:grid;gap:6px;align-content:start}
 .bloc .who{font-size:.9rem;color:var(--muted)}
+
+.sitenav .navdd{flex:none}
+.sitenav .navdd>summary{list-style:none;cursor:pointer;font-size:.88rem;color:var(--muted);padding:5px 9px;border-radius:6px;white-space:nowrap;user-select:none}
+.sitenav .navdd>summary::-webkit-details-marker{display:none}
+.sitenav .navdd>summary::after{content:"";display:inline-block;width:0;height:0;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sitenav .navdd>summary:hover,.sitenav .navdd>summary:focus-visible,.sitenav .navdd[open]>summary{color:var(--ink);background:var(--bg);outline:none}
+.sitenav .navdd>summary.cur{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav .navdd-menu{position:fixed;z-index:60;margin-top:6px;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px;display:grid;gap:2px}
+.sitenav .navdd-menu a{display:block;color:var(--ink);border-left:3px solid var(--hc);border-radius:6px;padding:6px 10px}
+.sitenav .navdd-menu a:hover,.sitenav .navdd-menu a:focus-visible{background:var(--bg)}
+.sitenav .navdd-menu a[aria-current="page"]{font-weight:700;background:var(--bg)}
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html">Карта поля</a><a href="map.html" aria-current="page">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html">Карта поля</a><a href="map.html" aria-current="page">Мапа союзів</a><a href="cards.html">Карти Домів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><details class="navdd"><summary>Плани Домів</summary><div class="navdd-menu"><a href="tyrell.html" style="--hc:#2E6A3A">Тайрели</a><a href="baratheon.html" style="--hc:#A3770A">Баратеони</a><a href="greyjoy.html" style="--hc:#1F5966">Грейджої</a><a href="stark.html" style="--hc:#2E4E6B">Старки</a><a href="martell.html" style="--hc:#A2470E">Мартели</a><a href="lannister.html" style="--hc:#9B1C2C">Ланістери</a></div></details></div></nav>
 <div class="wrap">
 <h1>Мапа союзів</h1>
 
@@ -185,5 +196,8 @@ const hp = hash.split("-");
 if (hp.length === 2 && HOUSES[hp[0]] && HOUSES[hp[1]]) selectPair(hp[0], hp[1]);
 else selectHouse(HOUSES[hash] ? hash : "tyrell");
 </script>
+<script src="cards.js" defer></script>
+<script src="board-data.js" defer></script>
+<script src="places.js" defer></script>
 </body>
 </html>

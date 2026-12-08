@@ -137,6 +137,17 @@ footer{padding-top:40px;color:var(--muted);font-size:.88rem}
 :root[data-theme="dark"] .pill{filter:invert(.88) hue-rotate(180deg)}
 .startlist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 .startlist .muted{font-size:.92rem}
+
+.sitenav .navdd{flex:none}
+.sitenav .navdd>summary{list-style:none;cursor:pointer;font-size:.88rem;color:var(--muted);padding:5px 9px;border-radius:6px;white-space:nowrap;user-select:none}
+.sitenav .navdd>summary::-webkit-details-marker{display:none}
+.sitenav .navdd>summary::after{content:"";display:inline-block;width:0;height:0;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sitenav .navdd>summary:hover,.sitenav .navdd>summary:focus-visible,.sitenav .navdd[open]>summary{color:var(--ink);background:var(--bg);outline:none}
+.sitenav .navdd>summary.cur{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav .navdd-menu{position:fixed;z-index:60;margin-top:6px;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px;display:grid;gap:2px}
+.sitenav .navdd-menu a{display:block;color:var(--ink);border-left:3px solid var(--hc);border-radius:6px;padding:6px 10px}
+.sitenav .navdd-menu a:hover,.sitenav .navdd-menu a:focus-visible{background:var(--bg)}
+.sitenav .navdd-menu a[aria-current="page"]{font-weight:700;background:var(--bg)}
 </style>
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -153,7 +164,7 @@ img{max-width:100%}
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html">Карта поля</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html" aria-current="page">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html">Карта поля</a><a href="map.html">Мапа союзів</a><a href="cards.html">Карти Домів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><details class="navdd"><summary class="cur">Плани Домів</summary><div class="navdd-menu"><a href="tyrell.html" style="--hc:#2E6A3A">Тайрели</a><a href="baratheon.html" style="--hc:#A3770A">Баратеони</a><a href="greyjoy.html" style="--hc:#1F5966">Грейджої</a><a href="stark.html" style="--hc:#2E4E6B" aria-current="page">Старки</a><a href="martell.html" style="--hc:#A2470E">Мартели</a><a href="lannister.html" style="--hc:#9B1C2C">Ланістери</a></div></details></div></nav>
 <div class="wrap">
 <header class="hero"><h1>Дім Старків</h1></header>
 </div>
@@ -187,6 +198,7 @@ img{max-width:100%}
 
 <section id="opening">
   <h2>Раунди 1–3</h2>
+  <p class="planlink" style="margin:0"><a href="board.html#plan=stark-open" style="display:inline-flex;gap:6px;align-items:center;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px">▶ Показати перші раунди на карті поля</a></p>
 
   <div class="panel">
     <h3>Перед першим раундом: переговори</h3>
@@ -239,7 +251,7 @@ img{max-width:100%}
         <div class="order"><span class="where">Мерзле море</span><span class="tok">Підтримка</span>
           <span class="why">Тримає Вузьке море ззаду й підтримує Вінтерфел.</span></div>
         <div class="order"><span class="where">Крижана затока (якщо є корабель)</span><span class="tok def">Оборона +2 ★</span>
-          <span class="why">Змушує Грейджоя витрачати Бейлона чи Віктаріона, щоб її взяти.</span></div>
+          <span class="why">Змушує Грейджоя витрачати Бейлона Грейджоя чи Віктаріона Грейджоя, щоб її взяти.</span></div>
         <div class="order"><span class="where">Карголд</span><span class="tok cp">Посилення влади</span>
           <span class="why">+2 щораунду (1 + корона). Набігом сюди може дістати лише ворожий корабель у Мерзлому морі.</span></div>
       </div>
@@ -282,10 +294,10 @@ img{max-width:100%}
       <li>Коли Грейджой втратить меч чи витратить найкращі карти — Стражморе і Флінтів Перст.</li></ul></div>
     <div class="if"><div class="cond"><span>Якщо</span> Грейджой іде на вас</div>
       <ul><li>Він атакуватиме через Крижану затоку й Кейлінський Рів. Оборона на Рові, Оборона в затоці.</li>
-      <li>Ваші карти створені, щоб програвати бої «безболісно»: Сер Родрік (2 вежі) і Чорна Риба (без втрат). Програйте Русе Болтоном — і отримаєте назад усю руку разом з Еддардом.</li>
+      <li>Ваші карти створені, щоб програвати бої «безболісно»: Сер Родрік Кассель (2 вежі) і Чорна Риба (без втрат). Програйте Русе Болтоном — і отримаєте назад усю руку разом з Едардом Старком.</li>
       <li>Попросіть Баратеона підтримати Рів із Вузького моря, якщо ви в мирі.</li></ul></div>
     <div class="if"><div class="cond"><span>Якщо</span> Баратеон заліз у Вузьке море</div>
-      <ul><li>Це калічить і його. Відведіть корабель у порт Білої Гавані, зберіть два кораблі в Мерзлому морі й поверніть море з «Походом +1» та Еддардом <a class="src" href="https://boardgamegeek.com/thread/2327715/game-thrones-board-game-starting-moves-and-general" target="_blank" rel="noopener">BGG</a>.</li>
+      <ul><li>Це калічить і його. Відведіть корабель у порт Білої Гавані, зберіть два кораблі в Мерзлому морі й поверніть море з «Походом +1» та Едардом Старком <a class="src" href="https://boardgamegeek.com/thread/2327715/game-thrones-board-game-starting-moves-and-general" target="_blank" rel="noopener">BGG</a>.</li>
       <li>Шукайте союзу з Мартелом і Тайрелом: вони б’ють Баратеона ззаду.</li></ul></div>
     <div class="if"><div class="cond"><span>Якщо</span> вам потрібен ще один замок</div>
       <ul><li>Мис Ломиклішня (з Місячних гір чи Вузького моря) або Стражморе (з Рову чи Близнючок).</li></ul></div>
@@ -300,7 +312,7 @@ img{max-width:100%}
     <ul>
       <li><b>Тримайтеся біля 5 замків і робіть ривок у 8–9 раунді</b> <a class="src" href="http://103percent.blogspot.com/2016/09/how-to-win-at-game-of-thrones-board_12.html" target="_blank" rel="noopener">103%</a>.</li>
       <li><b>Цілі для ривка:</b> Мис Ломиклішня, Стражморе, Флінтів Перст. Ваша база (Вінтерфел, Біла Гавань, Рів, Гніздо) має бути надійно закрита.</li>
-      <li><b>Робб</b> — бережіть на кінець: якщо він перемагає, ви обираєте, куди відступає ворог. Так можна відкинути армію подалі від ваших замків перед останнім раундом.</li>
+      <li><b>Робб Старк</b> — бережіть на кінець: якщо він перемагає, ви обираєте, куди відступає ворог. Так можна відкинути армію подалі від ваших замків перед останнім раундом.</li>
       <li><b>Останній раунд:</b> обороняти нічого не треба. Кораблі з Вузького моря — міст на Мис Ломиклішня.</li>
     </ul>
   </div>
@@ -329,7 +341,7 @@ img{max-width:100%}
     <table>
       <thead><tr><th>Сила</th><th>Карта</th><th>Мечі / вежі</th><th>Ефект і як грати</th></tr></thead>
       <tbody>
-        <tr><td class="num">4</td><td><b>Еддард Старк</b></td><td>2 мечі</td><td>Без ефекту. Найсильніша ударна карта. Грайте першою, щоб Болтон потім її повернув.</td></tr>
+        <tr><td class="num">4</td><td><b>Едард Старк</b></td><td>2 мечі</td><td>Без ефекту. Найсильніша ударна карта. Грайте першою, щоб Русе Болтон потім її повернув.</td></tr>
         <tr><td class="num">3</td><td><b>Робб Старк</b></td><td>—</td><td>Якщо перемогли, ви обираєте, куди відступає суперник (так, щоб він втратив найменше загонів, але це все одно ваш вибір). Бережіть на кінець гри.</td></tr>
         <tr><td class="num">2</td><td><b>Русе Болтон</b></td><td>—</td><td>Якщо ви програли цей бій, уся ваша скинута рука (разом із ним) повертається вам. «Одна з найкращих карт у грі».</td></tr>
         <tr><td class="num">2</td><td><b>Великий Джон Амбер</b></td><td>1 меч</td><td>Без ефекту. Добрий проти атаки Баратеона на Вузьке море.</td></tr>
@@ -341,13 +353,13 @@ img{max-width:100%}
   </div>
   <div class="panel">
     <h3>Цикл руки</h3>
-    <p>Спершу Еддард, далі Робб і Великий Джон, і лише потім Русе Болтон — тоді Болтон повертає вам сильну руку <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board.html" target="_blank" rel="noopener">103%</a>. Болтоном добре атакувати ключову ціль, наприклад Стражморе: навіть поразка повертає вам усе.</p>
+    <p>Спершу Едард Старк, далі Робб Старк і Великий Джон Амбер, і лише потім Русе Болтон — тоді Русе Болтон повертає вам сильну руку <a class="src" href="http://103percent.blogspot.com/2016/08/how-to-win-at-game-of-thrones-board.html" target="_blank" rel="noopener">103%</a>. Русе Болтоном добре атакувати ключову ціль, наприклад Стражморе: навіть поразка повертає вам усе.</p>
   </div>
   <div class="panel">
     <h3>Чого чекати від сусідів</h3>
     <ul>
-      <li><b>Грейджой:</b> Бейлон обнуляє силу Еддарда; Віктаріон подвоює силу кораблів в атаці; Еурон 4 з мечем; валірійський меч у Грейджоя від старту.</li>
-      <li><b>Баратеон:</b> Пістрявко скидає карту з вашої руки (його ціль — Болтон); Салладор Саан обнуляє ваші кораблі, якщо Баратеона підтримують; Станіс 4.</li>
+      <li><b>Грейджой:</b> Бейлон Грейджой обнуляє силу Едарда Старка; Віктаріон Грейджой подвоює силу кораблів в атаці; Еурон Вороняче Око 4 з мечем; валірійський меч у Грейджоя від старту.</li>
+      <li><b>Баратеон:</b> Пістрявко скидає карту з вашої руки (його ціль — Русе Болтон); Салладор Саан обнуляє ваші кораблі, якщо Баратеона підтримують; Станіс Баратеон 4.</li>
     </ul>
   </div>
   <p class="note">Ефекти — за онлайн-версією Swords and Ravens і розбором карт на BGG; назви карт — мій переклад, звірте з картками.</p>
@@ -360,14 +372,14 @@ img{max-width:100%}
   <div class="panel">
     <h3>Карти: зв’язки й послідовність</h3>
     <ul>
-      <li><b>«Еддард, щоб нищити; Болтон, щоб програти; повторити»</b> <a class="src" href="https://tdf-online.forumactif.org/t2894-guide-strategique-perrytom-partie-3-batailles" target="_blank" rel="noopener">tdf</a>. Перед Болтоном зіграйте Еддарда, Робба й Великого Джона — тоді Болтон повертає максимум.</li>
-      <li><b>Де програвати Болтоном:</b> атакуйте територію, яку суперник мусить утримати (наприклад, Стражморе) — він змушений витратити сильну карту, а ви отримуєте руку назад.</li>
-      <li><b>«Безкоштовний» Еддард:</b> поки Болтон у руці, вам майже нічого втрачати, тож Еддарда можна грати сміливо.</li>
-      <li><b>Чорна Риба й Родрік</b> — коли Еддард наткнувся б на мечі. Чорна Риба — єдина карта, з якою ви не втрачаєте загонів проти Грегора. Завдяки цим двом Старк може вступати в будь-який рівний бій, знаючи, що переживе поразку.</li>
-      <li><b>Трюк Робба</b> <a class="src" href="https://ffg-forum-archive.entropicdreams.com/topic/64175-robb-stark-house-card/" target="_blank" rel="noopener">FFG</a>: поставте два походи поруч зі спірною зоною. Виграйте перший бій Роббом і відправте розбиті загони туди, куди дістає ваш другий похід. Розбиті загони мають силу 0 — добийте їх одним солдатом. Приклади: відступ у Близнючки після Кейлінського Рову чи Стражморе, у Місячні гори.</li>
-      <li><b>Кетлін</b> — лише з «Обороною +2» під нею. Б’є Бейлона, але Ерон Грейджоя бачить її і змінює карту.</li>
-      <li><b>Проти Баратеона у Вузькому морі</b> Лавіфанс грає Великого Джона: якщо Баратеон зіграв Пістрявка, його корабель гине; якщо Станіса — Еддард і Болтон у безпеці.</li>
-      <li><b>Правило з FAQ:</b> Пістрявко проти Болтона спрацьовує <i>після</i> повернення руки — тобто може забрати Еддарда.</li>
+      <li><b>«Едард Старк, щоб нищити; Русе Болтон, щоб програти; повторити»</b> <a class="src" href="https://tdf-online.forumactif.org/t2894-guide-strategique-perrytom-partie-3-batailles" target="_blank" rel="noopener">tdf</a>. Перед Русе Болтоном зіграйте Едарда Старка, Робба Старка й Великого Джона Амбера — тоді Русе Болтон повертає максимум.</li>
+      <li><b>Де програвати Русе Болтоном:</b> атакуйте територію, яку суперник мусить утримати (наприклад, Стражморе) — він змушений витратити сильну карту, а ви отримуєте руку назад.</li>
+      <li><b>«Безкоштовний» Едард Старк:</b> поки Русе Болтон у руці, вам майже нічого втрачати, тож Едарда Старка можна грати сміливо.</li>
+      <li><b>Чорна Риба й Родрік Кассель</b> — коли Едард Старк наткнувся б на мечі. Чорна Риба — єдина карта, з якою ви не втрачаєте загонів проти Грегора Клигана. Завдяки цим двом Старк може вступати в будь-який рівний бій, знаючи, що переживе поразку.</li>
+      <li><b>Трюк Робба Старка</b> <a class="src" href="https://ffg-forum-archive.entropicdreams.com/topic/64175-robb-stark-house-card/" target="_blank" rel="noopener">FFG</a>: поставте два походи поруч зі спірною зоною. Виграйте перший бій Роббом Старком і відправте розбиті загони туди, куди дістає ваш другий похід. Розбиті загони мають силу 0 — добийте їх одним солдатом. Приклади: відступ у Близнючки після Кейлінського Рову чи Стражморе, у Місячні гори.</li>
+      <li><b>Кетлін Старк</b> — лише з «Обороною +2» під нею. Б’є Бейлона Грейджоя, але Ерон Мокроволосий у Грейджоя бачить її і змінює карту.</li>
+      <li><b>Проти Баратеона у Вузькому морі</b> Лавіфанс грає Великого Джона Амбера: якщо Баратеон зіграв Пістрявка, його корабель гине; якщо Станіса Баратеона — Едард Старк і Русе Болтон у безпеці.</li>
+      <li><b>Правило з FAQ:</b> Пістрявко проти Русе Болтона спрацьовує <i>після</i> повернення руки — тобто може забрати Едарда Старка.</li>
     </ul>
   </div>
   <div class="panel">
@@ -383,11 +395,11 @@ img{max-width:100%}
   <div class="panel">
     <h3>Як сильні суперники грають проти вас</h3>
     <ul>
-      <li>Дають вам виграти Болтоном: він іде в скид, а у вас лишається лише Великий Джон сильніший за одиницю.</li>
-      <li>Баратеон скидає Пістрявком Болтона або Еддарда.</li>
+      <li>Дають вам виграти Русе Болтоном: він іде в скид, а у вас лишається лише Великий Джон Амбер сильніший за одиницю.</li>
+      <li>Баратеон скидає Пістрявком Русе Болтона або Едарда Старка.</li>
       <li>Тиснуть рано: Старк важко збирає владу на старті, а Грейджой після ранньої битви королів займає треки.</li>
       <li>Коли досвідчені столи почали атакувати Старка раніше, його відсоток перемог упав.</li>
-      <li><b>Відповідь:</b> програвайте Болтоном там, де суперник <i>мусить</i> виграти; тримайте Вузьке море; дружіть із Баратеоном.</li>
+      <li><b>Відповідь:</b> програвайте Русе Болтоном там, де суперник <i>мусить</i> виграти; тримайте Вузьке море; дружіть із Баратеоном.</li>
     </ul>
   </div>
 </section>
@@ -415,5 +427,8 @@ img{max-width:100%}
 
 
 <script src="alliances.js"></script>
+<script src="cards.js" defer></script>
+<script src="board-data.js" defer></script>
+<script src="places.js" defer></script>
 </body>
 </html>

@@ -38,7 +38,7 @@ section{padding-top:28px;display:grid;gap:12px}
 .sitenav a.home{font-weight:700;color:var(--ink)}
 .sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
 
-.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media (max-width:900px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.links{grid-template-columns:1fr}}
 a.card,.rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink)}
@@ -59,10 +59,21 @@ a.card.start{border-left:4px solid var(--accent);padding:14px 16px}
 a.card.start:hover,a.card.start:focus-visible{border-color:var(--accent)}
 .kick{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
 .src a{color:inherit}
+
+.sitenav .navdd{flex:none}
+.sitenav .navdd>summary{list-style:none;cursor:pointer;font-size:.88rem;color:var(--muted);padding:5px 9px;border-radius:6px;white-space:nowrap;user-select:none}
+.sitenav .navdd>summary::-webkit-details-marker{display:none}
+.sitenav .navdd>summary::after{content:"";display:inline-block;width:0;height:0;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.sitenav .navdd>summary:hover,.sitenav .navdd>summary:focus-visible,.sitenav .navdd[open]>summary{color:var(--ink);background:var(--bg);outline:none}
+.sitenav .navdd>summary.cur{color:var(--ink);font-weight:700;background:var(--bg)}
+.sitenav .navdd-menu{position:fixed;z-index:60;margin-top:6px;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px;display:grid;gap:2px}
+.sitenav .navdd-menu a{display:block;color:var(--ink);border-left:3px solid var(--hc);border-radius:6px;padding:6px 10px}
+.sitenav .navdd-menu a:hover,.sitenav .navdd-menu a:focus-visible{background:var(--bg)}
+.sitenav .navdd-menu a[aria-current="page"]{font-weight:700;background:var(--bg)}
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home" aria-current="page">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html">Карта поля</a><a href="map.html">Мапа союзів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><span class="sep" aria-hidden="true"></span><a href="tyrell.html">Тайрели</a><a href="baratheon.html">Баратеони</a><a href="greyjoy.html">Грейджої</a><a href="stark.html">Старки</a><a href="martell.html">Мартели</a><a href="lannister.html">Ланістери</a></div></nav>
+<nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home" aria-current="page">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html">Карта поля</a><a href="map.html">Мапа союзів</a><a href="cards.html">Карти Домів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><details class="navdd"><summary>Плани Домів</summary><div class="navdd-menu"><a href="tyrell.html" style="--hc:#2E6A3A">Тайрели</a><a href="baratheon.html" style="--hc:#A3770A">Баратеони</a><a href="greyjoy.html" style="--hc:#1F5966">Грейджої</a><a href="stark.html" style="--hc:#2E4E6B">Старки</a><a href="martell.html" style="--hc:#A2470E">Мартели</a><a href="lannister.html" style="--hc:#9B1C2C">Ланістери</a></div></details></div></nav>
 <div class="wrap">
 <h1>Путівник по Вестеросу</h1>
 <p class="muted">Гра престолів, друге видання: 6 гравців, базова гра без карт переваги.</p>
@@ -72,6 +83,7 @@ a.card.start:hover,a.card.start:focus-visible{border-color:var(--accent)}
   <div class="links">
     <a class="card" href="board.html"><h3>Карта поля</h3><p class="muted small">Клікабельна схема: символи, сусіди й стартові позиції кожної території.</p></a>
     <a class="card" href="map.html"><h3>Мапа союзів</h3><p class="muted small">Усі 15 пар Домів, блоки й коаліція проти кожного.</p></a>
+    <a class="card" href="cards.html"><h3>Карти Домів</h3><p class="muted small">Усі 42 карти: ефекти, цикл руки, що контрить що.</p></a>
     <a class="card" href="advanced.html"><h3>Просунута теорія</h3><p class="muted small">Колоди, влада, накази, рука, дипломатія, ендшпіль.</p></a>
     <a class="card" href="names.html"><h3>Назви територій</h3><p class="muted small">Англійська мапа ↔ ваше поле.</p></a>
   </div>
@@ -80,11 +92,11 @@ a.card.start:hover,a.card.start:focus-visible{border-color:var(--accent)}
 <section>
   <h2>Плани Домів</h2>
   <div class="grid">
-    <a class="card house" href="tyrell.html" style="--hc:var(--h-tyrell)"><div class="top"><h3>Тайрели<span class="mine">ваш Дім</span></h3><span class="rate">10,1%</span></div><p>Мир із Мартелом, тихе накопичення влади, ривок з 3 до 7 замків за два раунди Лорасом.</p></a>
+    <a class="card house" href="tyrell.html" style="--hc:var(--h-tyrell)"><div class="top"><h3>Тайрели</h3><span class="rate">10,1%</span></div><p>Мир із Мартелом, тихе накопичення влади, ривок з 3 до 7 замків за два раунди Лорасом Тайрелом.</p></a>
     <a class="card house" href="baratheon.html" style="--hc:var(--h-baratheon)"><div class="top"><h3>Баратеони</h3><span class="rate">18,1%</span></div><p>Королівська Гавань у 1-му раунді, Залізний трон, флот у Чорноводній затоці, Чорноводна заради бочок.</p></a>
     <a class="card house" href="greyjoy.html" style="--hc:var(--h-greyjoy)"><div class="top"><h3>Грейджої</h3><span class="rate">25,1%</span></div><p>Тримати Затоку Залізних, мир із Ланістером на старті, тиск на Старка через Кейлінський Рів.</p></a>
-    <a class="card house" href="stark.html" style="--hc:var(--h-stark)"><div class="top"><h3>Старки</h3><span class="rate">23,9%</span></div><p>«Похід +1» на кораблі у Вузьке море в 1-му раунді, чотири природні замки, цикл карт через Болтона.</p></a>
-    <a class="card house" href="martell.html" style="--hc:var(--h-martell)"><div class="top"><h3>Мартели</h3><span class="rate">13,6%</span></div><p>Кільце навколо Дорнського моря, збір армії щораунду, Доран одразу після битви королів.</p></a>
+    <a class="card house" href="stark.html" style="--hc:var(--h-stark)"><div class="top"><h3>Старки</h3><span class="rate">23,9%</span></div><p>«Похід +1» на кораблі у Вузьке море в 1-му раунді, чотири природні замки, цикл карт через Русе Болтона.</p></a>
+    <a class="card house" href="martell.html" style="--hc:var(--h-martell)"><div class="top"><h3>Мартели</h3><span class="rate">13,6%</span></div><p>Кільце навколо Дорнського моря, збір армії щораунду, Доран Мартел одразу після битви королів.</p></a>
     <a class="card house" href="lannister.html" style="--hc:var(--h-lannister)"><div class="top"><h3>Ланістери</h3><span class="rate">9,2%</span></div><p>Мир із Грейджоєм, центр підтримки у Скелястому Септі, ворон після відкриття наказів, ривок у 10-му раунді.</p></a>
   </div>
   <p class="src">Відсоток — частка перемог у ~12 500 онлайн-партіях Thronemaster (<a href="https://ffg-forum-archive.entropicdreams.com/topic/270273-most-balanced-game-options/" target="_blank" rel="noopener">форум FFG</a>); рівний шанс — 16,7%. За столом новачків баланс інший.</p>
@@ -104,6 +116,9 @@ a.card.start:hover,a.card.start:focus-visible{border-color:var(--accent)}
   </div>
 </section>
 </div>
+<script src="cards.js" defer></script>
+<script src="board-data.js" defer></script>
+<script src="places.js" defer></script>
 </body>
 </html>
 
