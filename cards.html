@@ -157,6 +157,27 @@ td.e{width:30%}
 
 .creset{font:inherit;font-size:.84rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;margin:0 0 8px 8px;cursor:pointer;vertical-align:top}
 .creset:hover,.creset:focus-visible{border-color:var(--ink);outline:none}
+.cduelbtn{font:inherit;font-size:.86rem;font-weight:700;background:var(--accent-bg);border:1px solid var(--accent);color:var(--ink);border-radius:8px;padding:5px 12px;margin:0 0 8px 8px;cursor:pointer;vertical-align:top}
+.cduelbtn:hover,.cduelbtn:focus-visible{border-color:var(--ink);outline:none}
+.cduelbtn[aria-pressed="true"]{background:var(--accent);color:#1A1712;border-color:var(--accent)}
+.cmx .cc{position:relative}
+.cmx .cc[data-role]::before{content:attr(data-role);position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:.66rem;font-weight:700;line-height:1;padding:2px 5px;border-radius:99px;background:var(--ink);color:var(--surface);white-space:nowrap;z-index:2;pointer-events:none}
+.cmx .cc[data-role="оборона"]::before{background:var(--surface);color:var(--ink);border:1px solid var(--ink)}
+.dhead .empty{font-weight:400;color:var(--muted);font-style:italic}
+.dsteps{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:.92rem}
+.dsteps li{margin:0;color:var(--muted)}
+.dsteps li.now{color:var(--ink)}
+.dsteps li.done{text-decoration:line-through}
+/* ширше на ПК */
+@media (min-width:1100px){
+  body{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  .sitenav{margin:0 -24px;padding-left:24px;padding-right:24px}
+  .wrap,.sitenav-row{max-width:1440px}
+  .mlay{grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr)}
+  .cmx .cc{min-height:70px}
+  .cmx .cc .cn{font-size:.8rem}
+  .cmx .cc .cs{font-size:.74rem}
+}
 .ptabs{align-items:end}
 .ptabs .pclose{margin-left:auto;font:inherit;font-size:.95rem;background:none;border:0;color:var(--muted);padding:2px 8px 6px;cursor:pointer;border-radius:6px}
 .ptabs .pclose:hover,.ptabs .pclose:focus-visible{color:var(--ink);outline:none}
@@ -192,7 +213,8 @@ details.fold[open]>summary{margin-bottom:10px}
 
 <section>
   <div class="toc">
-    <a href="#matrix">Дошка карт і дуель</a>
+    <a href="#matrix">Дошка карт</a>
+    <a href="#duel">⚔ Дуель карт</a>
     <a href="#how">Як працюють карти</a>
     <a href="#approach">Загальні підходи</a>
     <a href="#tyrell" style="--hc:var(--h-tyrell)">Тайрели</a>
@@ -209,7 +231,7 @@ details.fold[open]>summary{margin-bottom:10px}
 
 <section id="matrix">
   <h2>Дошка карт</h2>
-  <p class="muted">Усі 42 карти: рядок — Дім, стовпець — сила. Натисніть карту: побачите її зв'язки на дошці, а справа — опис і дуель з будь-якою картою іншого Дому.</p>
+  <p class="muted">Усі 42 карти: рядок — Дім, стовпець — сила. Натисніть карту: побачите її зв'язки на дошці, а справа — опис. Кнопка <b>«⚔ Дуель»</b> порівнює дві карти різних Домів у бою.</p>
   <div class="mlay">
     <div class="mbox">
       <div class="cmode" id="cmode" role="group" aria-label="Шар дошки"></div>

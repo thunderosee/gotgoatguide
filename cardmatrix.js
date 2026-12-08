@@ -121,12 +121,22 @@ const S = {sel: null, opp: null, mode: "key", tab: "info", role: "att", filter: 
   modeBox.appendChild(b);
 });
 
+// ---------- кнопка дуелі ----------
+const duelBtn = document.createElement("button");
+duelBtn.type = "button"; duelBtn.className = "cduelbtn"; duelBtn.textContent = "⚔ Дуель";
+duelBtn.title = "Порівняти дві карти в бою";
+duelBtn.addEventListener("click", () => {
+  S.tab = S.tab === "duel" ? "info" : "duel"; S.filter = null; render();
+  if (S.tab === "duel" && window.matchMedia("(max-width:900px)").matches) panel.scrollIntoView({behavior: "smooth", block: "start"});
+});
+modeBox.insertAdjacentElement("afterend", duelBtn);
+
 // ---------- скидання ----------
 const resetBtn = document.createElement("button");
 resetBtn.type = "button"; resetBtn.className = "creset"; resetBtn.textContent = "✕ Скинути вибір"; resetBtn.hidden = true;
 resetBtn.addEventListener("click", () => reset());
-modeBox.insertAdjacentElement("afterend", resetBtn);
-function reset(){ S.sel = null; S.opp = null; S.filter = null; S.tab = "info"; render(); }
+duelBtn.insertAdjacentElement("afterend", resetBtn);
+function reset(){ S.sel = null; S.opp = null; S.filter = null; render(); }
 mx.closest(".mbox").addEventListener("click", e => { if (!e.target.closest("button,a,input,select,label")) reset(); });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape" || (e.target.closest && e.target.closest("input,select,textarea"))) return;
@@ -169,6 +179,7 @@ function onCell(id){
 // ---------- малювання дошки ----------
 function paintBoard(){
   modeBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === S.mode ? "true" : "false"));
+  duelBtn.setAttribute("aria-pressed", S.tab === "duel" ? "true" : "false");
   filt.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === S.filter ? "true" : "false"));
   document.getElementById("mlegend").innerHTML = S.mode === "key"
     ? `<span><i class="lg good"></i>вона контрить</span><span><i class="lg bad"></i>контрить її</span><span><i class="lg syn"></i>синергія</span><span>⚔ меч · 🛡 вежа · ✦ властивість · ∀ діє на будь-яку карту</span><span class="note">Кольором позначено головні контри з гайдів і FAQ, а не всі можливі взаємодії. Мечі й вежі — на сусідньому шарі.</span>`
@@ -176,7 +187,13 @@ function paintBoard(){
   Object.entries(cells).forEach(([id, c]) => {
     c.classList.remove("sel", "good", "bad", "syn", "dim", "hit", "even", "opp");
     c.querySelector(".cb").textContent = "";
+    c.removeAttribute("data-role");
   });
+  if (S.tab === "duel" && !S.filter){
+    const att = S.role === "att" ? S.sel : S.opp, def = S.role === "att" ? S.opp : S.sel;
+    if (att && cells[att]) cells[att].dataset.role = "напад";
+    if (def && cells[def]) cells[def].dataset.role = "оборона";
+  }
   if (S.filter){
     const fn = FILTERS.find(f => f[0] === S.filter)[2];
     Object.entries(cells).forEach(([id, c]) => c.classList.add(fn(id) ? "hit" : "dim"));
@@ -210,8 +227,8 @@ function paintBoard(){
 function tabs(){
   return `<div class="ptabs" role="tablist">
     <button type="button" role="tab" data-tab="info" aria-selected="${S.tab === "info"}">Опис</button>
-    <button type="button" role="tab" data-tab="duel" aria-selected="${S.tab === "duel"}">Дуель</button>
-    <button type="button" class="pclose" data-reset aria-label="Скинути вибір" title="Скинути вибір">✕</button></div>`;
+    <button type="button" role="tab" data-tab="duel" aria-selected="${S.tab === "duel"}">⚔ Дуель</button>
+    ${S.sel ? `<button type="button" class="pclose" data-reset aria-label="Скинути вибір" title="Скинути вибір">✕</button>` : ""}</div>`;
 }
 function head(id){
   const c = C[id];
@@ -235,8 +252,17 @@ function info(id){
 }
 function duelView(){
   const me = S.sel;
-  if (!S.opp) return `${head(me)}<p class="hint">Натисніть на дошці карту іншого Дому — це буде суперник. Вибрана карта — ${S.role === "att" ? "нападник" : "оборонець"}.</p>
-    <button type="button" class="swap" data-swap>⇄ Зробити ${S.role === "att" ? "оборонцем" : "нападником"}</button>`;
+  if (!S.opp){
+    const slot = id => id ? `<b>${esc(nm(id))}</b>` : `<b class="empty">оберіть карту</b>`;
+    const a = S.role === "att" ? me : null, b = S.role === "att" ? null : me;
+    return `<div class="dhead"><span><span class="k">Нападник</span>${slot(a)}</span><button type="button" class="swap" data-swap aria-label="Поміняти ролі">⇄</button><span><span class="k">Оборонець</span>${slot(b)}</span></div>
+    <ol class="dsteps">
+      <li class="${me ? "done" : "now"}">Натисніть на дошці <b>свою карту</b>.</li>
+      <li class="${me ? "now" : ""}">Натисніть карту <b>іншого Дому</b> — це суперник.</li>
+      <li>Порівняйте силу, втрати й ефекти. <b>⇄</b> міняє нападника й оборонця.</li>
+    </ol>
+    ${me ? `<p class="b">Інша власна карта — клік по карті свого Дому.</p>` : `<p class="b">Готовий приклад: <a href="#m-loras-arianne" data-demo="loras-arianne">Лорас Тайрел проти Аріанни Мартел</a>.</p>`}`;
+  }
   const a = S.role === "att" ? me : S.opp, b = S.role === "att" ? S.opp : me;
   const need = Object.entries(OPT).filter(([k, v]) => v[1].includes(a) || v[1].includes(b));
   return `<div class="dhead"><span><span class="k">Нападник</span><b>${esc(nm(a))}</b></span><button type="button" class="swap" data-swap aria-label="Поміняти ролі">⇄</button><span><span class="k">Оборонець</span><b>${esc(nm(b))}</b></span></div>
@@ -290,11 +316,11 @@ function calc(a, b){
 function intro(){
   return `<h3>Оберіть карту</h3>
     <p>Натисніть будь-яку карту на дошці. На шарі «Ключові контри» зеленим підсвітяться карти, які вона контрить, червоним — ті, що контрять її, синім — синергії. На шарі «Мечі й вежі» на кожній карті суперника з'являться втрати в обидва боки.</p>
-    <p class="b">Вкладка «Дуель» у цій панелі: вибрана карта — нападник, клік по карті іншого Дому — суперник.</p>`;
+    <p class="b">Щоб порівняти дві карти в бою — вкладка <b>«⚔ Дуель»</b> угорі цієї панелі.</p>`;
 }
 function renderPanel(){
-  if (!S.sel){ panel.innerHTML = intro(); return; }
-  panel.innerHTML = tabs() + `<div class="pbody">${S.tab === "info" ? info(S.sel) : duelView()}</div>`;
+  panel.innerHTML = tabs() + `<div class="pbody">${S.tab === "duel" ? duelView() : S.sel ? info(S.sel) : intro()}</div>`;
+  panel.querySelectorAll("a[data-demo]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const [x, y] = a.dataset.demo.split("-"); S.sel = x; S.opp = y; S.role = "att"; render(); }));
   panel.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { S.tab = b.dataset.tab; render(); }));
   panel.querySelectorAll("button[data-go]").forEach(b => b.addEventListener("click", () => { S.sel = b.dataset.go; if (S.opp && C[S.opp].h === C[S.sel].h) S.opp = null; render(); }));
   panel.querySelectorAll("[data-reset]").forEach(b => b.addEventListener("click", reset));
@@ -305,8 +331,9 @@ function renderPanel(){
 function render(){
   resetBtn.hidden = !(S.sel || S.filter);
   paintBoard(); renderPanel();
-  const h = S.sel ? "#m-" + S.sel + (S.opp && S.tab === "duel" ? "-" + S.opp : "") : location.pathname;
-  history.replaceState(null, "", h);
+  const h = S.sel ? "#m-" + S.sel + (S.opp && S.tab === "duel" ? "-" + S.opp : "") : S.tab === "duel" ? "#duel" : null;
+  if (h) { if (location.hash !== h) history.replaceState(null, "", h); }
+  else if (/^#(m-|duel$)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
 }
 
 // ---------- фільтри (кнопки) ----------
@@ -318,7 +345,22 @@ FILTERS.forEach(([k, label]) => {
 });
 
 // ---------- старт ----------
-const m = location.hash.match(/^#m-([a-z]+)(?:-([a-z]+))?$/);
-if (m && C[m[1]]){ S.sel = m[1]; if (m[2] && C[m[2]] && C[m[2]].h !== C[m[1]].h){ S.opp = m[2]; S.tab = "duel"; } }
-render();
+function fromHash(){
+  const m = location.hash.match(/^#m-([a-z]+)(?:-([a-z]+))?$/);
+  if (!m || !C[m[1]]) return false;
+  S.sel = m[1]; S.filter = null; S.opp = null;
+  if (m[2] && C[m[2]] && C[m[2]].h !== C[m[1]].h){ S.opp = m[2]; S.tab = "duel"; S.role = "att"; }
+  return true;
+}
+fromHash();
+// «#duel» (зміст сторінки або посилання ззовні) вмикає вкладку дуелі й прокручує до дошки
+const goDuel = () => {
+  S.tab = "duel"; render();
+  const wide = !window.matchMedia("(max-width:900px)").matches;
+  (wide ? mx.closest("section") : panel).scrollIntoView({block: "start"});
+};
+if (location.hash === "#duel") { render(); requestAnimationFrame(goDuel); }
+else render();
+window.addEventListener("hashchange", () => { if (location.hash === "#duel") goDuel(); else if (fromHash()) render(); });
+document.querySelectorAll('a[href="#duel"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); goDuel(); }));
 })();

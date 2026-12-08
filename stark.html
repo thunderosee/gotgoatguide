@@ -162,6 +162,15 @@ img{max-width:100%}
 .sitenav a.home{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink)}
 .sitenav .sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
 </style>
+<style>
+/* ширше на ПК */
+@media (min-width:1100px){
+  body{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  .sitenav,nav.toc{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
+  .wrap,nav.toc .row{max-width:1200px}
+  .sitenav-row{max-width:1200px}
+}
+</style>
 </head>
 <body>
 <nav class="sitenav" aria-label="Путівник"><div class="sitenav-row"><a href="index.html" class="home">Путівник</a><a href="rules.html">Правила для новачків</a><a href="board.html">Карта поля</a><a href="map.html">Мапа союзів</a><a href="cards.html">Карти Домів</a><a href="advanced.html">Просунута теорія</a><a href="names.html">Назви</a><details class="navdd"><summary class="cur">Плани Домів</summary><div class="navdd-menu"><a href="tyrell.html" style="--hc:#2E6A3A">Тайрели</a><a href="baratheon.html" style="--hc:#A3770A">Баратеони</a><a href="greyjoy.html" style="--hc:#1F5966">Грейджої</a><a href="stark.html" style="--hc:#2E4E6B" aria-current="page">Старки</a><a href="martell.html" style="--hc:#A2470E">Мартели</a><a href="lannister.html" style="--hc:#9B1C2C">Ланістери</a></div></details></div></nav>
